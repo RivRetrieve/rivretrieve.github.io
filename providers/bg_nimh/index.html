@@ -1,0 +1,2594 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for downloading global river gauge data">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/bg_nimh/">
+      
+      
+        <link rel="prev" href="../ba_fhmzbih/">
+      
+      
+        <link rel="next" href="../br_ana/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Bulgaria (NIMH) - RivRetrieve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bulgaria-nimh" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Bulgaria (NIMH)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ar_ina/" class="md-tabs__link">
+          
+  
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-vertical-reference-and-availability-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, vertical reference, and availability limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usgs_nwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-vertical-reference-and-availability-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, vertical reference, and availability limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Bulgaria: NIMH
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `bg_nimh` |
+| Country | Bulgaria |
+| Published by | National Institute of Meteorology and Hydrology (НИМХ / NIMH) |
+| Read from | NIMH Open Data daily river-runoff CSVs (`info.meteo.bg/openData`) |
+| Quantities | Discharge, stage |
+| Stations in the catalogue | 68 operational inland gauges (66 river gauges and 2 diversion canals) |
+| Station metadata | Station name and water-body name. See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None |
+| Terms stated by NIMH | NIMH Open Data Terms (`consent.js`, Directive (EU) 2019/1024, Directive 2003/4/EC, INSPIRE 2007/2/EC); mandatory НИМХ / NIMH attribution and transformation notice required |
+| Agency documentation | [NIMH Open Data portal](https://info.meteo.bg/openData/), [NIMH River Runoff](https://info.meteo.bg/openData/river-runoff/), [NIMH Hydrology Division](https://hydro.bg/) |
+
+Retrieve two days of daily 08:00 instantaneous discharge at station `16850`,
+Ogosta at Butan:
+
+```python
+import rivretrieve as rr
+
+selection = rr.find(
+    provider=&#34;bg_nimh&#34;,
+    station=&#34;16850&#34;,
+    quantity=&#34;discharge&#34;,
+    frequency=&#34;P1D&#34;,
+    statistic=&#34;instantaneous&#34;,
+)
+
+result = rr.fetch(selection, start=&#34;2026-11-29&#34;, end=&#34;2026-11-30&#34;, cache=&#34;bypass&#34;)
+
+preview = result.data.select(&#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;)
+print(preview.write_csv(), end=&#34;&#34;)
+
+print([(issue.severity, issue.code) for issue in result.issues])
+```
+
+Output:
+
+```text
+time,time_zone,value,unit
+2026-11-29T08:00:00.000000,Europe/Sofia,11.738,m3/s
+2026-11-30T08:00:00.000000,Europe/Sofia,10.297,m3/s
+[(&#39;info&#39;, &#39;provenance.license_not_established&#39;)]
+```
+
+The request returned two instantaneous 08:00 `Europe/Sofia` provisional
+discharge readings in m³/s from NIMH&#39;s daily `WEB_stations_HYDRO{YYYYMMDD}.csv`
+files with zero transport or structural issues. The informational issue
+`provenance.license_not_established` means the packaged provider catalogue
+leaves `license` unset (`None`) because NIMH publishes bespoke Bulgarian Open
+Data Terms (`consent.js`) rather than a standard SPDX licence identifier; it
+does not indicate a retrieval failure or mean attribution is optional; see
+[Terms and citation](#terms-and-citation).
+
+`cache=&#34;bypass&#34;`, the default for live `rr.fetch` calls, requests NIMH&#39;s daily
+CSV files directly without reading or writing a local cache. Passing
+`cache=&#34;reuse&#34;` stores downloaded days locally so repeated queries reuse cached
+days (and keep days that later roll off NIMH&#39;s rolling server retention
+window). Co-requested stations and products within the same calendar day share
+one HTTP `GET` request while isolating malformed cells per station and product.
+This output was checked live on 2026-11-30. See [Usage](../usage.md) for
+selection options and result handling.
+
+## Who measures, and who publishes
+
+Bulgaria&#39;s National Institute of Meteorology and Hydrology (Национален институт
+по метеорология и хидрология, НИМХ / NIMH), under the Ministry of Environment
+and Water (МОСВ / MOEW), operates Bulgaria&#39;s National Hydrometeorological
+Network across all four Water Management Basin Districts (Danube, Black Sea,
+East Aegean, and West Aegean) and publishes daily operational river-runoff CSVs
+on its Open Data portal (`info.meteo.bg/openData`).
+
+Public requests use HTTPS with zero credentials. RivRetrieve searches the
+packaged offline catalogue built from NIMH&#39;s 2025 Hydrometric Station Register
+(`Registar_XMC_NIMH_2025.pdf`) and `rekiDataConstB.txt`; `rr.fetch` then
+downloads the corresponding daily UTF-8 CSVs
+(`static/hydro/maps/WEB_stations_HYDRO{YYYYMMDD}.csv`). Station identifiers are
+five-digit NIMH hydrometric codes (`№ ХМС`) stored as strings such as `&#34;16850&#34;`.
+
+The packaged `bg_nimh` catalogue includes all `68` operational (`оперативна`)
+stations published on `info.meteo.bg/openData`:
+
+- **Watercourse scope:** `66` natural inland river gauges and `2` operational
+  diversion canals (`51371` Bistritsa left-bank canal and `71801` Pasha Ark
+  canal).
+- **Non-operational register stations:** The remaining `164` regime (`режимна`)
+  and unnumbered (`*`) gauges listed in `Registar_XMC_NIMH_2025.pdf` are omitted
+  from `info.meteo.bg/openData` and excluded from the packaged catalogue.
+- **Danube mainstem:** Danube mainstem gauges in Bulgaria are operated by EAEMDR
+  (APPD) outside `bg_nimh`.
+
+## What you can retrieve
+
+NIMH publishes two instantaneous daily series per operational station:
+provisional rated discharge (`Q`) and staff-gauge water level (`H`), both observed
+at `08:00` local civil time (`Europe/Sofia`):
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `Q` | `P1D` | Instantaneous | m³/s | m³/s |
+| `stage` | `H` | `P1D` | Instantaneous | cm | m |
+
+- **Daily snapshot semantics:** Both `Q` and `H` are single-instant `08:00
+  Europe/Sofia` observations emitted once per calendar day (`frequency=&#34;P1D&#34;`,
+  `statistic=&#34;instantaneous&#34;`). Daily means and water temperature remain
+  unpublished on `info.meteo.bg/openData`.
+- **Stage unit conversion and negative values:** RivRetrieve converts native
+  `H` from centimetres (`cm`) to canonical metres (`m`, `× 0.01`). Negative
+  stage values below local gauge zero (for example `-0.84 m` on 2026-11-30 at
+  station `51880`) are physically valid and preserved without filtering.
+- **Polite service policy:** Service `bg_nimh.opendata` (inspectable via
+  `rr.policy(&#34;bg_nimh&#34;)`) recommends `minimum_interval_seconds=0.25` and
+  `max_in_flight=2` with zero hard publisher numeric rate limits. Callers can
+  adjust pacing via `RequestPolicy`, `ServicePolicyOverride`, or
+  `RIVRETRIEVE_MAX_IN_FLIGHT`.
+
+## Source annotations
+
+RivRetrieve preserves NIMH&#39;s auxiliary daily columns and series-level caveats
+as declared source annotations while leaving `result.data` unmodified:
+
+- **Observation annotations (`bg_nimh.daily_csv`):** Access via
+  `result.to_polars(annotations=True)`, `rr.annotations(result,
+  schema=&#34;bg_nimh.daily_csv&#34;)`, or by field name:
+  - `delta_h_cm` (`Int64`): Published 24-hour stage change (`dH`, in `cm`)
+    between consecutive `08:00 Europe/Sofia` readings (null on unmeasured
+    `n.a.` days).
+  - `flow_threshold_code` (`String`): NIMH `condition1` hydrological class
+    relative to 1991–2006 IHA daily discharge quantiles (`&#34;1&#34;` low `&lt; 25th`
+    percentile, `&#34;2&#34;` medium, `&#34;3&#34;` high `&gt; 75th` percentile, `&#34;4&#34;` flood
+    warning `≥ 20-year` annual max `Q`, `&#34;0&#34;` unmeasured `n.a.`, `&#34;&#34;` unrated
+    diversion canals `51371` and `71801`).
+  - `stage_trend_code` (`String`): NIMH `condition2` stage-change direction
+    code (`&#34;6&#34;` falling `dH &lt; 0`, `&#34;7&#34;` rising `dH &gt; 0`, `&#34;8&#34;` unchanged
+    `dH == 0`, `&#34;0&#34;` unmeasured `n.a.`).
+  - Unmeasured `n.a.` rows are excluded from `result.data` and retained in the
+    observation annotation table with `measured=False`.
+- **Series annotations (`bg_nimh.series`):** Access via
+  `rr.series(result, annotations=True)`:
+  - `provisional_rating_curve` (`Boolean`): `True` for all operational
+    discharge (`Q`) series (computed from unvalidated provisional rating
+    curves, *временни ключови криви*); `False` for stage (`H`).
+  - `sediment_unreliable_flag` (`Boolean`): `True` for station `51880` (Struma
+    at Marino Pole, which carries NIMH&#39;s `**` footnote warning that sediment
+    deposition makes levels and discharges unreliable); `False` for all other
+    67 operational stations.
+
+## Time, vertical reference, and availability limits
+
+- **Time zone and timestamp anchor:** Timestamps are local wall-clock
+  `08:00:00` in `Europe/Sofia` (EET `UTC+02:00` in winter, EEST `UTC+03:00` in
+  summer), clipped on `ClippingAxis.SOURCE_TIMESTAMP`. EU DST transitions occur
+  at `03:00`/`04:00`, so `08:00 Europe/Sofia` is unambiguous on every day of
+  the year.
+- **Vertical reference and datum:** Stage (`H`) is measured above each
+  station&#39;s local gauge zero (`vertical_reference=&#34;gauge_zero&#34;`). Gauge-zero
+  elevations and vertical datum remain unpublished in NIMH&#39;s Open Data files
+  and the 2025 Hydrometric Register (`vertical_datum` stays `source_silent`).
+- **Rolling retention boundary:** NIMH purges older daily CSVs on a
+  calendar-month rollover, retaining the current calendar month plus the three
+  prior calendar months (checked live on 2026-11-30: `2026-07-31` returned HTTP
+  404 while `2026-08-01` returned HTTP 200). Requests for expired dates or for
+  today&#39;s CSV before morning publication receive HTTP 404; RivRetrieve emits a
+  `warning` issue (`source.http_not_found`) and marks the missing day&#39;s outcome
+  as `failed` (`OutcomeStatus.FAILED`) while returning valid days in the same
+  request. Because HTTP 404 is recorded as a failed day rather than a confirmed
+  empty day, `cache=&#34;reuse&#34;` does not cache missing `404` days as empty and
+  re-requests them on later calls so a morning fetch before publication can
+  recover once NIMH publishes today&#39;s file.
+- **Horizontal CRS:** Station coordinates are `EPSG:4326` (WGS84 / statutory
+  Bulgarian BGS2005 decimal degrees, verified within `0.0005°` against six of
+  NIMH&#39;s own ICPDR `DanubeHIS` entries).
+
+## Terms and citation
+
+Observations are retrieved from `https://info.meteo.bg/openData/`, governed by
+NIMH&#39;s 6-clause Open Data Terms (`info.meteo.bg/openData/js/consent.js`) under
+Directive (EU) 2019/1024, Directive 2003/4/EC, and INSPIRE Directive 2007/2/EC.
+Packaged metadata leaves `license` unset (`None`) and carries NIMH&#39;s verbatim
+Bulgarian Clause 1 attribution text as `citation`; the verbatim Bulgarian terms
+and attribution statements (and their archive bindings) are recorded in
+`rr.provenance(&#34;bg_nimh&#34;)`. Reuse (including processing,
+aggregation, and commercial or open-source integration) requires:
+
+1. **Mandatory attribution** to НИМХ / NIMH as the primary data source.
+2. **Explicit transformation notice** whenever values are processed or
+   converted relative to the original (such as RivRetrieve&#39;s conversion of
+   stage from `cm` to `m`).
+3. **Prohibition of misleading representation or commercial trademark misuse**
+   without written NIMH consent.
+
+Suggested citation:
+
+&gt; Primary hydrometric data provided by the National Institute of Meteorology
+&gt; and Hydrology of Bulgaria (НИМХ / NIMH, https://info.meteo.bg/openData/),
+&gt; reused under NIMH Open Data Terms (`consent.js`: Directive (EU) 2019/1024,
+&gt; Directive 2003/4/EC, INSPIRE Directive 2007/2/EC). Stage values converted by
+&gt; RivRetrieve from native centimetres (cm) to metres (m).
+
+## Sources
+
+Publisher portals, Open Data files, and legal terms checked on 2026-11-30:
+
+- [NIMH Open Data portal (`info.meteo.bg/openData`)](https://info.meteo.bg/openData/):
+  daily operational river-runoff CSVs (`WEB_stations_HYDRO{YYYYMMDD}.csv`),
+  [station coordinate table (`rekiDataConstB.txt`)](https://info.meteo.bg/openData/static/rekiDataConstB.txt),
+  and [Bulgarian Open Data Terms (`consent.js`, Clauses 1 through 6)](https://info.meteo.bg/openData/js/consent.js).
+- [NIMH Hydrological Portal river table (`hydro.bg`)](https://hydro.bg/bg/t1.php?ime=&amp;gr=data/&amp;gn=tablRekiB2017):
+  table schema defining `08:00` local observation time, `H` (cm above gauge
+  zero), `Q` (m³/s from provisional rating curves), `dH` (24-hour stage change
+  in cm), `condition1`/`condition2` codes, and the station `51880`
+  sediment-deposition (`**`) footnote.
+- [NIMH Register of Hydrometeorological Stations (`Registar_XMC_NIMH_2025.pdf`)](https://hydro.bg/bg/data/Registar_XMC_NIMH_2025.pdf):
+  official 5-digit station numbers (`№ ХМС`), Bulgarian station names, and
+  river names.
+- [ICPDR DanubeHIS](https://www.danubehis.org/):
+  six NIMH hydrometric station pages (`BG16850_HYDRO`, `BG18850_HYDRO`,
+  `BG21800_HYDRO`, `BG22800_HYDRO`, `BG23850_HYDRO`, `BG31830_HYDRO`)
+  cross-checking NIMH coordinates as `EPSG:4326` decimal degrees within
+  `0.0005°`.
+
+The station count (`68`) and product count (`2`) describe the packaged
+catalogue snapshot (`2026-11-30`). Live example outputs were checked on
+`2026-11-30` against the `2026-11-29` and `2026-11-30` daily CSVs. A
+successful example retrieval does not establish continuous coverage across
+other dates, stations, or series. The
+[private verification archive](https://github.com/RivRetrieve/verification-evidence#readme)
+retains the captured inputs and verification commands.
+</textarea>
+
+<h1 id="bulgaria-nimh">Bulgaria: NIMH</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>bg_nimh</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Bulgaria</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>National Institute of Meteorology and Hydrology (НИМХ / NIMH)</td>
+</tr>
+<tr>
+<td>Read from</td>
+<td>NIMH Open Data daily river-runoff CSVs (<code>info.meteo.bg/openData</code>)</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Discharge, stage</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>68 operational inland gauges (66 river gauges and 2 diversion canals)</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name and water-body name. See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Terms stated by NIMH</td>
+<td>NIMH Open Data Terms (<code>consent.js</code>, Directive (EU) 2019/1024, Directive 2003/4/EC, INSPIRE 2007/2/EC); mandatory НИМХ / NIMH attribution and transformation notice required</td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://info.meteo.bg/openData/">NIMH Open Data portal</a>, <a href="https://info.meteo.bg/openData/river-runoff/">NIMH River Runoff</a>, <a href="https://hydro.bg/">NIMH Hydrology Division</a></td>
+</tr>
+</tbody>
+</table>
+<p>Retrieve two days of daily 08:00 instantaneous discharge at station <code>16850</code>,
+Ogosta at Butan:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;bg_nimh&quot;</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;16850&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;instantaneous&quot;</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2026-11-29&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2026-11-30&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">([(</span><span class="n">issue</span><span class="o">.</span><span class="n">severity</span><span class="p">,</span> <span class="n">issue</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>time,time_zone,value,unit
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2026-11-29T08:00:00.000000,Europe/Sofia,11.738,m3/s
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2026-11-30T08:00:00.000000,Europe/Sofia,10.297,m3/s
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>[(&#39;info&#39;, &#39;provenance.license_not_established&#39;)]
+</span></code></pre></div>
+<p>The request returned two instantaneous 08:00 <code>Europe/Sofia</code> provisional
+discharge readings in m³/s from NIMH's daily <code>WEB_stations_HYDRO{YYYYMMDD}.csv</code>
+files with zero transport or structural issues. The informational issue
+<code>provenance.license_not_established</code> means the packaged provider catalogue
+leaves <code>license</code> unset (<code>None</code>) because NIMH publishes bespoke Bulgarian Open
+Data Terms (<code>consent.js</code>) rather than a standard SPDX licence identifier; it
+does not indicate a retrieval failure or mean attribution is optional; see
+<a href="#terms-and-citation">Terms and citation</a>.</p>
+<p><code>cache="bypass"</code>, the default for live <code>rr.fetch</code> calls, requests NIMH's daily
+CSV files directly without reading or writing a local cache. Passing
+<code>cache="reuse"</code> stores downloaded days locally so repeated queries reuse cached
+days (and keep days that later roll off NIMH's rolling server retention
+window). Co-requested stations and products within the same calendar day share
+one HTTP <code>GET</code> request while isolating malformed cells per station and product.
+This output was checked live on 2026-11-30. See <a href="../../usage/">Usage</a> for
+selection options and result handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p>Bulgaria's National Institute of Meteorology and Hydrology (Национален институт
+по метеорология и хидрология, НИМХ / NIMH), under the Ministry of Environment
+and Water (МОСВ / MOEW), operates Bulgaria's National Hydrometeorological
+Network across all four Water Management Basin Districts (Danube, Black Sea,
+East Aegean, and West Aegean) and publishes daily operational river-runoff CSVs
+on its Open Data portal (<code>info.meteo.bg/openData</code>).</p>
+<p>Public requests use HTTPS with zero credentials. RivRetrieve searches the
+packaged offline catalogue built from NIMH's 2025 Hydrometric Station Register
+(<code>Registar_XMC_NIMH_2025.pdf</code>) and <code>rekiDataConstB.txt</code>; <code>rr.fetch</code> then
+downloads the corresponding daily UTF-8 CSVs
+(<code>static/hydro/maps/WEB_stations_HYDRO{YYYYMMDD}.csv</code>). Station identifiers are
+five-digit NIMH hydrometric codes (<code>№ ХМС</code>) stored as strings such as <code>"16850"</code>.</p>
+<p>The packaged <code>bg_nimh</code> catalogue includes all <code>68</code> operational (<code>оперативна</code>)
+stations published on <code>info.meteo.bg/openData</code>:</p>
+<ul>
+<li><strong>Watercourse scope:</strong> <code>66</code> natural inland river gauges and <code>2</code> operational
+  diversion canals (<code>51371</code> Bistritsa left-bank canal and <code>71801</code> Pasha Ark
+  canal).</li>
+<li><strong>Non-operational register stations:</strong> The remaining <code>164</code> regime (<code>режимна</code>)
+  and unnumbered (<code>*</code>) gauges listed in <code>Registar_XMC_NIMH_2025.pdf</code> are omitted
+  from <code>info.meteo.bg/openData</code> and excluded from the packaged catalogue.</li>
+<li><strong>Danube mainstem:</strong> Danube mainstem gauges in Bulgaria are operated by EAEMDR
+  (APPD) outside <code>bg_nimh</code>.</li>
+</ul>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<p>NIMH publishes two instantaneous daily series per operational station:
+provisional rated discharge (<code>Q</code>) and staff-gauge water level (<code>H</code>), both observed
+at <code>08:00</code> local civil time (<code>Europe/Sofia</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Q</code></td>
+<td><code>P1D</code></td>
+<td>Instantaneous</td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>H</code></td>
+<td><code>P1D</code></td>
+<td>Instantaneous</td>
+<td>cm</td>
+<td>m</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Daily snapshot semantics:</strong> Both <code>Q</code> and <code>H</code> are single-instant <code>08:00
+  Europe/Sofia</code> observations emitted once per calendar day (<code>frequency="P1D"</code>,
+  <code>statistic="instantaneous"</code>). Daily means and water temperature remain
+  unpublished on <code>info.meteo.bg/openData</code>.</li>
+<li><strong>Stage unit conversion and negative values:</strong> RivRetrieve converts native
+  <code>H</code> from centimetres (<code>cm</code>) to canonical metres (<code>m</code>, <code>× 0.01</code>). Negative
+  stage values below local gauge zero (for example <code>-0.84 m</code> on 2026-11-30 at
+  station <code>51880</code>) are physically valid and preserved without filtering.</li>
+<li><strong>Polite service policy:</strong> Service <code>bg_nimh.opendata</code> (inspectable via
+  <code>rr.policy("bg_nimh")</code>) recommends <code>minimum_interval_seconds=0.25</code> and
+  <code>max_in_flight=2</code> with zero hard publisher numeric rate limits. Callers can
+  adjust pacing via <code>RequestPolicy</code>, <code>ServicePolicyOverride</code>, or
+  <code>RIVRETRIEVE_MAX_IN_FLIGHT</code>.</li>
+</ul>
+<h2 id="source-annotations">Source annotations</h2>
+<p>RivRetrieve preserves NIMH's auxiliary daily columns and series-level caveats
+as declared source annotations while leaving <code>result.data</code> unmodified:</p>
+<ul>
+<li><strong>Observation annotations (<code>bg_nimh.daily_csv</code>):</strong> Access via
+  <code>result.to_polars(annotations=True)</code>, <code>rr.annotations(result,
+  schema="bg_nimh.daily_csv")</code>, or by field name:</li>
+<li><code>delta_h_cm</code> (<code>Int64</code>): Published 24-hour stage change (<code>dH</code>, in <code>cm</code>)
+    between consecutive <code>08:00 Europe/Sofia</code> readings (null on unmeasured
+    <code>n.a.</code> days).</li>
+<li><code>flow_threshold_code</code> (<code>String</code>): NIMH <code>condition1</code> hydrological class
+    relative to 1991–2006 IHA daily discharge quantiles (<code>"1"</code> low <code>&lt; 25th</code>
+    percentile, <code>"2"</code> medium, <code>"3"</code> high <code>&gt; 75th</code> percentile, <code>"4"</code> flood
+    warning <code>≥ 20-year</code> annual max <code>Q</code>, <code>"0"</code> unmeasured <code>n.a.</code>, <code>""</code> unrated
+    diversion canals <code>51371</code> and <code>71801</code>).</li>
+<li><code>stage_trend_code</code> (<code>String</code>): NIMH <code>condition2</code> stage-change direction
+    code (<code>"6"</code> falling <code>dH &lt; 0</code>, <code>"7"</code> rising <code>dH &gt; 0</code>, <code>"8"</code> unchanged
+    <code>dH == 0</code>, <code>"0"</code> unmeasured <code>n.a.</code>).</li>
+<li>Unmeasured <code>n.a.</code> rows are excluded from <code>result.data</code> and retained in the
+    observation annotation table with <code>measured=False</code>.</li>
+<li><strong>Series annotations (<code>bg_nimh.series</code>):</strong> Access via
+  <code>rr.series(result, annotations=True)</code>:</li>
+<li><code>provisional_rating_curve</code> (<code>Boolean</code>): <code>True</code> for all operational
+    discharge (<code>Q</code>) series (computed from unvalidated provisional rating
+    curves, <em>временни ключови криви</em>); <code>False</code> for stage (<code>H</code>).</li>
+<li><code>sediment_unreliable_flag</code> (<code>Boolean</code>): <code>True</code> for station <code>51880</code> (Struma
+    at Marino Pole, which carries NIMH's <code>**</code> footnote warning that sediment
+    deposition makes levels and discharges unreliable); <code>False</code> for all other
+    67 operational stations.</li>
+</ul>
+<h2 id="time-vertical-reference-and-availability-limits">Time, vertical reference, and availability limits</h2>
+<ul>
+<li><strong>Time zone and timestamp anchor:</strong> Timestamps are local wall-clock
+  <code>08:00:00</code> in <code>Europe/Sofia</code> (EET <code>UTC+02:00</code> in winter, EEST <code>UTC+03:00</code> in
+  summer), clipped on <code>ClippingAxis.SOURCE_TIMESTAMP</code>. EU DST transitions occur
+  at <code>03:00</code>/<code>04:00</code>, so <code>08:00 Europe/Sofia</code> is unambiguous on every day of
+  the year.</li>
+<li><strong>Vertical reference and datum:</strong> Stage (<code>H</code>) is measured above each
+  station's local gauge zero (<code>vertical_reference="gauge_zero"</code>). Gauge-zero
+  elevations and vertical datum remain unpublished in NIMH's Open Data files
+  and the 2025 Hydrometric Register (<code>vertical_datum</code> stays <code>source_silent</code>).</li>
+<li><strong>Rolling retention boundary:</strong> NIMH purges older daily CSVs on a
+  calendar-month rollover, retaining the current calendar month plus the three
+  prior calendar months (checked live on 2026-11-30: <code>2026-07-31</code> returned HTTP
+  404 while <code>2026-08-01</code> returned HTTP 200). Requests for expired dates or for
+  today's CSV before morning publication receive HTTP 404; RivRetrieve emits a
+  <code>warning</code> issue (<code>source.http_not_found</code>) and marks the missing day's outcome
+  as <code>failed</code> (<code>OutcomeStatus.FAILED</code>) while returning valid days in the same
+  request. Because HTTP 404 is recorded as a failed day rather than a confirmed
+  empty day, <code>cache="reuse"</code> does not cache missing <code>404</code> days as empty and
+  re-requests them on later calls so a morning fetch before publication can
+  recover once NIMH publishes today's file.</li>
+<li><strong>Horizontal CRS:</strong> Station coordinates are <code>EPSG:4326</code> (WGS84 / statutory
+  Bulgarian BGS2005 decimal degrees, verified within <code>0.0005°</code> against six of
+  NIMH's own ICPDR <code>DanubeHIS</code> entries).</li>
+</ul>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>Observations are retrieved from <code>https://info.meteo.bg/openData/</code>, governed by
+NIMH's 6-clause Open Data Terms (<code>info.meteo.bg/openData/js/consent.js</code>) under
+Directive (EU) 2019/1024, Directive 2003/4/EC, and INSPIRE Directive 2007/2/EC.
+Packaged metadata leaves <code>license</code> unset (<code>None</code>) and carries NIMH's verbatim
+Bulgarian Clause 1 attribution text as <code>citation</code>; the verbatim Bulgarian terms
+and attribution statements (and their archive bindings) are recorded in
+<code>rr.provenance("bg_nimh")</code>. Reuse (including processing,
+aggregation, and commercial or open-source integration) requires:</p>
+<ol>
+<li><strong>Mandatory attribution</strong> to НИМХ / NIMH as the primary data source.</li>
+<li><strong>Explicit transformation notice</strong> whenever values are processed or
+   converted relative to the original (such as RivRetrieve's conversion of
+   stage from <code>cm</code> to <code>m</code>).</li>
+<li><strong>Prohibition of misleading representation or commercial trademark misuse</strong>
+   without written NIMH consent.</li>
+</ol>
+<p>Suggested citation:</p>
+<blockquote>
+<p>Primary hydrometric data provided by the National Institute of Meteorology
+and Hydrology of Bulgaria (НИМХ / NIMH, https://info.meteo.bg/openData/),
+reused under NIMH Open Data Terms (<code>consent.js</code>: Directive (EU) 2019/1024,
+Directive 2003/4/EC, INSPIRE Directive 2007/2/EC). Stage values converted by
+RivRetrieve from native centimetres (cm) to metres (m).</p>
+</blockquote>
+<h2 id="sources">Sources</h2>
+<p>Publisher portals, Open Data files, and legal terms checked on 2026-11-30:</p>
+<ul>
+<li><a href="https://info.meteo.bg/openData/">NIMH Open Data portal (<code>info.meteo.bg/openData</code>)</a>:
+  daily operational river-runoff CSVs (<code>WEB_stations_HYDRO{YYYYMMDD}.csv</code>),
+  <a href="https://info.meteo.bg/openData/static/rekiDataConstB.txt">station coordinate table (<code>rekiDataConstB.txt</code>)</a>,
+  and <a href="https://info.meteo.bg/openData/js/consent.js">Bulgarian Open Data Terms (<code>consent.js</code>, Clauses 1 through 6)</a>.</li>
+<li><a href="https://hydro.bg/bg/t1.php?ime=&amp;gr=data/&amp;gn=tablRekiB2017">NIMH Hydrological Portal river table (<code>hydro.bg</code>)</a>:
+  table schema defining <code>08:00</code> local observation time, <code>H</code> (cm above gauge
+  zero), <code>Q</code> (m³/s from provisional rating curves), <code>dH</code> (24-hour stage change
+  in cm), <code>condition1</code>/<code>condition2</code> codes, and the station <code>51880</code>
+  sediment-deposition (<code>**</code>) footnote.</li>
+<li><a href="https://hydro.bg/bg/data/Registar_XMC_NIMH_2025.pdf">NIMH Register of Hydrometeorological Stations (<code>Registar_XMC_NIMH_2025.pdf</code>)</a>:
+  official 5-digit station numbers (<code>№ ХМС</code>), Bulgarian station names, and
+  river names.</li>
+<li><a href="https://www.danubehis.org/">ICPDR DanubeHIS</a>:
+  six NIMH hydrometric station pages (<code>BG16850_HYDRO</code>, <code>BG18850_HYDRO</code>,
+  <code>BG21800_HYDRO</code>, <code>BG22800_HYDRO</code>, <code>BG23850_HYDRO</code>, <code>BG31830_HYDRO</code>)
+  cross-checking NIMH coordinates as <code>EPSG:4326</code> decimal degrees within
+  <code>0.0005°</code>.</li>
+</ul>
+<p>The station count (<code>68</code>) and product count (<code>2</code>) describe the packaged
+catalogue snapshot (<code>2026-11-30</code>). Live example outputs were checked on
+<code>2026-11-30</code> against the <code>2026-11-29</code> and <code>2026-11-30</code> daily CSVs. A
+successful example retrieval does not establish continuous coverage across
+other dates, stations, or series. The
+<a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>
+retains the captured inputs and verification commands.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2908 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for downloading global river gauge data">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/au_bom/">
+      
+      
+        <link rel="prev" href="../ar_ina/">
+      
+      
+        <link rel="next" href="../at_ehyd/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Australia (BoM) - RivRetrieve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#australia-bureau-of-meteorology-bom" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Australia (BoM)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ar_ina/" class="md-tabs__link">
+          
+  
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discharge-has-two-daily-means-selecting-by-quantity-alone-returns-both" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discharge has two daily means; selecting by quantity alone returns both
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-source-identities-can-share-one-product-at-one-station" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two source identities can share one product at one station
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-and-data-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time and data status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usgs_nwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#discharge-has-two-daily-means-selecting-by-quantity-alone-returns-both" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Discharge has two daily means; selecting by quantity alone returns both
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#two-source-identities-can-share-one-product-at-one-station" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Two source identities can share one product at one station
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-and-data-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time and data status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Australia: Bureau of Meteorology (BoM)
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `au_bom` |
+| Country | Australia |
+| Published by | Bureau of Meteorology (BoM), Water Data Online |
+| Quantities | Discharge, stage, water temperature |
+| Stations in the catalogue | 8,120 river-gauge stations, all with at least one selectable series |
+| Station metadata | Station name only. See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None |
+| Licence stated by BoM | Creative Commons Attribution (see [Terms and citation](#terms-and-citation)) |
+| Agency documentation | [Water Data Online](https://www.bom.gov.au/waterdata/) |
+
+No credentials are required for catalogue browsing or retrieval. Retrieve
+five days of published daily mean stage at station `410730`:
+
+```python
+import rivretrieve as rr
+
+selection = rr.find(
+    provider=&#34;au_bom&#34;,
+    station=&#34;410730&#34;,
+    quantity=&#34;stage&#34;,
+    frequency=&#34;P1D&#34;,
+    statistic=&#34;mean&#34;,
+)
+
+result = rr.fetch(selection, start=&#34;2026-10-28&#34;, end=&#34;2026-11-01&#34;, cache=&#34;bypass&#34;)
+
+preview = result.data.select(&#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;)
+print(preview.write_csv(float_precision=3), end=&#34;&#34;)
+
+print(result.data.height)
+for issue in result.issues:
+    print(f&#34;{issue.severity}: {issue.message}&#34;)
+```
+
+Output:
+
+```text
+time,time_zone,value,unit
+2026-10-28T00:00:00.000000,+10:00,0.607,m
+2026-10-29T00:00:00.000000,+10:00,0.598,m
+2026-10-30T00:00:00.000000,+10:00,0.591,m
+2026-10-31T00:00:00.000000,+10:00,0.590,m
+2026-11-01T00:00:00.000000,+10:00,0.593,m
+5
+```
+
+The request returned five daily means in metres, each labelled with BoM&#39;s
+stated `+10:00` offset. This output was checked on 2026-11-29. See
+[Usage](../usage.md) for general selection and result handling.
+
+## Who measures, and who publishes
+
+BoM operates Australia&#39;s national water-data service, Water Data Online,
+which republishes discharge, stage and water temperature records collected
+by BoM and by state and territory water agencies across the country.
+RivRetrieve reads Water Data Online&#39;s public web service (KiWIS); it does
+not identify, station by station, which agency originally collected a record.
+
+## What you can retrieve
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `DMQaQc.Merged.HourlyMean.HR` | Hourly | Mean | cumec | m3/s |
+| `discharge` | `DMQaQc.Merged.DailyMean.24HR` (`variant=&#34;24hr&#34;`) | Daily | Mean | cumec | m3/s |
+| `discharge` | `DMQaQc.Merged.DailyMean.09HR` (`variant=&#34;09hr&#34;`) | Daily | Mean | cumec | m3/s |
+| `discharge` | `DMQaQc.Merged.DailyMax.24HR` | Daily | Max | cumec | m3/s |
+| `discharge` | `DMQaQc.Merged.DailyMin.24HR` | Daily | Min | cumec | m3/s |
+| `discharge` | `DMQaQc.Merged.MonthlyMean.CalMonth` | Monthly | Mean | cumec | m3/s |
+| `discharge` | `DMQaQc.Merged.YearlyMean.CalYear` | Yearly | Mean | cumec | m3/s |
+| `stage` | `DMQaQc.Merged.HourlyMean.HR` | Hourly | Mean | m | m |
+| `stage` | `DMQaQc.Merged.DailyMean.24HR` | Daily | Mean | m | m |
+| `stage` | `DMQaQc.Merged.DailyMax.24HR` | Daily | Max | m | m |
+| `stage` | `DMQaQc.Merged.DailyMin.24HR` | Daily | Min | m | m |
+| `stage` | `DMQaQc.Merged.MonthlyMean.CalMonth` | Monthly | Mean | m | m |
+| `stage` | `DMQaQc.Merged.YearlyMean.CalYear` | Yearly | Mean | m | m |
+| `temperature` | `DMQaQc.Merged.DailyMean.24HR` | Daily | Mean | °C | degC |
+| `temperature` | `DMQaQc.Merged.DailyMax.24HR` | Daily | Max | °C | degC |
+| `temperature` | `DMQaQc.Merged.DailyMin.24HR` | Daily | Min | °C | degC |
+| `temperature` | `DMQaQc.Merged.MonthlyMean.CalMonth` | Monthly | Mean | °C | degC |
+| `temperature` | `DMQaQc.Merged.YearlyMean.CalYear` | Yearly | Mean | °C | degC |
+
+The source field is BoM&#39;s own `ts_name`. Only `DailyMean.24HR` and
+`DailyMean.09HR` share one quantity, frequency and statistic
+(`discharge`/Daily/Mean), so RivRetrieve names that one distinction with
+`variant` (see [Discharge has two daily
+means](#discharge-has-two-daily-means-selecting-by-quantity-alone-returns-both)
+below); every other row&#39;s `ts_name` is unique under its own quantity,
+frequency and statistic, so `variant` stays unset for it. Of the catalogue&#39;s
+8,120 stations, 5,712 have at least one discharge series, 6,698 a stage
+series and 2,848 a water-temperature series.
+
+These units require no numerical scaling. Stage is water level; BoM does not
+state a vertical datum for it, so RivRetrieve has not established one. Water
+temperature has no hourly series; BoM publishes it at daily resolution and
+coarser only. A station being listed for a quantity does not guarantee
+observations for every period requested, and a successful short request does
+not establish continuous historical coverage.
+
+## Discharge has two daily means; selecting by quantity alone returns both
+
+BoM publishes two different daily-mean discharge series for many stations:
+one averaged over the calendar day, midnight to midnight
+(`discharge_daily_mean_24hr`), and one averaged over the hydrological day,
+9am to 9am (`discharge_daily_mean_09hr`), the convention used by the
+independently published CAMELS-AUS streamflow dataset. These give different
+values for the same date; neither is a less precise version of the other.
+
+Nothing in RivRetrieve&#39;s physical selection filters (`quantity`, `frequency`,
+`statistic`) distinguishes the two series, so a request without narrowing
+retrieves both. BoM names this distinction itself, so RivRetrieve carries it
+as a `variant` (`&#34;24hr&#34;` or `&#34;09hr&#34;`), the same mechanism used for
+[an agency publishing more than one version](../usage.md#when-an-agency-publishes-more-than-one-version):
+
+```python
+import rivretrieve as rr
+
+selection = rr.find(
+    provider=&#34;au_bom&#34;,
+    station=&#34;138020A&#34;,
+    quantity=&#34;discharge&#34;,
+    frequency=&#34;P1D&#34;,
+    statistic=&#34;mean&#34;,
+)
+print(sorted(rr.series(selection)[&#34;product_id&#34;].to_list()))
+
+hydrological_day = rr.pick(selection, variant=&#34;09hr&#34;)
+result = rr.fetch(hydrological_day, start=&#34;2026-10-28&#34;, end=&#34;2026-11-01&#34;, cache=&#34;bypass&#34;)
+
+print(result.data[&#34;product_id&#34;].unique().to_list())
+print(sorted(rr.series(result)[&#34;variant&#34;].drop_nulls().to_list()))
+print(result.data.select(&#34;time&#34;, &#34;value&#34;, &#34;unit&#34;).write_csv(float_precision=3), end=&#34;&#34;)
+```
+
+Output:
+
+```text
+[&#39;discharge_daily_mean_09hr&#39;, &#39;discharge_daily_mean_24hr&#39;]
+[&#39;discharge_daily_mean_09hr&#39;]
+[&#39;09hr&#39;, &#39;09hr&#39;]
+time,value,unit
+2026-10-28T09:00:00.000000,162.815,m3/s
+2026-10-29T09:00:00.000000,105.281,m3/s
+2026-10-30T09:00:00.000000,68.452,m3/s
+2026-10-31T09:00:00.000000,45.926,m3/s
+2026-11-01T09:00:00.000000,34.559,m3/s
+```
+
+`result.data` already holds only the requested variant&#39;s rows; no filtering
+by `product_id` afterward is needed, though `result.data` itself has no
+`variant` column (`rr.series(result)` does). Unlike `br_ana`&#39;s
+`bruto`/`consistido` pair, `rr.series(selection)[&#34;variant&#34;]` is not yet set
+before the request: BoM&#39;s own series identity, like its `series_id` (see
+below), is confirmed only once a response names a concrete source series,
+not from the offline catalogue alone. `rr.series(result)[&#34;variant&#34;]` resolves
+to `&#34;09hr&#34;` only once the response is back. Restricting by `variant` before
+fetching still resolves correctly, as shown above, but warns
+`selection.unresolved_inventory` on the way, since the catalogue cannot
+settle the restriction by itself. Because of this, the request still fetches
+both the `24hr` and `09hr` series over HTTP before discarding the one that
+does not match, emitting a second warning (`source.no_match`) for the
+discarded one; `result.data` ends up correct either way. Restricting an
+already-fetched result instead has no such warnings, because the real
+identities are known by then:
+
+```python
+full_result = rr.fetch(selection, start=&#34;2026-10-28&#34;, end=&#34;2026-11-01&#34;, cache=&#34;bypass&#34;)
+narrowed = rr.pick(full_result, variant=&#34;09hr&#34;)
+print(narrowed.data[&#34;product_id&#34;].unique().to_list())
+```
+
+Output:
+
+```text
+[&#39;discharge_daily_mean_09hr&#39;]
+```
+
+On these same dates, the calendar-day mean (`variant=&#34;24hr&#34;`) gives 103.069,
+86.354, 52.289, 38.572 and 30.721 m3/s, a wide and genuine difference from
+the hydrological-day mean above, not a rounding variation. Decide which one
+you need before reading the values.
+
+## Two source identities can share one product at one station
+
+Separately from the `24hr`/`09hr` distinction above, BoM&#39;s own internal
+catalogue sometimes carries two different source series identities
+(`ts_id`) for what is otherwise the same quantity, frequency, statistic and
+station, with no field in BoM&#39;s catalogue saying which one is current. At
+station `138020A`, `discharge_daily_mean_24hr` is one such case. Continuing
+the example above:
+
+```python
+calendar_day = rr.pick(selection, variant=&#34;24hr&#34;)
+calendar_result = rr.fetch(calendar_day, start=&#34;2026-10-28&#34;, end=&#34;2026-11-01&#34;, cache=&#34;bypass&#34;)
+
+catalogued = rr.series(calendar_result).filter(rr.series(calendar_result)[&#34;product_id&#34;] == &#34;discharge_daily_mean_24hr&#34;)
+print(catalogued[&#34;series_id&#34;].to_list())
+
+print(calendar_result.data[&#34;series_id&#34;].unique().to_list())
+```
+
+Output:
+
+```text
+[&#39;74d8ea8c938349f8fb941c40cea5a031637df8e30b6e432bba2d5871d263852f&#39;, &#39;ebf223503b5e04ccc59a003034e090aa476187965f1180d898a496e260f3b317&#39;]
+[&#39;ebf223503b5e04ccc59a003034e090aa476187965f1180d898a496e260f3b317&#39;]
+```
+
+Two source identities are catalogued for this one product at this one
+station, but only one of them returned rows for this period; the other
+returned none. RivRetrieve keeps both as distinct `series_id` values rather
+than guessing which one to discard, and both carry the same `variant`
+(`&#34;24hr&#34;`): BoM names no distinction between the two, unlike the `24hr`/`09hr`
+pair above. Check which one has rows rather than assuming either in advance;
+the one that is empty today is not necessarily the one that will be empty for
+a different period.
+
+## Time and data status
+
+BoM labels every returned timestamp with an explicit `+10:00` offset.
+RivRetrieve returns that wall-clock value in `time`, paired with
+`time_zone=&#34;+10:00&#34;`: read both columns together, since the datetime column
+itself is timezone-naive. BoM&#39;s service does not name a time zone (such as
+AEST) for this offset, so RivRetrieve does not supply one.
+
+Although BoM serializes every response in `+10:00`, daily, monthly and yearly
+series remain anchored to the local standard time of the contributing state or
+territory agency (`+08:00` in Western Australia, `+09:30` in South Australia
+and the Northern Territory, `+10:00` in eastern states), with no daylight-saving
+shift. As a result, `24HR` daily, monthly and yearly timestamps arrive at
+`00:00` for `+10:00` series, `00:30` for `+09:30` series, and `02:00` for
+`+08:00` series; `09HR` daily timestamps arrive at `09:00`, `09:30`, and
+`11:00` respectively. Two series at the same station can use different local
+anchors: for example, at South Australian station `A5131021`, daily discharge
+is stamped at `00:00+10:00` while daily water temperature is stamped at
+`00:30+10:00`. RivRetrieve preserves each returned `+10:00` timestamp verbatim
+and records each populated series&#39;s established wall-clock anchor in
+`label_time` (`00:00`, `00:30`, or `02:00` for `24HR`, monthly, and yearly
+series; `09:00`, `09:30`, or `11:00` for `09HR` series).
+
+BoM publishes a `Quality Code` and `Quality Code Name` per observation (for
+example `10`/`quality-A`, `-1`/`quality-E`). RivRetrieve keeps the default
+observation table in `result.data` unchanged and preserves both fields as
+observation annotations, under schema `au_bom.quality`:
+
+| Field | Type |
+|---|---|
+| `Quality_Code` | `Int64` |
+| `Quality_Code_Name` | `String` |
+
+Inspect available annotation fields and join them onto the observations
+fetched at the start of this page:
+
+```python
+print(rr.annotations(result).select(&#34;schema&#34;, &#34;name&#34;, &#34;dtype&#34;, &#34;row_count&#34;).write_csv(), end=&#34;&#34;)
+
+annotated = result.to_polars(annotations=True).select(&#34;time&#34;, &#34;value&#34;, &#34;unit&#34;, &#34;Quality_Code&#34;, &#34;Quality_Code_Name&#34;)
+print(annotated.write_csv(float_precision=3), end=&#34;&#34;)
+```
+
+Output:
+
+```text
+schema,name,dtype,row_count
+au_bom.quality,Quality_Code,Int64,5
+au_bom.quality,Quality_Code_Name,String,5
+time,value,unit,Quality_Code,Quality_Code_Name
+2026-10-28T00:00:00.000000,0.607,m,10,quality-A
+2026-10-29T00:00:00.000000,0.598,m,10,quality-A
+2026-10-30T00:00:00.000000,0.591,m,10,quality-A
+2026-10-31T00:00:00.000000,0.590,m,10,quality-A
+2026-11-01T00:00:00.000000,0.593,m,10,quality-A
+```
+
+This annotation output was checked on 2026-11-29 (`410730` stage from the
+first example above; BoM revises recent observations as they move from
+provisional status to final `quality-A`, so a quality code recorded here is
+not a permanent property of that observation).
+
+Both fields are published together or not at all, and either can be null even
+when the other carries a value. These are BoM&#39;s own descriptions of the
+observation&#39;s processing status, not a RivRetrieve quality judgement:
+RivRetrieve does not filter observations by this code or rank them.
+
+A published null remains a row with `value=null` rather than being dropped.
+An absent observation supplies no row. A failed request remains an issue and
+an identified outcome alongside independent successful records. Check
+[issues](../usage.md#issues) before interpreting gaps or empty results.
+
+BoM&#39;s service does not publish a numeric request-rate limit.
+
+A small number of stations carry physically implausible coordinates exactly as
+BoM&#39;s own `getStationList` publishes them. Several Seqwater (Queensland)
+stations report a longitude near -153.6° to -153.9° (the Pacific Ocean, not
+Queensland), and a separate group reports a latitude near -85.5°
+(Antarctica) alongside inconsistent longitudes. RivRetrieve preserves these
+values unchanged rather than silently discarding or correcting them; check
+a station&#39;s coordinates against another source before relying on them.
+
+## Terms and citation
+
+BoM&#39;s Water Data Online portal states:
+
+&gt; Unless otherwise noted, all material on this page is licensed under the Creative Commons Attribution Australia Licence
+
+BoM&#39;s general copyright page separately gives this attribution wording where
+a Creative Commons licence applies:
+
+&gt; Bureau of Meteorology, © Commonwealth of Australia. Licensed from the Commonwealth of Australia under a Creative Commons Attribution 4.0 International licence.
+
+The two pages name different versions of a Creative Commons Attribution
+licence (an Australian port versus the international 4.0 version) rather
+than stating one consistent version for this service. `rr.providers()` and
+the retrieved result&#39;s provenance record both of these statements; review
+them yourself for your use before republishing BoM data.
+
+## Sources
+
+Publisher pages checked on 2026-11-04:
+
+- [Water Data Online](https://www.bom.gov.au/waterdata/): the public web
+  service (KiWIS) RivRetrieve reads.
+- [BoM copyright page](https://www.bom.gov.au/other/copyright.shtml):
+  general licence and attribution wording.
+
+The station counts and series tables above describe the packaged catalogue.
+The [private verification archive](https://github.com/RivRetrieve/verification-evidence#readme)
+retains the commands, retained source responses and the limits of these
+checks, including a cross-check of the `24hr`/`09hr` distinction against the
+independently published CAMELS-AUS v2 streamflow dataset.
+</textarea>
+
+<h1 id="australia-bureau-of-meteorology-bom">Australia: Bureau of Meteorology (BoM)</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>au_bom</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Australia</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>Bureau of Meteorology (BoM), Water Data Online</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Discharge, stage, water temperature</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>8,120 river-gauge stations, all with at least one selectable series</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name only. See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Licence stated by BoM</td>
+<td>Creative Commons Attribution (see <a href="#terms-and-citation">Terms and citation</a>)</td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://www.bom.gov.au/waterdata/">Water Data Online</a></td>
+</tr>
+</tbody>
+</table>
+<p>No credentials are required for catalogue browsing or retrieval. Retrieve
+five days of published daily mean stage at station <code>410730</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;au_bom&quot;</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;410730&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;stage&quot;</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2026-10-28&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2026-11-01&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(</span><span class="n">float_precision</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">:</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">severity</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">issue</span><span class="o">.</span><span class="n">message</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>time,time_zone,value,unit
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2026-10-28T00:00:00.000000,+10:00,0.607,m
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2026-10-29T00:00:00.000000,+10:00,0.598,m
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2026-10-30T00:00:00.000000,+10:00,0.591,m
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>2026-10-31T00:00:00.000000,+10:00,0.590,m
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>2026-11-01T00:00:00.000000,+10:00,0.593,m
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>5
+</span></code></pre></div>
+<p>The request returned five daily means in metres, each labelled with BoM's
+stated <code>+10:00</code> offset. This output was checked on 2026-11-29. See
+<a href="../../usage/">Usage</a> for general selection and result handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p>BoM operates Australia's national water-data service, Water Data Online,
+which republishes discharge, stage and water temperature records collected
+by BoM and by state and territory water agencies across the country.
+RivRetrieve reads Water Data Online's public web service (KiWIS); it does
+not identify, station by station, which agency originally collected a record.</p>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>DMQaQc.Merged.HourlyMean.HR</code></td>
+<td>Hourly</td>
+<td>Mean</td>
+<td>cumec</td>
+<td>m3/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>DMQaQc.Merged.DailyMean.24HR</code> (<code>variant="24hr"</code>)</td>
+<td>Daily</td>
+<td>Mean</td>
+<td>cumec</td>
+<td>m3/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>DMQaQc.Merged.DailyMean.09HR</code> (<code>variant="09hr"</code>)</td>
+<td>Daily</td>
+<td>Mean</td>
+<td>cumec</td>
+<td>m3/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>DMQaQc.Merged.DailyMax.24HR</code></td>
+<td>Daily</td>
+<td>Max</td>
+<td>cumec</td>
+<td>m3/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>DMQaQc.Merged.DailyMin.24HR</code></td>
+<td>Daily</td>
+<td>Min</td>
+<td>cumec</td>
+<td>m3/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>DMQaQc.Merged.MonthlyMean.CalMonth</code></td>
+<td>Monthly</td>
+<td>Mean</td>
+<td>cumec</td>
+<td>m3/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>DMQaQc.Merged.YearlyMean.CalYear</code></td>
+<td>Yearly</td>
+<td>Mean</td>
+<td>cumec</td>
+<td>m3/s</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>DMQaQc.Merged.HourlyMean.HR</code></td>
+<td>Hourly</td>
+<td>Mean</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>DMQaQc.Merged.DailyMean.24HR</code></td>
+<td>Daily</td>
+<td>Mean</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>DMQaQc.Merged.DailyMax.24HR</code></td>
+<td>Daily</td>
+<td>Max</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>DMQaQc.Merged.DailyMin.24HR</code></td>
+<td>Daily</td>
+<td>Min</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>DMQaQc.Merged.MonthlyMean.CalMonth</code></td>
+<td>Monthly</td>
+<td>Mean</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>DMQaQc.Merged.YearlyMean.CalYear</code></td>
+<td>Yearly</td>
+<td>Mean</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>DMQaQc.Merged.DailyMean.24HR</code></td>
+<td>Daily</td>
+<td>Mean</td>
+<td>°C</td>
+<td>degC</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>DMQaQc.Merged.DailyMax.24HR</code></td>
+<td>Daily</td>
+<td>Max</td>
+<td>°C</td>
+<td>degC</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>DMQaQc.Merged.DailyMin.24HR</code></td>
+<td>Daily</td>
+<td>Min</td>
+<td>°C</td>
+<td>degC</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>DMQaQc.Merged.MonthlyMean.CalMonth</code></td>
+<td>Monthly</td>
+<td>Mean</td>
+<td>°C</td>
+<td>degC</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>DMQaQc.Merged.YearlyMean.CalYear</code></td>
+<td>Yearly</td>
+<td>Mean</td>
+<td>°C</td>
+<td>degC</td>
+</tr>
+</tbody>
+</table>
+<p>The source field is BoM's own <code>ts_name</code>. Only <code>DailyMean.24HR</code> and
+<code>DailyMean.09HR</code> share one quantity, frequency and statistic
+(<code>discharge</code>/Daily/Mean), so RivRetrieve names that one distinction with
+<code>variant</code> (see <a href="#discharge-has-two-daily-means-selecting-by-quantity-alone-returns-both">Discharge has two daily
+means</a>
+below); every other row's <code>ts_name</code> is unique under its own quantity,
+frequency and statistic, so <code>variant</code> stays unset for it. Of the catalogue's
+8,120 stations, 5,712 have at least one discharge series, 6,698 a stage
+series and 2,848 a water-temperature series.</p>
+<p>These units require no numerical scaling. Stage is water level; BoM does not
+state a vertical datum for it, so RivRetrieve has not established one. Water
+temperature has no hourly series; BoM publishes it at daily resolution and
+coarser only. A station being listed for a quantity does not guarantee
+observations for every period requested, and a successful short request does
+not establish continuous historical coverage.</p>
+<h2 id="discharge-has-two-daily-means-selecting-by-quantity-alone-returns-both">Discharge has two daily means; selecting by quantity alone returns both</h2>
+<p>BoM publishes two different daily-mean discharge series for many stations:
+one averaged over the calendar day, midnight to midnight
+(<code>discharge_daily_mean_24hr</code>), and one averaged over the hydrological day,
+9am to 9am (<code>discharge_daily_mean_09hr</code>), the convention used by the
+independently published CAMELS-AUS streamflow dataset. These give different
+values for the same date; neither is a less precise version of the other.</p>
+<p>Nothing in RivRetrieve's physical selection filters (<code>quantity</code>, <code>frequency</code>,
+<code>statistic</code>) distinguishes the two series, so a request without narrowing
+retrieves both. BoM names this distinction itself, so RivRetrieve carries it
+as a <code>variant</code> (<code>"24hr"</code> or <code>"09hr"</code>), the same mechanism used for
+<a href="../../usage/#when-an-agency-publishes-more-than-one-version">an agency publishing more than one version</a>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;au_bom&quot;</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;138020A&quot;</span><span class="p">,</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">)</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">selection</span><span class="p">)[</span><span class="s2">&quot;product_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_list</span><span class="p">()))</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="n">hydrological_day</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;09hr&quot;</span><span class="p">)</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">hydrological_day</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2026-10-28&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2026-11-01&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;product_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">to_list</span><span class="p">())</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a><span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">result</span><span class="p">)[</span><span class="s2">&quot;variant&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">drop_nulls</span><span class="p">()</span><span class="o">.</span><span class="n">to_list</span><span class="p">()))</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(</span><span class="n">float_precision</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>[&#39;discharge_daily_mean_09hr&#39;, &#39;discharge_daily_mean_24hr&#39;]
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>[&#39;discharge_daily_mean_09hr&#39;]
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>[&#39;09hr&#39;, &#39;09hr&#39;]
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>time,value,unit
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>2026-10-28T09:00:00.000000,162.815,m3/s
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>2026-10-29T09:00:00.000000,105.281,m3/s
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>2026-10-30T09:00:00.000000,68.452,m3/s
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>2026-10-31T09:00:00.000000,45.926,m3/s
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>2026-11-01T09:00:00.000000,34.559,m3/s
+</span></code></pre></div>
+<p><code>result.data</code> already holds only the requested variant's rows; no filtering
+by <code>product_id</code> afterward is needed, though <code>result.data</code> itself has no
+<code>variant</code> column (<code>rr.series(result)</code> does). Unlike <code>br_ana</code>'s
+<code>bruto</code>/<code>consistido</code> pair, <code>rr.series(selection)["variant"]</code> is not yet set
+before the request: BoM's own series identity, like its <code>series_id</code> (see
+below), is confirmed only once a response names a concrete source series,
+not from the offline catalogue alone. <code>rr.series(result)["variant"]</code> resolves
+to <code>"09hr"</code> only once the response is back. Restricting by <code>variant</code> before
+fetching still resolves correctly, as shown above, but warns
+<code>selection.unresolved_inventory</code> on the way, since the catalogue cannot
+settle the restriction by itself. Because of this, the request still fetches
+both the <code>24hr</code> and <code>09hr</code> series over HTTP before discarding the one that
+does not match, emitting a second warning (<code>source.no_match</code>) for the
+discarded one; <code>result.data</code> ends up correct either way. Restricting an
+already-fetched result instead has no such warnings, because the real
+identities are known by then:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">full_result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2026-10-28&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2026-11-01&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="n">narrowed</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">full_result</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;09hr&quot;</span><span class="p">)</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">narrowed</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;product_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">to_list</span><span class="p">())</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>[&#39;discharge_daily_mean_09hr&#39;]
+</span></code></pre></div>
+<p>On these same dates, the calendar-day mean (<code>variant="24hr"</code>) gives 103.069,
+86.354, 52.289, 38.572 and 30.721 m3/s, a wide and genuine difference from
+the hydrological-day mean above, not a rounding variation. Decide which one
+you need before reading the values.</p>
+<h2 id="two-source-identities-can-share-one-product-at-one-station">Two source identities can share one product at one station</h2>
+<p>Separately from the <code>24hr</code>/<code>09hr</code> distinction above, BoM's own internal
+catalogue sometimes carries two different source series identities
+(<code>ts_id</code>) for what is otherwise the same quantity, frequency, statistic and
+station, with no field in BoM's catalogue saying which one is current. At
+station <code>138020A</code>, <code>discharge_daily_mean_24hr</code> is one such case. Continuing
+the example above:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">calendar_day</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;24hr&quot;</span><span class="p">)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">calendar_result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">calendar_day</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2026-10-28&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2026-11-01&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="n">catalogued</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">calendar_result</span><span class="p">)</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">calendar_result</span><span class="p">)[</span><span class="s2">&quot;product_id&quot;</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;discharge_daily_mean_24hr&quot;</span><span class="p">)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">catalogued</span><span class="p">[</span><span class="s2">&quot;series_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_list</span><span class="p">())</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">calendar_result</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="s2">&quot;series_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">unique</span><span class="p">()</span><span class="o">.</span><span class="n">to_list</span><span class="p">())</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>[&#39;74d8ea8c938349f8fb941c40cea5a031637df8e30b6e432bba2d5871d263852f&#39;, &#39;ebf223503b5e04ccc59a003034e090aa476187965f1180d898a496e260f3b317&#39;]
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>[&#39;ebf223503b5e04ccc59a003034e090aa476187965f1180d898a496e260f3b317&#39;]
+</span></code></pre></div>
+<p>Two source identities are catalogued for this one product at this one
+station, but only one of them returned rows for this period; the other
+returned none. RivRetrieve keeps both as distinct <code>series_id</code> values rather
+than guessing which one to discard, and both carry the same <code>variant</code>
+(<code>"24hr"</code>): BoM names no distinction between the two, unlike the <code>24hr</code>/<code>09hr</code>
+pair above. Check which one has rows rather than assuming either in advance;
+the one that is empty today is not necessarily the one that will be empty for
+a different period.</p>
+<h2 id="time-and-data-status">Time and data status</h2>
+<p>BoM labels every returned timestamp with an explicit <code>+10:00</code> offset.
+RivRetrieve returns that wall-clock value in <code>time</code>, paired with
+<code>time_zone="+10:00"</code>: read both columns together, since the datetime column
+itself is timezone-naive. BoM's service does not name a time zone (such as
+AEST) for this offset, so RivRetrieve does not supply one.</p>
+<p>Although BoM serializes every response in <code>+10:00</code>, daily, monthly and yearly
+series remain anchored to the local standard time of the contributing state or
+territory agency (<code>+08:00</code> in Western Australia, <code>+09:30</code> in South Australia
+and the Northern Territory, <code>+10:00</code> in eastern states), with no daylight-saving
+shift. As a result, <code>24HR</code> daily, monthly and yearly timestamps arrive at
+<code>00:00</code> for <code>+10:00</code> series, <code>00:30</code> for <code>+09:30</code> series, and <code>02:00</code> for
+<code>+08:00</code> series; <code>09HR</code> daily timestamps arrive at <code>09:00</code>, <code>09:30</code>, and
+<code>11:00</code> respectively. Two series at the same station can use different local
+anchors: for example, at South Australian station <code>A5131021</code>, daily discharge
+is stamped at <code>00:00+10:00</code> while daily water temperature is stamped at
+<code>00:30+10:00</code>. RivRetrieve preserves each returned <code>+10:00</code> timestamp verbatim
+and records each populated series's established wall-clock anchor in
+<code>label_time</code> (<code>00:00</code>, <code>00:30</code>, or <code>02:00</code> for <code>24HR</code>, monthly, and yearly
+series; <code>09:00</code>, <code>09:30</code>, or <code>11:00</code> for <code>09HR</code> series).</p>
+<p>BoM publishes a <code>Quality Code</code> and <code>Quality Code Name</code> per observation (for
+example <code>10</code>/<code>quality-A</code>, <code>-1</code>/<code>quality-E</code>). RivRetrieve keeps the default
+observation table in <code>result.data</code> unchanged and preserves both fields as
+observation annotations, under schema <code>au_bom.quality</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Quality_Code</code></td>
+<td><code>Int64</code></td>
+</tr>
+<tr>
+<td><code>Quality_Code_Name</code></td>
+<td><code>String</code></td>
+</tr>
+</tbody>
+</table>
+<p>Inspect available annotation fields and join them onto the observations
+fetched at the start of this page:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nb">print</span><span class="p">(</span><span class="n">rr</span><span class="o">.</span><span class="n">annotations</span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;schema&quot;</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;dtype&quot;</span><span class="p">,</span> <span class="s2">&quot;row_count&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">annotated</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">to_polars</span><span class="p">(</span><span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="s2">&quot;Quality_Code&quot;</span><span class="p">,</span> <span class="s2">&quot;Quality_Code_Name&quot;</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">annotated</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(</span><span class="n">float_precision</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>schema,name,dtype,row_count
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>au_bom.quality,Quality_Code,Int64,5
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>au_bom.quality,Quality_Code_Name,String,5
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>time,value,unit,Quality_Code,Quality_Code_Name
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>2026-10-28T00:00:00.000000,0.607,m,10,quality-A
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>2026-10-29T00:00:00.000000,0.598,m,10,quality-A
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>2026-10-30T00:00:00.000000,0.591,m,10,quality-A
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>2026-10-31T00:00:00.000000,0.590,m,10,quality-A
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>2026-11-01T00:00:00.000000,0.593,m,10,quality-A
+</span></code></pre></div>
+<p>This annotation output was checked on 2026-11-29 (<code>410730</code> stage from the
+first example above; BoM revises recent observations as they move from
+provisional status to final <code>quality-A</code>, so a quality code recorded here is
+not a permanent property of that observation).</p>
+<p>Both fields are published together or not at all, and either can be null even
+when the other carries a value. These are BoM's own descriptions of the
+observation's processing status, not a RivRetrieve quality judgement:
+RivRetrieve does not filter observations by this code or rank them.</p>
+<p>A published null remains a row with <code>value=null</code> rather than being dropped.
+An absent observation supplies no row. A failed request remains an issue and
+an identified outcome alongside independent successful records. Check
+<a href="../../usage/#issues">issues</a> before interpreting gaps or empty results.</p>
+<p>BoM's service does not publish a numeric request-rate limit.</p>
+<p>A small number of stations carry physically implausible coordinates exactly as
+BoM's own <code>getStationList</code> publishes them. Several Seqwater (Queensland)
+stations report a longitude near -153.6° to -153.9° (the Pacific Ocean, not
+Queensland), and a separate group reports a latitude near -85.5°
+(Antarctica) alongside inconsistent longitudes. RivRetrieve preserves these
+values unchanged rather than silently discarding or correcting them; check
+a station's coordinates against another source before relying on them.</p>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>BoM's Water Data Online portal states:</p>
+<blockquote>
+<p>Unless otherwise noted, all material on this page is licensed under the Creative Commons Attribution Australia Licence</p>
+</blockquote>
+<p>BoM's general copyright page separately gives this attribution wording where
+a Creative Commons licence applies:</p>
+<blockquote>
+<p>Bureau of Meteorology, © Commonwealth of Australia. Licensed from the Commonwealth of Australia under a Creative Commons Attribution 4.0 International licence.</p>
+</blockquote>
+<p>The two pages name different versions of a Creative Commons Attribution
+licence (an Australian port versus the international 4.0 version) rather
+than stating one consistent version for this service. <code>rr.providers()</code> and
+the retrieved result's provenance record both of these statements; review
+them yourself for your use before republishing BoM data.</p>
+<h2 id="sources">Sources</h2>
+<p>Publisher pages checked on 2026-11-04:</p>
+<ul>
+<li><a href="https://www.bom.gov.au/waterdata/">Water Data Online</a>: the public web
+  service (KiWIS) RivRetrieve reads.</li>
+<li><a href="https://www.bom.gov.au/other/copyright.shtml">BoM copyright page</a>:
+  general licence and attribution wording.</li>
+</ul>
+<p>The station counts and series tables above describe the packaged catalogue.
+The <a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>
+retains the commands, retained source responses and the limits of these
+checks, including a cross-check of the <code>24hr</code>/<code>09hr</code> distinction against the
+independently published CAMELS-AUS v2 streamflow dataset.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

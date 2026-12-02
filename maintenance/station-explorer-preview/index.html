@@ -661,6 +661,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../providers/au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../providers/at_ehyd/" class="md-nav__link">
         
   
@@ -689,6 +717,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../providers/be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../providers/ba_fhmzbih/" class="md-nav__link">
         
   
@@ -697,6 +753,34 @@
     
   
     Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
   
 
     
@@ -753,6 +837,34 @@
     
   
     Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
   
 
     
@@ -857,6 +969,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../providers/ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../providers/fi_syke/" class="md-nav__link">
         
   
@@ -941,6 +1081,90 @@
   
   
     <li class="md-nav__item">
+      <a href="../../providers/de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../providers/lt_lhmt/" class="md-nav__link">
         
   
@@ -949,6 +1173,34 @@
     
   
     Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
   
 
     
@@ -1053,6 +1305,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../providers/si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../providers/ch_foen/" class="md-nav__link">
         
   
@@ -1089,6 +1369,34 @@
     
   
     Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
   
 
     
@@ -1584,6 +1892,7 @@ Run these commands from the repository root:
 ```sh
 uv sync --all-extras --dev
 uv run python docs/scripts/generate_station_catalogue.py
+uv run python docs/scripts/coverage_map.py --out docs/assets/coverage-map.png
 npm --prefix web/station-explorer ci
 npm --prefix web/station-explorer run build
 uv run mkdocs build --strict
@@ -1610,8 +1919,8 @@ the built site are local outputs, not source files to commit or review evidence.
 ## Review the request workflow
 
 - Click a count bubble to zoom into its gauges. Groups split as projected points
-  separate. Co-located markers spread out when clicked (MarkerCluster&#39;s spiderfy behavior),
-  so each gauge remains inspectable. Selected gauges and conflicts remain separate map symbols.
+  separate. Spiderfy spreads co-located gauges when clicked, so each gauge remains
+  inspectable. Selected gauges and conflicts remain separate map symbols.
 - Change discovery filters, inspect a gauge, and add it individually. Try **Add
   all matches** with a larger selection.
 - Set retrieval dates in **Python**, then inspect single-provider and
@@ -1645,11 +1954,11 @@ temporal support configure the requested observations for the entire selection
 and also narrow the map matches. Dates are retrieval settings, not catalogue
 coverage filters. Advanced physical and source-identity controls, series-fact details,
 and the general gauge list are not exposed in this iteration. Inspect individual
-gauges on the map; co-located gauges remain reachable through MarkerCluster spiderfy.
+gauges on the map; co-located gauges remain reachable through spiderfy.
 
-The snapshot has 75,270 catalogue entries, of which 74,115 have matching series.
-Entries without described series are not individually browsable in this reduced UI.
-This catalogue limit does not establish absence of observations.
+Catalogue entries without described supported series are not individually
+browsable in this reduced UI. This catalogue limit does not establish absence of
+observations.
 
 Python previews use Shiki with the official VS Code Light+ and Dark+ themes,
 selected by the documentation scheme. The preview shows at most ten station IDs;
@@ -1701,10 +2010,11 @@ With the MkDocs preview running, check the full catalogue inside the docs:
 DOCS_URL=http://127.0.0.1:8000 npm --prefix web/station-explorer run test:browser
 ```
 
-The last command measures initial loading, filtering, and adding a long selection.
-It checks that the explorer requests only localhost and basemap tiles. The existing
-documentation theme also requests Google fonts and GitHub repository metadata.
-It does not contact observation services or run generated retrieval code.
+The last command measures initial loading, painted map readiness, filtering, and
+adding a long selection. It checks that the explorer requests only localhost and
+basemap tiles. The existing documentation theme also requests Google fonts and
+GitHub repository metadata. It does not contact observation services or run
+generated retrieval code.
 </textarea>
 
 <h1 id="preview-the-station-explorer-locally">Preview the station explorer locally</h1>
@@ -1720,10 +2030,11 @@ uses the documentation background color.</p>
 Run these commands from the repository root:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--all-extras<span class="w"> </span>--dev
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>docs/scripts/generate_station_catalogue.py
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>npm<span class="w"> </span>--prefix<span class="w"> </span>web/station-explorer<span class="w"> </span>ci
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>npm<span class="w"> </span>--prefix<span class="w"> </span>web/station-explorer<span class="w"> </span>run<span class="w"> </span>build
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>serve<span class="w"> </span>-a<span class="w"> </span><span class="m">127</span>.0.0.1:8000
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>docs/scripts/coverage_map.py<span class="w"> </span>--out<span class="w"> </span>docs/assets/coverage-map.png
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>npm<span class="w"> </span>--prefix<span class="w"> </span>web/station-explorer<span class="w"> </span>ci
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>npm<span class="w"> </span>--prefix<span class="w"> </span>web/station-explorer<span class="w"> </span>run<span class="w"> </span>build
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>uv<span class="w"> </span>run<span class="w"> </span>mkdocs<span class="w"> </span>serve<span class="w"> </span>-a<span class="w"> </span><span class="m">127</span>.0.0.1:8000
 </span></code></pre></div>
 <p>Open <a href="http://127.0.0.1:8000/map/">http://127.0.0.1:8000/map/</a>. Keep the final command running during review;
 press Ctrl+C to stop it. These commands prepare and serve local files. They do
@@ -1742,8 +2053,8 @@ the built site are local outputs, not source files to commit or review evidence.
 <h2 id="review-the-request-workflow">Review the request workflow</h2>
 <ul>
 <li>Click a count bubble to zoom into its gauges. Groups split as projected points
-  separate. Co-located markers spread out when clicked (MarkerCluster's spiderfy behavior),
-  so each gauge remains inspectable. Selected gauges and conflicts remain separate map symbols.</li>
+  separate. Spiderfy spreads co-located gauges when clicked, so each gauge remains
+  inspectable. Selected gauges and conflicts remain separate map symbols.</li>
 <li>Change discovery filters, inspect a gauge, and add it individually. Try <strong>Add
   all matches</strong> with a larger selection.</li>
 <li>Set retrieval dates in <strong>Python</strong>, then inspect single-provider and
@@ -1776,10 +2087,10 @@ temporal support configure the requested observations for the entire selection
 and also narrow the map matches. Dates are retrieval settings, not catalogue
 coverage filters. Advanced physical and source-identity controls, series-fact details,
 and the general gauge list are not exposed in this iteration. Inspect individual
-gauges on the map; co-located gauges remain reachable through MarkerCluster spiderfy.</p>
-<p>The snapshot has 75,270 catalogue entries, of which 74,115 have matching series.
-Entries without described series are not individually browsable in this reduced UI.
-This catalogue limit does not establish absence of observations.</p>
+gauges on the map; co-located gauges remain reachable through spiderfy.</p>
+<p>Catalogue entries without described supported series are not individually
+browsable in this reduced UI. This catalogue limit does not establish absence of
+observations.</p>
 <p>Python previews use Shiki with the official VS Code Light+ and Dark+ themes,
 selected by the documentation scheme. The preview shows at most ten station IDs;
 copying returns every selected gauge in complete plain Python. Shortened previews
@@ -1818,10 +2129,11 @@ the owner's hands-on review. Report usability problems and stop for feedback.</p
 <p>With the MkDocs preview running, check the full catalogue inside the docs:</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nv">DOCS_URL</span><span class="o">=</span>http://127.0.0.1:8000<span class="w"> </span>npm<span class="w"> </span>--prefix<span class="w"> </span>web/station-explorer<span class="w"> </span>run<span class="w"> </span>test:browser
 </span></code></pre></div>
-<p>The last command measures initial loading, filtering, and adding a long selection.
-It checks that the explorer requests only localhost and basemap tiles. The existing
-documentation theme also requests Google fonts and GitHub repository metadata.
-It does not contact observation services or run generated retrieval code.</p>
+<p>The last command measures initial loading, painted map readiness, filtering, and
+adding a long selection. It checks that the explorer requests only localhost and
+basemap tiles. The existing documentation theme also requests Google fonts and
+GitHub repository metadata. It does not contact observation services or run
+generated retrieval code.</p>
 
 
 

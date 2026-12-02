@@ -1,0 +1,2679 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for downloading global river gauge data">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/nl_rws/">
+      
+      
+        <link rel="prev" href="../lt_lhmt/">
+      
+      
+        <link rel="next" href="../no_nve/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Netherlands (Rijkswaterstaat) - RivRetrieve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#netherlands-rijkswaterstaat" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Netherlands (Rijkswaterstaat)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ar_ina/" class="md-tabs__link">
+          
+  
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What you can retrieve">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vertical-datums" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertical datums
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parallel-measurement-methods-variant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parallel measurement methods (variant)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nvt-and-gem24h-series-historical-depth-and-unestablished-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NVT and GEM24H series, historical depth, and unestablished semantics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time zone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quality-annotations-and-missing-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quality annotations and missing values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-of-use-and-attribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms of use and attribution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usgs_nwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What you can retrieve">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vertical-datums" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertical datums
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parallel-measurement-methods-variant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parallel measurement methods (variant)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nvt-and-gem24h-series-historical-depth-and-unestablished-semantics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NVT and GEM24H series, historical depth, and unestablished semantics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time zone
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#quality-annotations-and-missing-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quality annotations and missing values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-of-use-and-attribution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms of use and attribution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Netherlands: Rijkswaterstaat
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `nl_rws` |
+| Country | Netherlands |
+| Published by | Rijkswaterstaat (executive agency of the Dutch Ministry of Infrastructure and Water Management) |
+| Read from | Rijkswaterstaat Waterwebservices DDAPI 2.0 (`ddapi20-waterwebservices.rijkswaterstaat.nl`) |
+| Quantities | Discharge, stage and surface water temperature |
+| Stations in the catalogue | 689. Availability depends on quantity and product |
+| Station metadata | Station name (`Naam`). See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None |
+| Licence stated by Rijkswaterstaat | Public Domain Mark 1.0 / CC0 1.0 |
+| Agency documentation | [Rijkswaterstaat Waterdata](https://rijkswaterstaatdata.nl/onze-data/waterdata/) |
+
+RivRetrieve reads open surface-water observations from Rijkswaterstaat&#39;s
+Waterwebservices DDAPI 2.0. Retrieve one week of daily mean discharge at
+Lobith (`lobith.bovenrijn.tolkamer`) on the Rhine:
+
+```python
+import rivretrieve as rr
+
+selection = rr.find(
+    provider=&#34;nl_rws&#34;,
+    station=&#34;lobith.bovenrijn.tolkamer&#34;,
+    quantity=&#34;discharge&#34;,
+    frequency=&#34;P1D&#34;,
+    statistic=&#34;mean&#34;,
+)
+
+result = rr.fetch(selection, start=&#34;2020-03-01&#34;, end=&#34;2020-03-07&#34;, cache=&#34;bypass&#34;)
+
+preview = result.data.select(&#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;).head(3)
+print(preview.write_csv(), end=&#34;&#34;)
+
+print(result.data.height)
+print(result.issues)
+```
+
+Output:
+
+```text
+time,time_zone,value,unit
+2020-03-01T00:00:00.000000,+01:00,4312.0,m3/s
+2020-03-02T00:00:00.000000,+01:00,4487.0,m3/s
+2020-03-03T00:00:00.000000,+01:00,4721.0,m3/s
+7
+()
+```
+
+The request returned seven daily mean discharge values in m³/s from March 1 to
+7, 2020, with the first three shown in the preview. Every timestamp carries
+`+01:00`, and the empty tuple `()` means retrieval reported no issues (it does
+not establish the quality of the values).
+
+`cache=&#34;bypass&#34;` requests Rijkswaterstaat&#39;s service directly without reading or
+writing a local cache. Rijkswaterstaat publishes no numeric rate limit for
+DDAPI 2.0, and RivRetrieve&#39;s default operating recommendation
+(`rr.policy(&#34;nl_rws&#34;)`) paces live requests sequentially at `1.0 s`
+(`max_in_flight=1`).
+
+This output was checked live on 2026-11-30. Published values can change, so a
+later retrieval need not reproduce this output exactly. See
+[Usage](../usage.md) for general selection and result handling.
+
+## Who measures, and who publishes
+
+Rijkswaterstaat manages the national water network of the Netherlands and
+publishes surface-water measurements through Waterwebservices DDAPI 2.0.
+RivRetrieve admits only measured surface-water observations
+(`Compartiment = &#34;OW&#34;`, `ProcesType = &#34;meting&#34;`, `Groepering = &#34;&#34;`). Forecasts
+(`verwachting`), astronomical tides (`astronomisch`), and all non-empty
+`Groepering` series (such as `EXTMWTHTE2`, `GETETBRKD2`, `GETETM2`, and
+`GETETMSL2`) are excluded.
+
+The packaged catalogue contains 689 stations reported by Rijkswaterstaat in
+`ETRS89` and packaged as `EPSG:4258`, with station names from Rijkswaterstaat&#39;s
+`Naam` field. It applies a provider-specific pre-release filter to retain
+European Netherlands river, tidal lower-river, and flowing inland canal gauges.
+Offshore and North Sea coastal gauges, Wadden Sea and Ems-Dollard stations,
+Zeeland sea arms and Delta Works impounded basins (including Haringvliet and
+open Hollandsch Diep), IJsselmeer, Markermeer, and Randmeren stations,
+coastal and lake barrier sluices, isolated recreational and swimming lakes, and
+Caribbean Netherlands (Bonaire) locations are excluded. No credentials or API
+keys are required. A station being listed does not guarantee data for every
+product or requested period, and Rijkswaterstaat&#39;s catalogue endpoint does not
+publish start or end dates per station.
+
+## What you can retrieve
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `Q` (`NVT`, `discharge_m3s_nvt`) / `WaardeBepalingsMethode` | Unknown | Unknown | m³/s | m³/s |
+| `discharge` | `Q` (`GEM24H`, `discharge_m3s_gem24h`) / `WaardeBepalingsMethode` | Daily (`P1D`) | Mean | m³/s | m³/s |
+| `stage` | `WATHTE` (`NAP`, `NVT`, `stage_nap_nvt`) / `WaardeBepalingsMethode` | Unknown | Unknown | cm | m |
+| `stage` | `WATHTE` (`NAP`, `GEM24H`, `stage_nap_gem24h`) / `WaardeBepalingsMethode` | Daily (`P1D`) | Mean | cm | m |
+| `stage` | `WATHTE` (`PLAATSLR`, `NVT`, `stage_plaatslr_nvt`) / `WaardeBepalingsMethode` | Unknown | Unknown | cm | m |
+| `stage` | `WATHTE` (`TAW`, `NVT`, `stage_taw_nvt`) / `WaardeBepalingsMethode` | Unknown | Unknown | cm | m |
+| `temperature` | `T` (`NVT`, `water_temperature_nvt`) / `WaardeBepalingsMethode` | Unknown | Unknown | °C | °C |
+| `temperature` | `T` (`GEM24H`, `water_temperature_gem24h`) / `WaardeBepalingsMethode` | Daily (`P1D`) | Mean | °C | °C |
+
+RivRetrieve converts stage published in centimetres (`cm`) to metres (`m`).
+Discharge in `m3/s` and water temperature in degrees Celsius (`oC` in the API,
+returned as `degC`) require no numeric rescaling.
+
+### Vertical datums
+
+Each stage series is relative to its named source datum in `vertical_datum`
+(`NAP`, `TAW`, or `PLAATSLR`). Series on different datums use distinct zero
+levels and must not be mixed without datum conversion:
+
+- **`NAP`** ([Normaal Amsterdams Peil](https://www.aquo.nl/index.php/Id-89c7de6c-bc0b-4687-9468-67180ee00922)):
+  Dutch national vertical reference plane (historically mean summer high water
+  of the IJ at Amsterdam; close to mean sea level at the Dutch coast, though
+  defined by a benchmark datum rather than mean sea level). Packaged with
+  `vertical_reference=&#34;above_sea_level&#34;` and `vertical_datum=&#34;NAP&#34;`.
+- **`TAW`** ([Tweede Algemene Waterpassing](https://www.aquo.nl/index.php/Id-2eaec7ee-b3b3-455c-a854-a3aa99484b1f)):
+  Belgian national vertical reference plane equal to mean low water of ordinary
+  spring tide at Oostende (*Oostends Peil*). Aquo notes that TAW zero lies
+  2.33 m below NAP zero. Packaged with `vertical_reference=&#34;above_sea_level&#34;`
+  and `vertical_datum=&#34;TAW&#34;`.
+- **`PLAATSLR`** ([t.o.v. plaatselijk referentievlak](https://www.aquo.nl/index.php/Id-23adb8b9-d3b7-4b1e-ac74-4f8cd49699f8)):
+  local reference plane whose vertical-reference category and relationship to
+  national datums are not established in the service metadata. Packaged with
+  `vertical_reference` unknown and `vertical_datum=&#34;PLAATSLR&#34;`.
+
+What remains unconfirmed in the retained evidence: DDAPI 2.0 `OphalenCatalogus`
+names these `Hoedanigheid` codes without publishing local zero offsets for
+`PLAATSLR` stations. Cross-check local datum metadata before converting between
+datums at transboundary or local-reference gauges.
+
+## Parallel measurement methods (`variant`)
+
+Rijkswaterstaat can publish more than one measurement method
+(`WaardeBepalingsMethode`) for the same station and product. For example,
+Lobith publishes discharge under both `other:F216` and `other:F230`. RivRetrieve
+keeps each measurement method as its own series rather than merging them,
+exposing the method code in `variant`. Inspect `variant` when selecting or
+comparing series at a station so you do not combine parallel methods
+unintentionally.
+
+## `NVT` and `GEM24H` series, historical depth, and unestablished semantics
+
+Rijkswaterstaat distinguishes unaggregated measurements (`NVT`) from 24-hour
+daily means (`GEM24H`):
+
+- **`GEM24H`** series are daily means (`frequency=&#34;P1D&#34;`, `statistic=&#34;mean&#34;`).
+  At major gauges they can span historical decades, though the exact day anchor
+  used to define each 24-hour mean is not established in the catalogue.
+- **`NVT`** series carry unaggregated observations whose sampling interval and
+  statistic are not established in the catalogue (`frequency=&#34;unknown&#34;`,
+  `statistic=&#34;unknown&#34;`). At many gauges modern `NVT` records are high
+  frequency (such as 10-minute intervals), while at some long-running gauges
+  such as Lobith `NVT` also includes historical daily readings reaching back to
+  1901.
+
+Because `NVT` cadence and statistic, `GEM24H` day anchor, and `PLAATSLR`
+vertical-reference category are not established by the service metadata,
+RivRetrieve leaves those facts unknown rather than assuming them.
+
+## Time zone
+
+Waterwebservices DDAPI 2.0 reports observation timestamps with a fixed `+01:00`
+offset throughout the year, including across European daylight-saving
+transitions. There is no spring or autumn clock jump in returned timestamps.
+
+## Quality annotations and missing values
+
+Every observation can carry source metadata under the `nl_rws.observation`
+annotation schema with two fields:
+
+- `statuswaarde`: Rijkswaterstaat&#39;s validation status from DDAPI 2.0
+  `OphalenCatalogus` `StatuswaardeLijst` (for example `Ongecontroleerd`,
+  `Gecontroleerd`, or `Definitief`).
+- `kwaliteitswaardecode`: the Aquo quality code from the
+  [`Kwaliteitsoordeel` domain table](https://www.aquo.nl/index.php/Id-1e17d9e6-4e0e-4f88-8fe5-c71f6a7931db)
+  attached to the observation (for example `&#34;00&#34;` for normal value, `&#34;25&#34;` for
+  a value interpolated in space and time, and `&#34;99&#34;` for gap value).
+
+Rijkswaterstaat marks missing observations using numeric sentinel values
+(`abs(value) &gt;= 1e37`, such as `9.99999e+37`, or `.999999E+38` in
+`Waarde_Alfanumeriek`) and `Kwaliteitswaardecode = &#34;99&#34;` (*Hiaat waarde*).
+RivRetrieve converts sentinel values (`abs(value) &gt;= 1e37`, non-finite values,
+`.999999E+38`) and missing `Waarde_Numeriek` fields to `null` in `value`. A row
+with `Kwaliteitswaardecode = &#34;99&#34;` and a finite numeric reading keeps that
+numeric reading in `value`, and the code `&#34;99&#34;` remains attached in
+`nl_rws.observation` so you can apply the agency&#39;s quality judgement yourself.
+In both cases the timestamp row and its annotation remain in the table.
+
+Pass `annotations=True` to `result.to_polars(...)` or `result.to_pandas(...)`
+to include `statuswaarde` and `kwaliteitswaardecode` alongside the readings, or
+call `rr.annotations(result)` to inspect the annotation schema and table. See
+[Source annotations](../usage.md#source-annotations) for general options. A
+period with no published observation supplies no row, and a failed request
+remains an issue alongside any successful records; check
+[issues](../usage.md#issues) before interpreting an empty result.
+
+## Terms of use and attribution
+
+Rijkswaterstaat publishes Waterwebservices data under Public Domain Mark 1.0 /
+CC0 1.0. Recommended attribution is `&#34;Bron: Rijkswaterstaat – Waterwebservices&#34;`.
+See [Rijkswaterstaat Waterdata](https://rijkswaterstaatdata.nl/onze-data/waterdata/)
+for current service terms, and `rr.policy(&#34;nl_rws&#34;)` for request pacing details.
+
+## Sources
+
+Publisher pages, Aquo standards, and endpoints checked on 2026-11-25 through 2026-11-30:
+
+- [Rijkswaterstaat Waterdata](https://rijkswaterstaatdata.nl/onze-data/waterdata/): service overview, licence, and attribution guidance.
+- Rijkswaterstaat Waterwebservices DDAPI 2.0 (`https://ddapi20-waterwebservices.rijkswaterstaat.nl`): `OphalenCatalogus` and `OphalenWaarnemingen` endpoints.
+- [Aquo Kwaliteitsoordeel domain table](https://www.aquo.nl/index.php/Id-1e17d9e6-4e0e-4f88-8fe5-c71f6a7931db): quality codes `&#34;00&#34;`, `&#34;25&#34;`, and `&#34;99&#34;`.
+- [Aquo GEM24H (Etmaalgemiddelde)](https://www.aquo.nl/index.php/Id-4b3daf74-8b50-4a9f-a959-7ddfd48a7da8): daily mean aggregation method.
+- Aquo Hoedanigheid vertical datum definitions: [`NAP`](https://www.aquo.nl/index.php/Id-89c7de6c-bc0b-4687-9468-67180ee00922), [`TAW`](https://www.aquo.nl/index.php/Id-2eaec7ee-b3b3-455c-a854-a3aa99484b1f), and [`PLAATSLR`](https://www.aquo.nl/index.php/Id-23adb8b9-d3b7-4b1e-ac74-4f8cd49699f8).
+- E-STREAMS (do Nascimento et al., 2024, *Scientific Data*): independent hydrological cross-check against 6 matched Rijkswaterstaat stations with overlapping daily discharge records (10,787 daily pairs, 4 exact matches and `r &gt;= 0.9999` across all 6).
+
+The station count describes the packaged catalogue. The example was retrieved
+live on 2026-11-30. The [private verification archive](https://github.com/RivRetrieve/verification-evidence#readme)
+retains commands, source checks, exact output and limitations.
+</textarea>
+
+<h1 id="netherlands-rijkswaterstaat">Netherlands: Rijkswaterstaat</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>nl_rws</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Netherlands</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>Rijkswaterstaat (executive agency of the Dutch Ministry of Infrastructure and Water Management)</td>
+</tr>
+<tr>
+<td>Read from</td>
+<td>Rijkswaterstaat Waterwebservices DDAPI 2.0 (<code>ddapi20-waterwebservices.rijkswaterstaat.nl</code>)</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Discharge, stage and surface water temperature</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>689. Availability depends on quantity and product</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name (<code>Naam</code>). See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Licence stated by Rijkswaterstaat</td>
+<td>Public Domain Mark 1.0 / CC0 1.0</td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://rijkswaterstaatdata.nl/onze-data/waterdata/">Rijkswaterstaat Waterdata</a></td>
+</tr>
+</tbody>
+</table>
+<p>RivRetrieve reads open surface-water observations from Rijkswaterstaat's
+Waterwebservices DDAPI 2.0. Retrieve one week of daily mean discharge at
+Lobith (<code>lobith.bovenrijn.tolkamer</code>) on the Rhine:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;nl_rws&quot;</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;lobith.bovenrijn.tolkamer&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2020-03-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2020-03-07&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>time,time_zone,value,unit
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2020-03-01T00:00:00.000000,+01:00,4312.0,m3/s
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2020-03-02T00:00:00.000000,+01:00,4487.0,m3/s
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2020-03-03T00:00:00.000000,+01:00,4721.0,m3/s
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>7
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>()
+</span></code></pre></div>
+<p>The request returned seven daily mean discharge values in m³/s from March 1 to
+7, 2020, with the first three shown in the preview. Every timestamp carries
+<code>+01:00</code>, and the empty tuple <code>()</code> means retrieval reported no issues (it does
+not establish the quality of the values).</p>
+<p><code>cache="bypass"</code> requests Rijkswaterstaat's service directly without reading or
+writing a local cache. Rijkswaterstaat publishes no numeric rate limit for
+DDAPI 2.0, and RivRetrieve's default operating recommendation
+(<code>rr.policy("nl_rws")</code>) paces live requests sequentially at <code>1.0 s</code>
+(<code>max_in_flight=1</code>).</p>
+<p>This output was checked live on 2026-11-30. Published values can change, so a
+later retrieval need not reproduce this output exactly. See
+<a href="../../usage/">Usage</a> for general selection and result handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p>Rijkswaterstaat manages the national water network of the Netherlands and
+publishes surface-water measurements through Waterwebservices DDAPI 2.0.
+RivRetrieve admits only measured surface-water observations
+(<code>Compartiment = "OW"</code>, <code>ProcesType = "meting"</code>, <code>Groepering = ""</code>). Forecasts
+(<code>verwachting</code>), astronomical tides (<code>astronomisch</code>), and all non-empty
+<code>Groepering</code> series (such as <code>EXTMWTHTE2</code>, <code>GETETBRKD2</code>, <code>GETETM2</code>, and
+<code>GETETMSL2</code>) are excluded.</p>
+<p>The packaged catalogue contains 689 stations reported by Rijkswaterstaat in
+<code>ETRS89</code> and packaged as <code>EPSG:4258</code>, with station names from Rijkswaterstaat's
+<code>Naam</code> field. It applies a provider-specific pre-release filter to retain
+European Netherlands river, tidal lower-river, and flowing inland canal gauges.
+Offshore and North Sea coastal gauges, Wadden Sea and Ems-Dollard stations,
+Zeeland sea arms and Delta Works impounded basins (including Haringvliet and
+open Hollandsch Diep), IJsselmeer, Markermeer, and Randmeren stations,
+coastal and lake barrier sluices, isolated recreational and swimming lakes, and
+Caribbean Netherlands (Bonaire) locations are excluded. No credentials or API
+keys are required. A station being listed does not guarantee data for every
+product or requested period, and Rijkswaterstaat's catalogue endpoint does not
+publish start or end dates per station.</p>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Q</code> (<code>NVT</code>, <code>discharge_m3s_nvt</code>) / <code>WaardeBepalingsMethode</code></td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Q</code> (<code>GEM24H</code>, <code>discharge_m3s_gem24h</code>) / <code>WaardeBepalingsMethode</code></td>
+<td>Daily (<code>P1D</code>)</td>
+<td>Mean</td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>WATHTE</code> (<code>NAP</code>, <code>NVT</code>, <code>stage_nap_nvt</code>) / <code>WaardeBepalingsMethode</code></td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td>cm</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>WATHTE</code> (<code>NAP</code>, <code>GEM24H</code>, <code>stage_nap_gem24h</code>) / <code>WaardeBepalingsMethode</code></td>
+<td>Daily (<code>P1D</code>)</td>
+<td>Mean</td>
+<td>cm</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>WATHTE</code> (<code>PLAATSLR</code>, <code>NVT</code>, <code>stage_plaatslr_nvt</code>) / <code>WaardeBepalingsMethode</code></td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td>cm</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>WATHTE</code> (<code>TAW</code>, <code>NVT</code>, <code>stage_taw_nvt</code>) / <code>WaardeBepalingsMethode</code></td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td>cm</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>T</code> (<code>NVT</code>, <code>water_temperature_nvt</code>) / <code>WaardeBepalingsMethode</code></td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td>°C</td>
+<td>°C</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>T</code> (<code>GEM24H</code>, <code>water_temperature_gem24h</code>) / <code>WaardeBepalingsMethode</code></td>
+<td>Daily (<code>P1D</code>)</td>
+<td>Mean</td>
+<td>°C</td>
+<td>°C</td>
+</tr>
+</tbody>
+</table>
+<p>RivRetrieve converts stage published in centimetres (<code>cm</code>) to metres (<code>m</code>).
+Discharge in <code>m3/s</code> and water temperature in degrees Celsius (<code>oC</code> in the API,
+returned as <code>degC</code>) require no numeric rescaling.</p>
+<h3 id="vertical-datums">Vertical datums</h3>
+<p>Each stage series is relative to its named source datum in <code>vertical_datum</code>
+(<code>NAP</code>, <code>TAW</code>, or <code>PLAATSLR</code>). Series on different datums use distinct zero
+levels and must not be mixed without datum conversion:</p>
+<ul>
+<li><strong><code>NAP</code></strong> (<a href="https://www.aquo.nl/index.php/Id-89c7de6c-bc0b-4687-9468-67180ee00922">Normaal Amsterdams Peil</a>):
+  Dutch national vertical reference plane (historically mean summer high water
+  of the IJ at Amsterdam; close to mean sea level at the Dutch coast, though
+  defined by a benchmark datum rather than mean sea level). Packaged with
+  <code>vertical_reference="above_sea_level"</code> and <code>vertical_datum="NAP"</code>.</li>
+<li><strong><code>TAW</code></strong> (<a href="https://www.aquo.nl/index.php/Id-2eaec7ee-b3b3-455c-a854-a3aa99484b1f">Tweede Algemene Waterpassing</a>):
+  Belgian national vertical reference plane equal to mean low water of ordinary
+  spring tide at Oostende (<em>Oostends Peil</em>). Aquo notes that TAW zero lies
+  2.33 m below NAP zero. Packaged with <code>vertical_reference="above_sea_level"</code>
+  and <code>vertical_datum="TAW"</code>.</li>
+<li><strong><code>PLAATSLR</code></strong> (<a href="https://www.aquo.nl/index.php/Id-23adb8b9-d3b7-4b1e-ac74-4f8cd49699f8">t.o.v. plaatselijk referentievlak</a>):
+  local reference plane whose vertical-reference category and relationship to
+  national datums are not established in the service metadata. Packaged with
+  <code>vertical_reference</code> unknown and <code>vertical_datum="PLAATSLR"</code>.</li>
+</ul>
+<p>What remains unconfirmed in the retained evidence: DDAPI 2.0 <code>OphalenCatalogus</code>
+names these <code>Hoedanigheid</code> codes without publishing local zero offsets for
+<code>PLAATSLR</code> stations. Cross-check local datum metadata before converting between
+datums at transboundary or local-reference gauges.</p>
+<h2 id="parallel-measurement-methods-variant">Parallel measurement methods (<code>variant</code>)</h2>
+<p>Rijkswaterstaat can publish more than one measurement method
+(<code>WaardeBepalingsMethode</code>) for the same station and product. For example,
+Lobith publishes discharge under both <code>other:F216</code> and <code>other:F230</code>. RivRetrieve
+keeps each measurement method as its own series rather than merging them,
+exposing the method code in <code>variant</code>. Inspect <code>variant</code> when selecting or
+comparing series at a station so you do not combine parallel methods
+unintentionally.</p>
+<h2 id="nvt-and-gem24h-series-historical-depth-and-unestablished-semantics"><code>NVT</code> and <code>GEM24H</code> series, historical depth, and unestablished semantics</h2>
+<p>Rijkswaterstaat distinguishes unaggregated measurements (<code>NVT</code>) from 24-hour
+daily means (<code>GEM24H</code>):</p>
+<ul>
+<li><strong><code>GEM24H</code></strong> series are daily means (<code>frequency="P1D"</code>, <code>statistic="mean"</code>).
+  At major gauges they can span historical decades, though the exact day anchor
+  used to define each 24-hour mean is not established in the catalogue.</li>
+<li><strong><code>NVT</code></strong> series carry unaggregated observations whose sampling interval and
+  statistic are not established in the catalogue (<code>frequency="unknown"</code>,
+  <code>statistic="unknown"</code>). At many gauges modern <code>NVT</code> records are high
+  frequency (such as 10-minute intervals), while at some long-running gauges
+  such as Lobith <code>NVT</code> also includes historical daily readings reaching back to
+  1901.</li>
+</ul>
+<p>Because <code>NVT</code> cadence and statistic, <code>GEM24H</code> day anchor, and <code>PLAATSLR</code>
+vertical-reference category are not established by the service metadata,
+RivRetrieve leaves those facts unknown rather than assuming them.</p>
+<h2 id="time-zone">Time zone</h2>
+<p>Waterwebservices DDAPI 2.0 reports observation timestamps with a fixed <code>+01:00</code>
+offset throughout the year, including across European daylight-saving
+transitions. There is no spring or autumn clock jump in returned timestamps.</p>
+<h2 id="quality-annotations-and-missing-values">Quality annotations and missing values</h2>
+<p>Every observation can carry source metadata under the <code>nl_rws.observation</code>
+annotation schema with two fields:</p>
+<ul>
+<li><code>statuswaarde</code>: Rijkswaterstaat's validation status from DDAPI 2.0
+  <code>OphalenCatalogus</code> <code>StatuswaardeLijst</code> (for example <code>Ongecontroleerd</code>,
+  <code>Gecontroleerd</code>, or <code>Definitief</code>).</li>
+<li><code>kwaliteitswaardecode</code>: the Aquo quality code from the
+  <a href="https://www.aquo.nl/index.php/Id-1e17d9e6-4e0e-4f88-8fe5-c71f6a7931db"><code>Kwaliteitsoordeel</code> domain table</a>
+  attached to the observation (for example <code>"00"</code> for normal value, <code>"25"</code> for
+  a value interpolated in space and time, and <code>"99"</code> for gap value).</li>
+</ul>
+<p>Rijkswaterstaat marks missing observations using numeric sentinel values
+(<code>abs(value) &gt;= 1e37</code>, such as <code>9.99999e+37</code>, or <code>.999999E+38</code> in
+<code>Waarde_Alfanumeriek</code>) and <code>Kwaliteitswaardecode = "99"</code> (<em>Hiaat waarde</em>).
+RivRetrieve converts sentinel values (<code>abs(value) &gt;= 1e37</code>, non-finite values,
+<code>.999999E+38</code>) and missing <code>Waarde_Numeriek</code> fields to <code>null</code> in <code>value</code>. A row
+with <code>Kwaliteitswaardecode = "99"</code> and a finite numeric reading keeps that
+numeric reading in <code>value</code>, and the code <code>"99"</code> remains attached in
+<code>nl_rws.observation</code> so you can apply the agency's quality judgement yourself.
+In both cases the timestamp row and its annotation remain in the table.</p>
+<p>Pass <code>annotations=True</code> to <code>result.to_polars(...)</code> or <code>result.to_pandas(...)</code>
+to include <code>statuswaarde</code> and <code>kwaliteitswaardecode</code> alongside the readings, or
+call <code>rr.annotations(result)</code> to inspect the annotation schema and table. See
+<a href="../../usage/#source-annotations">Source annotations</a> for general options. A
+period with no published observation supplies no row, and a failed request
+remains an issue alongside any successful records; check
+<a href="../../usage/#issues">issues</a> before interpreting an empty result.</p>
+<h2 id="terms-of-use-and-attribution">Terms of use and attribution</h2>
+<p>Rijkswaterstaat publishes Waterwebservices data under Public Domain Mark 1.0 /
+CC0 1.0. Recommended attribution is <code>"Bron: Rijkswaterstaat – Waterwebservices"</code>.
+See <a href="https://rijkswaterstaatdata.nl/onze-data/waterdata/">Rijkswaterstaat Waterdata</a>
+for current service terms, and <code>rr.policy("nl_rws")</code> for request pacing details.</p>
+<h2 id="sources">Sources</h2>
+<p>Publisher pages, Aquo standards, and endpoints checked on 2026-11-25 through 2026-11-30:</p>
+<ul>
+<li><a href="https://rijkswaterstaatdata.nl/onze-data/waterdata/">Rijkswaterstaat Waterdata</a>: service overview, licence, and attribution guidance.</li>
+<li>Rijkswaterstaat Waterwebservices DDAPI 2.0 (<code>https://ddapi20-waterwebservices.rijkswaterstaat.nl</code>): <code>OphalenCatalogus</code> and <code>OphalenWaarnemingen</code> endpoints.</li>
+<li><a href="https://www.aquo.nl/index.php/Id-1e17d9e6-4e0e-4f88-8fe5-c71f6a7931db">Aquo Kwaliteitsoordeel domain table</a>: quality codes <code>"00"</code>, <code>"25"</code>, and <code>"99"</code>.</li>
+<li><a href="https://www.aquo.nl/index.php/Id-4b3daf74-8b50-4a9f-a959-7ddfd48a7da8">Aquo GEM24H (Etmaalgemiddelde)</a>: daily mean aggregation method.</li>
+<li>Aquo Hoedanigheid vertical datum definitions: <a href="https://www.aquo.nl/index.php/Id-89c7de6c-bc0b-4687-9468-67180ee00922"><code>NAP</code></a>, <a href="https://www.aquo.nl/index.php/Id-2eaec7ee-b3b3-455c-a854-a3aa99484b1f"><code>TAW</code></a>, and <a href="https://www.aquo.nl/index.php/Id-23adb8b9-d3b7-4b1e-ac74-4f8cd49699f8"><code>PLAATSLR</code></a>.</li>
+<li>E-STREAMS (do Nascimento et al., 2024, <em>Scientific Data</em>): independent hydrological cross-check against 6 matched Rijkswaterstaat stations with overlapping daily discharge records (10,787 daily pairs, 4 exact matches and <code>r &gt;= 0.9999</code> across all 6).</li>
+</ul>
+<p>The station count describes the packaged catalogue. The example was retrieved
+live on 2026-11-30. The <a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>
+retains commands, source checks, exact output and limitations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

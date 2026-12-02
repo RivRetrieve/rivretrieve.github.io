@@ -1,0 +1,2680 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for downloading global river gauge data">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/cl_dga/">
+      
+      
+        <link rel="prev" href="../ca_eccc/">
+      
+      
+        <link rel="next" href="../co_ideam/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Chile (DGA) - RivRetrieve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chile-direccion-general-de-aguas-dga" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Chile (DGA)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ar_ina/" class="md-tabs__link">
+          
+  
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#downloading-the-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downloading the archive
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-and-data-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time and data status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usgs_nwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#downloading-the-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downloading the archive
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-and-data-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time and data status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Chile: Dirección General de Aguas (DGA)
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `cl_dga` |
+| Country | Chile |
+| Published by | Dirección General de Aguas (DGA), Ministerio de Obras Públicas (MOP) |
+| Quantities | Historical daily discharge and monthly mean discharge |
+| Stations in the catalogue | 784. Availability depends on period |
+| Station metadata | Station name and elevation. See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None |
+| Access | Explicit national DGA archive download, then local retrieval |
+| Terms | MOP non-commercial reproduction with clear citation; written permission required for promotional materials or other media; dataset-specific licence for commercial reuse or adaptation unestablished. See [Terms and citation](#terms-and-citation) |
+| Agency documentation | [Visor de Mapas y Estadística Hidrométrica (`mapas2`)](https://mapas2.mop.gob.cl/), [Manual de usuario `mapas2` (PDF)](https://mapas2.mop.gob.cl/manual_usuario_mapas2.pdf) |
+
+First prepare the national archive. This transfers and compiles both national
+historical discharge files, not just the station used below. Allow time and
+disk space for that operation; see [Downloading the archive](#downloading-the-archive).
+
+```python
+import rivretrieve as rr
+
+rr.download(&#34;cl_dga&#34;)
+```
+
+Then retrieve one week of published daily discharge at station `01050002`, Río
+Piga en Collacagua:
+
+```python
+selection = rr.find(
+    provider=&#34;cl_dga&#34;,
+    station=&#34;01050002&#34;,
+    quantity=&#34;discharge&#34;,
+    frequency=&#34;P1D&#34;,
+)
+
+result = rr.fetch(
+    selection, start=&#34;2024-01-01&#34;, end=&#34;2024-01-07&#34;, cache=&#34;bypass&#34;
+)
+
+preview = result.data.select(&#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;).head(3)
+print(preview.write_csv(float_precision=3), end=&#34;&#34;)
+
+print(result.data.height)
+print([(issue.severity, issue.code) for issue in result.issues])
+```
+
+Output:
+
+```text
+time,time_zone,value,unit
+2024-01-01T00:00:00.000000,unknown,0.303,m3/s
+2024-01-02T00:00:00.000000,unknown,0.306,m3/s
+2024-01-03T00:00:00.000000,unknown,0.311,m3/s
+7
+[(&#39;info&#39;, &#39;provenance.license_not_established&#39;), (&#39;info&#39;, &#39;provenance.citation_not_established&#39;)]
+```
+
+The request returned seven daily discharge values in m³/s for 1 to 7 January
+2024, with both endpoint dates included. The preview shows the first three
+values rounded to three decimal places. Keep leading zeros in station
+identifiers such as `&#34;01050002&#34;`. RivRetrieve sets `time_zone=&#34;unknown&#34;`
+because the source archive gives calendar dates without a time zone or interval
+definition.
+
+No warning or error issues occurred. The two informational issues report that
+RivRetrieve has not established an official open-data licence
+(`result.provenance.license` is `None`) or an agency citation template
+(`result.provenance.citation` is `None`) for `cl_dga`. They do not mean
+retrieval failed or that attribution is optional; follow the MOP conditions in
+[Terms and citation](#terms-and-citation).
+
+For this bulk provider, `cache=&#34;bypass&#34;` still reads the compiled local store.
+This example was checked live against DGA&#39;s national archives on 2026-11-20. A
+successful example at one station and week does not establish continuous
+records at that gauge or national coverage. Run the snippets in order in the
+same Python session, and see [Usage](../usage.md) for general selection and
+result handling.
+
+## Who measures, and who publishes
+
+Chile&#39;s *Dirección General de Aguas* (DGA), within the *Ministerio de Obras
+Públicas* (MOP), operates the national hydrometric network and publishes
+historical streamflow statistics through its *Visor de Mapas y Estadística
+Hidrométrica* portal ([`mapas2.mop.gob.cl`](https://mapas2.mop.gob.cl/)).
+
+`cl_dga` reads two national historical ZIP archives published on `mapas2`:
+daily discharge (`caudal_diario_historico.zip`) and monthly mean discharge
+(`caudal_medio_mensual_historico.zip`). Historical discharge is the delivered
+scope for this provider. Operational *Hidrolínea* telemetry, river stage, and
+water temperature are excluded.
+
+DGA does not publish an archive edition date, dataset version, or update
+schedule on `mapas2`.
+
+## Downloading the archive
+
+`rr.download(&#34;cl_dga&#34;)` downloads both national historical discharge ZIP
+archives over HTTPS with no credentials and compiles them into one local
+observation store. RivRetrieve never starts this transfer during `rr.fetch`.
+Without a compiled store, retrieval returns an empty result with a
+`bulk.store_missing` warning and an instruction to run `download`.
+
+In the verified snapshot checked on 2026-11-20, the two compressed ZIP files
+totalled about 37.4 MB (about 35.8 MB daily and 1.6 MB monthly) and about
+892 MB uncompressed. The compiled local store occupied about 47.7 MB, and fresh
+download and compilation took under three minutes on the verification machine.
+Size and duration vary with the snapshot, network, and computer. Streaming
+extraction and sorting require working space beyond the compressed ZIP size.
+RivRetrieve checks estimated free space before extracting and compiling.
+
+Choose a cache location with `RIVRETRIEVE_CACHE_DIR` before preparing the
+archive; see [cache configuration](../usage.md#cache-and-bulk-downloads). After
+preparation, inspect the local copy without downloading it again:
+
+```python
+status = rr.cache_status(&#34;cl_dga&#34;)
+
+print(status.presence.value)
+print(status.source_vintage)
+```
+
+Output for the verified copy:
+
+```text
+present
+None
+```
+
+`status.source_vintage` remains `None` because DGA does not publish a vintage
+or edition date for these static archives. RivRetrieve does not substitute HTTP
+headers, ZIP file timestamps, download dates, or the latest observation date
+for an unestablished source vintage.
+
+The same compiled copy serves later requests for other stations and periods.
+Both `cache=&#34;bypass&#34;` and `cache=&#34;reuse&#34;` read it locally. `cache=&#34;refresh&#34;` is
+refused: run `rr.download(&#34;cl_dga&#34;)` explicitly to replace the local store with
+a fresh download. Retrieval does not check for newer publisher files. A
+successful download replaces the store atomically without carrying forward rows
+absent from the newer snapshot, while a failed download or invalid archive
+preserves any existing committed store.
+
+## What you can retrieve
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `Caudal_diario` in `caudal_diario_historico.txt` | Daily | Unknown | m³/s | m³/s |
+| `discharge` | `Caudal_Medio_mensual` in `caudal_medio_mensual_historico.txt` | Monthly | Mean | m³/s | m³/s |
+
+Both products publish discharge in cubic metres per second (`m3/s`) and need no
+unit conversion. `Caudal_diario` has no established statistic in DGA&#39;s files or
+manuals, so `statistic` remains unknown. As a consequence, filtering with
+`statistic=&#34;mean&#34;` selects only the monthly mean series (`Caudal_Medio_mensual`,
+`frequency=&#34;P1M&#34;`), and combining `frequency=&#34;P1D&#34;` with `statistic=&#34;mean&#34;`
+matches nothing. To retrieve daily discharge, request `frequency=&#34;P1D&#34;` without
+`statistic=&#34;mean&#34;`, as shown in the example above. RivRetrieve reads DGA&#39;s
+published monthly means directly; it does not calculate them from the daily
+series.
+
+A station being listed in the catalogue does not guarantee data for every
+requested period. In the verified snapshot, the packaged catalogue contains
+784 stations, all backed by the same station set in both historical archives,
+with records spanning from 1960 through September 2026 (`1960-01-01` to
+`2026-09-30` daily, and `1960-01` to `2026-09` monthly). Station start and end
+dates vary across the network, and neither archive contains records before
+1960. Treat this station count and date span as observations from the verified
+snapshot, rather than permanent availability promises.
+
+Packaged station metadata exposes `NOMBRE ESTACION` as station name and positive
+`ALTITUD` values in metres (`m`, vertical datum unknown) as elevation. Water-body
+names and drainage areas are not published in these files, and horizontal
+coordinate reference systems (`crs`) remain unknown. Placeholder `ALTITUD=0`
+entries (present at 84 of the 784 stations in the verified snapshot) are
+withheld as `source_null` rather than returned as `0 m`. See the
+[station metadata guide](../station-metadata.md) and
+[Fields by provider](../station-metadata.md#fields-by-provider) for shared
+columns, source-view inspection, and metadata structure.
+
+## Time and data status
+
+Daily observations carry source dates at midnight (`YYYY-MM-DDT00:00:00.000000`)
+with `time_zone=&#34;unknown&#34;`. Read `time` and `time_zone` together. RivRetrieve has
+not established the time zone or interval boundaries of the daily values. The
+midnight label does not make them UTC or Chile local time, and `rr.to_utc`
+refuses to convert them.
+
+Monthly mean records publish only year (`Año`) and month (`Mes`) without a day
+of month, clock time, or time zone. RivRetrieve selects every calendar month
+overlapping `[start, end]`: for example, requesting `start=&#34;2024-02-10&#34;` and
+`end=&#34;2024-02-20&#34;` returns February 2024, and requesting `start=&#34;2023-12-15&#34;`
+and `end=&#34;2024-01-10&#34;` returns both December 2023 and January 2024. Each monthly
+row is returned on `YYYY-MM-01T00:00:00.000000` with `time_zone=&#34;unknown&#34;`. That
+first-of-month timestamp is a table carrier used to store the row, not a source
+timestamp or instant.
+
+Daily files in the verified snapshot contain duplicate `(station_id, date)` rows:
+2,442 duplicate date keys across 21 stations, almost all with conflicting
+discharge values and no column that explains or ranks the duplicates. RivRetrieve
+preserves every published row without deduplicating, dropping, or averaging
+duplicates. Inspect retrieved daily series for duplicate dates before computing
+summaries.
+
+In the verified snapshot, every published monthly mean agreed closely with the
+arithmetic mean of the corresponding daily rows for that station and month,
+including months with missing days and single-day months (519 station-months
+in that snapshot had only one daily row). Do not assume that a published monthly
+mean represents a complete month of daily observations. This observation comes
+from comparing the snapshot files; DGA does not publish a documented minimum-day
+threshold or completeness rule for these monthly means.
+
+Genuine `0.0 m³/s` measurements remain numeric `0.0` rows. Dates or months with
+no source row supply no rows in `result.data`. A missing store or failed request
+is reported separately through [issues](../usage.md#issues); an empty result
+alone does not distinguish absent data from a missing store. Neither historical
+file includes a quality or approval-status column, so `rr.annotations(result)`
+is empty for `cl_dga` and RivRetrieve makes no quality judgements. Optional
+`receipts=True` returns Parquet store excerpts (`store_excerpt`) retaining
+raw source columns, not copies of the original ZIP archives; see
+[receipts](../usage.md#receipts-optional).
+
+## Terms and citation
+
+MOP publishes portal terms of use at
+[Condiciones de Uso](https://www.mop.gob.cl/condiciones-de-uso/), which state:
+
+&gt; Siempre que no sea para fines comerciales, el MOP autoriza la reproducción de
+&gt; los contenidos de este sitio, citando en forma clara su procedencia. Si se
+&gt; desea hacer dicha referencia en materiales promocionales u otros medios, se
+&gt; podrá hacer sólo con el permiso por escrito de parte del Ministerio de Obras
+&gt; Públicas, lo cual debe solicitarse en Contáctenos o a través de la Oficina de
+&gt; Información, Reclamos y Sugerencias (OIRS).
+
+Unofficial English translation: provided it is not for commercial purposes, MOP
+authorizes reproduction of the contents of this site, clearly citing its
+source. If such reference is intended in promotional materials or other media,
+it may only be made with written permission from the Ministerio de Obras
+Públicas, requested through *Contáctenos* or the *Oficina de Información,
+Reclamos y Sugerencias* (OIRS).
+
+Check these conditions before redistributing, adapting, or using DGA data
+commercially:
+
+- **Non-commercial reproduction requires clear citation.** Always cite DGA and
+  MOP and reference the source URL (`https://mapas2.mop.gob.cl/`) and MOP
+  terms URL (`https://www.mop.gob.cl/condiciones-de-uso/`).
+- **Commercial reuse, promotional materials, and adaptation.** MOP&#39;s published
+  terms condition free reproduction on non-commercial use and require written
+  permission for promotional materials or other media. A dataset-specific open
+  licence permitting unrestricted commercial reuse or adaptation has not been
+  established.
+- **Software licence exclusion.** `result.provenance.license` is `None` (and
+  `rr.describe(&#34;cl_dga&#34;)` omits a top-level `license` field) because no
+  dataset-specific open licence is established; `license = None` is not
+  unrestricted reuse. RivRetrieve&#39;s MIT licence covers RivRetrieve&#39;s software
+  only, never DGA/MOP observation data or packaged catalogues and station
+  metadata. Maintainer approval in RivRetrieve does not grant agency
+  permission.
+
+RivRetrieve also leaves `result.provenance.citation` as `None` (and
+`rr.describe(&#34;cl_dga&#34;)` omits a top-level `citation` field) because no official
+agency citation template is established, so every fetch includes
+`provenance.license_not_established` and `provenance.citation_not_established`
+as informational issues. The `station_metadata` record set in
+`rr.describe(&#34;cl_dga&#34;)` carries the MOP terms and non-MIT notice for packaged
+metadata. When citing retrieved data, credit DGA and MOP (*Estadística
+Hidrométrica*, `https://mapas2.mop.gob.cl/`, terms at
+`https://www.mop.gob.cl/condiciones-de-uso/`) and record the station
+identifier, product, and download date for traceability.
+
+## Sources
+
+Publisher pages and documents checked for the `cl_dga` port and verified on
+2026-11-18 through 2026-11-20:
+
+- [Visor de Mapas y Estadística Hidrométrica (`mapas2.mop.gob.cl`)](https://mapas2.mop.gob.cl/): national historical daily (`caudal_diario_historico.zip`) and monthly mean (`caudal_medio_mensual_historico.zip`) discharge archives.
+- [Manual de usuario `mapas2` (PDF)](https://mapas2.mop.gob.cl/manual_usuario_mapas2.pdf) and [Preguntas frecuentes DGA (PDF, August 2026)](https://dga.mop.gob.cl/uploads/sites/13/2026/08/preguntas-frecuentes-17-08-2026.pdf): portal scope and discharge terminology.
+- [Condiciones de Uso, Ministerio de Obras Públicas (MOP)](https://www.mop.gob.cl/condiciones-de-uso/): non-commercial reproduction, clear source citation, and written-permission conditions.
+
+The station count describes the packaged catalogue snapshot (2026-11-18). A
+fresh national download and the example on this page were checked live on
+2026-11-20. The example verifies one station, daily discharge, and one week,
+not continuous history or national coverage. The
+[private verification archive](https://github.com/RivRetrieve/verification-evidence#readme)
+retains the commands, source checks, ten-basin CAMELS-CL comparison, and limits
+of these checks.
+</textarea>
+
+<h1 id="chile-direccion-general-de-aguas-dga">Chile: Dirección General de Aguas (DGA)</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>cl_dga</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Chile</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>Dirección General de Aguas (DGA), Ministerio de Obras Públicas (MOP)</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Historical daily discharge and monthly mean discharge</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>784. Availability depends on period</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name and elevation. See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Access</td>
+<td>Explicit national DGA archive download, then local retrieval</td>
+</tr>
+<tr>
+<td>Terms</td>
+<td>MOP non-commercial reproduction with clear citation; written permission required for promotional materials or other media; dataset-specific licence for commercial reuse or adaptation unestablished. See <a href="#terms-and-citation">Terms and citation</a></td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://mapas2.mop.gob.cl/">Visor de Mapas y Estadística Hidrométrica (<code>mapas2</code>)</a>, <a href="https://mapas2.mop.gob.cl/manual_usuario_mapas2.pdf">Manual de usuario <code>mapas2</code> (PDF)</a></td>
+</tr>
+</tbody>
+</table>
+<p>First prepare the national archive. This transfers and compiles both national
+historical discharge files, not just the station used below. Allow time and
+disk space for that operation; see <a href="#downloading-the-archive">Downloading the archive</a>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">rr</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">&quot;cl_dga&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Then retrieve one week of published daily discharge at station <code>01050002</code>, Río
+Piga en Collacagua:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;cl_dga&quot;</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;01050002&quot;</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2024-01-07&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">)</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(</span><span class="n">float_precision</span><span class="o">=</span><span class="mi">3</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a><span class="nb">print</span><span class="p">([(</span><span class="n">issue</span><span class="o">.</span><span class="n">severity</span><span class="p">,</span> <span class="n">issue</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>time,time_zone,value,unit
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>2024-01-01T00:00:00.000000,unknown,0.303,m3/s
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>2024-01-02T00:00:00.000000,unknown,0.306,m3/s
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>2024-01-03T00:00:00.000000,unknown,0.311,m3/s
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>7
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>[(&#39;info&#39;, &#39;provenance.license_not_established&#39;), (&#39;info&#39;, &#39;provenance.citation_not_established&#39;)]
+</span></code></pre></div>
+<p>The request returned seven daily discharge values in m³/s for 1 to 7 January
+2024, with both endpoint dates included. The preview shows the first three
+values rounded to three decimal places. Keep leading zeros in station
+identifiers such as <code>"01050002"</code>. RivRetrieve sets <code>time_zone="unknown"</code>
+because the source archive gives calendar dates without a time zone or interval
+definition.</p>
+<p>No warning or error issues occurred. The two informational issues report that
+RivRetrieve has not established an official open-data licence
+(<code>result.provenance.license</code> is <code>None</code>) or an agency citation template
+(<code>result.provenance.citation</code> is <code>None</code>) for <code>cl_dga</code>. They do not mean
+retrieval failed or that attribution is optional; follow the MOP conditions in
+<a href="#terms-and-citation">Terms and citation</a>.</p>
+<p>For this bulk provider, <code>cache="bypass"</code> still reads the compiled local store.
+This example was checked live against DGA's national archives on 2026-11-20. A
+successful example at one station and week does not establish continuous
+records at that gauge or national coverage. Run the snippets in order in the
+same Python session, and see <a href="../../usage/">Usage</a> for general selection and
+result handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p>Chile's <em>Dirección General de Aguas</em> (DGA), within the <em>Ministerio de Obras
+Públicas</em> (MOP), operates the national hydrometric network and publishes
+historical streamflow statistics through its <em>Visor de Mapas y Estadística
+Hidrométrica</em> portal (<a href="https://mapas2.mop.gob.cl/"><code>mapas2.mop.gob.cl</code></a>).</p>
+<p><code>cl_dga</code> reads two national historical ZIP archives published on <code>mapas2</code>:
+daily discharge (<code>caudal_diario_historico.zip</code>) and monthly mean discharge
+(<code>caudal_medio_mensual_historico.zip</code>). Historical discharge is the delivered
+scope for this provider. Operational <em>Hidrolínea</em> telemetry, river stage, and
+water temperature are excluded.</p>
+<p>DGA does not publish an archive edition date, dataset version, or update
+schedule on <code>mapas2</code>.</p>
+<h2 id="downloading-the-archive">Downloading the archive</h2>
+<p><code>rr.download("cl_dga")</code> downloads both national historical discharge ZIP
+archives over HTTPS with no credentials and compiles them into one local
+observation store. RivRetrieve never starts this transfer during <code>rr.fetch</code>.
+Without a compiled store, retrieval returns an empty result with a
+<code>bulk.store_missing</code> warning and an instruction to run <code>download</code>.</p>
+<p>In the verified snapshot checked on 2026-11-20, the two compressed ZIP files
+totalled about 37.4 MB (about 35.8 MB daily and 1.6 MB monthly) and about
+892 MB uncompressed. The compiled local store occupied about 47.7 MB, and fresh
+download and compilation took under three minutes on the verification machine.
+Size and duration vary with the snapshot, network, and computer. Streaming
+extraction and sorting require working space beyond the compressed ZIP size.
+RivRetrieve checks estimated free space before extracting and compiling.</p>
+<p>Choose a cache location with <code>RIVRETRIEVE_CACHE_DIR</code> before preparing the
+archive; see <a href="../../usage/#cache-and-bulk-downloads">cache configuration</a>. After
+preparation, inspect the local copy without downloading it again:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">status</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">cache_status</span><span class="p">(</span><span class="s2">&quot;cl_dga&quot;</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">status</span><span class="o">.</span><span class="n">presence</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">status</span><span class="o">.</span><span class="n">source_vintage</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output for the verified copy:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>present
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>None
+</span></code></pre></div>
+<p><code>status.source_vintage</code> remains <code>None</code> because DGA does not publish a vintage
+or edition date for these static archives. RivRetrieve does not substitute HTTP
+headers, ZIP file timestamps, download dates, or the latest observation date
+for an unestablished source vintage.</p>
+<p>The same compiled copy serves later requests for other stations and periods.
+Both <code>cache="bypass"</code> and <code>cache="reuse"</code> read it locally. <code>cache="refresh"</code> is
+refused: run <code>rr.download("cl_dga")</code> explicitly to replace the local store with
+a fresh download. Retrieval does not check for newer publisher files. A
+successful download replaces the store atomically without carrying forward rows
+absent from the newer snapshot, while a failed download or invalid archive
+preserves any existing committed store.</p>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Caudal_diario</code> in <code>caudal_diario_historico.txt</code></td>
+<td>Daily</td>
+<td>Unknown</td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Caudal_Medio_mensual</code> in <code>caudal_medio_mensual_historico.txt</code></td>
+<td>Monthly</td>
+<td>Mean</td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+</tbody>
+</table>
+<p>Both products publish discharge in cubic metres per second (<code>m3/s</code>) and need no
+unit conversion. <code>Caudal_diario</code> has no established statistic in DGA's files or
+manuals, so <code>statistic</code> remains unknown. As a consequence, filtering with
+<code>statistic="mean"</code> selects only the monthly mean series (<code>Caudal_Medio_mensual</code>,
+<code>frequency="P1M"</code>), and combining <code>frequency="P1D"</code> with <code>statistic="mean"</code>
+matches nothing. To retrieve daily discharge, request <code>frequency="P1D"</code> without
+<code>statistic="mean"</code>, as shown in the example above. RivRetrieve reads DGA's
+published monthly means directly; it does not calculate them from the daily
+series.</p>
+<p>A station being listed in the catalogue does not guarantee data for every
+requested period. In the verified snapshot, the packaged catalogue contains
+784 stations, all backed by the same station set in both historical archives,
+with records spanning from 1960 through September 2026 (<code>1960-01-01</code> to
+<code>2026-09-30</code> daily, and <code>1960-01</code> to <code>2026-09</code> monthly). Station start and end
+dates vary across the network, and neither archive contains records before
+1960. Treat this station count and date span as observations from the verified
+snapshot, rather than permanent availability promises.</p>
+<p>Packaged station metadata exposes <code>NOMBRE ESTACION</code> as station name and positive
+<code>ALTITUD</code> values in metres (<code>m</code>, vertical datum unknown) as elevation. Water-body
+names and drainage areas are not published in these files, and horizontal
+coordinate reference systems (<code>crs</code>) remain unknown. Placeholder <code>ALTITUD=0</code>
+entries (present at 84 of the 784 stations in the verified snapshot) are
+withheld as <code>source_null</code> rather than returned as <code>0 m</code>. See the
+<a href="../../station-metadata/">station metadata guide</a> and
+<a href="../../station-metadata/#fields-by-provider">Fields by provider</a> for shared
+columns, source-view inspection, and metadata structure.</p>
+<h2 id="time-and-data-status">Time and data status</h2>
+<p>Daily observations carry source dates at midnight (<code>YYYY-MM-DDT00:00:00.000000</code>)
+with <code>time_zone="unknown"</code>. Read <code>time</code> and <code>time_zone</code> together. RivRetrieve has
+not established the time zone or interval boundaries of the daily values. The
+midnight label does not make them UTC or Chile local time, and <code>rr.to_utc</code>
+refuses to convert them.</p>
+<p>Monthly mean records publish only year (<code>Año</code>) and month (<code>Mes</code>) without a day
+of month, clock time, or time zone. RivRetrieve selects every calendar month
+overlapping <code>[start, end]</code>: for example, requesting <code>start="2024-02-10"</code> and
+<code>end="2024-02-20"</code> returns February 2024, and requesting <code>start="2023-12-15"</code>
+and <code>end="2024-01-10"</code> returns both December 2023 and January 2024. Each monthly
+row is returned on <code>YYYY-MM-01T00:00:00.000000</code> with <code>time_zone="unknown"</code>. That
+first-of-month timestamp is a table carrier used to store the row, not a source
+timestamp or instant.</p>
+<p>Daily files in the verified snapshot contain duplicate <code>(station_id, date)</code> rows:
+2,442 duplicate date keys across 21 stations, almost all with conflicting
+discharge values and no column that explains or ranks the duplicates. RivRetrieve
+preserves every published row without deduplicating, dropping, or averaging
+duplicates. Inspect retrieved daily series for duplicate dates before computing
+summaries.</p>
+<p>In the verified snapshot, every published monthly mean agreed closely with the
+arithmetic mean of the corresponding daily rows for that station and month,
+including months with missing days and single-day months (519 station-months
+in that snapshot had only one daily row). Do not assume that a published monthly
+mean represents a complete month of daily observations. This observation comes
+from comparing the snapshot files; DGA does not publish a documented minimum-day
+threshold or completeness rule for these monthly means.</p>
+<p>Genuine <code>0.0 m³/s</code> measurements remain numeric <code>0.0</code> rows. Dates or months with
+no source row supply no rows in <code>result.data</code>. A missing store or failed request
+is reported separately through <a href="../../usage/#issues">issues</a>; an empty result
+alone does not distinguish absent data from a missing store. Neither historical
+file includes a quality or approval-status column, so <code>rr.annotations(result)</code>
+is empty for <code>cl_dga</code> and RivRetrieve makes no quality judgements. Optional
+<code>receipts=True</code> returns Parquet store excerpts (<code>store_excerpt</code>) retaining
+raw source columns, not copies of the original ZIP archives; see
+<a href="../../usage/#receipts-optional">receipts</a>.</p>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>MOP publishes portal terms of use at
+<a href="https://www.mop.gob.cl/condiciones-de-uso/">Condiciones de Uso</a>, which state:</p>
+<blockquote>
+<p>Siempre que no sea para fines comerciales, el MOP autoriza la reproducción de
+los contenidos de este sitio, citando en forma clara su procedencia. Si se
+desea hacer dicha referencia en materiales promocionales u otros medios, se
+podrá hacer sólo con el permiso por escrito de parte del Ministerio de Obras
+Públicas, lo cual debe solicitarse en Contáctenos o a través de la Oficina de
+Información, Reclamos y Sugerencias (OIRS).</p>
+</blockquote>
+<p>Unofficial English translation: provided it is not for commercial purposes, MOP
+authorizes reproduction of the contents of this site, clearly citing its
+source. If such reference is intended in promotional materials or other media,
+it may only be made with written permission from the Ministerio de Obras
+Públicas, requested through <em>Contáctenos</em> or the <em>Oficina de Información,
+Reclamos y Sugerencias</em> (OIRS).</p>
+<p>Check these conditions before redistributing, adapting, or using DGA data
+commercially:</p>
+<ul>
+<li><strong>Non-commercial reproduction requires clear citation.</strong> Always cite DGA and
+  MOP and reference the source URL (<code>https://mapas2.mop.gob.cl/</code>) and MOP
+  terms URL (<code>https://www.mop.gob.cl/condiciones-de-uso/</code>).</li>
+<li><strong>Commercial reuse, promotional materials, and adaptation.</strong> MOP's published
+  terms condition free reproduction on non-commercial use and require written
+  permission for promotional materials or other media. A dataset-specific open
+  licence permitting unrestricted commercial reuse or adaptation has not been
+  established.</li>
+<li><strong>Software licence exclusion.</strong> <code>result.provenance.license</code> is <code>None</code> (and
+  <code>rr.describe("cl_dga")</code> omits a top-level <code>license</code> field) because no
+  dataset-specific open licence is established; <code>license = None</code> is not
+  unrestricted reuse. RivRetrieve's MIT licence covers RivRetrieve's software
+  only, never DGA/MOP observation data or packaged catalogues and station
+  metadata. Maintainer approval in RivRetrieve does not grant agency
+  permission.</li>
+</ul>
+<p>RivRetrieve also leaves <code>result.provenance.citation</code> as <code>None</code> (and
+<code>rr.describe("cl_dga")</code> omits a top-level <code>citation</code> field) because no official
+agency citation template is established, so every fetch includes
+<code>provenance.license_not_established</code> and <code>provenance.citation_not_established</code>
+as informational issues. The <code>station_metadata</code> record set in
+<code>rr.describe("cl_dga")</code> carries the MOP terms and non-MIT notice for packaged
+metadata. When citing retrieved data, credit DGA and MOP (<em>Estadística
+Hidrométrica</em>, <code>https://mapas2.mop.gob.cl/</code>, terms at
+<code>https://www.mop.gob.cl/condiciones-de-uso/</code>) and record the station
+identifier, product, and download date for traceability.</p>
+<h2 id="sources">Sources</h2>
+<p>Publisher pages and documents checked for the <code>cl_dga</code> port and verified on
+2026-11-18 through 2026-11-20:</p>
+<ul>
+<li><a href="https://mapas2.mop.gob.cl/">Visor de Mapas y Estadística Hidrométrica (<code>mapas2.mop.gob.cl</code>)</a>: national historical daily (<code>caudal_diario_historico.zip</code>) and monthly mean (<code>caudal_medio_mensual_historico.zip</code>) discharge archives.</li>
+<li><a href="https://mapas2.mop.gob.cl/manual_usuario_mapas2.pdf">Manual de usuario <code>mapas2</code> (PDF)</a> and <a href="https://dga.mop.gob.cl/uploads/sites/13/2026/08/preguntas-frecuentes-17-08-2026.pdf">Preguntas frecuentes DGA (PDF, August 2026)</a>: portal scope and discharge terminology.</li>
+<li><a href="https://www.mop.gob.cl/condiciones-de-uso/">Condiciones de Uso, Ministerio de Obras Públicas (MOP)</a>: non-commercial reproduction, clear source citation, and written-permission conditions.</li>
+</ul>
+<p>The station count describes the packaged catalogue snapshot (2026-11-18). A
+fresh national download and the example on this page were checked live on
+2026-11-20. The example verifies one station, daily discharge, and one week,
+not continuous history or national coverage. The
+<a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>
+retains the commands, source checks, ten-basin CAMELS-CL comparison, and limits
+of these checks.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>
