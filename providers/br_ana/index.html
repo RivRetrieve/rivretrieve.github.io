@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1654,10 +1700,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1675,8 +1721,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2053,6 +2099,7 @@
 | Stations in the catalogue | 17,914. Availability depends on quantity, source selection and period |
 | Station metadata | Station name, water-body name, drainage area and elevation. See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | Required for retrieval: `ANA_IDENTIFICADOR`, `ANA_SENHA` |
+| Request policy | No published numeric rate limit; 366-day maximum request window on daily endpoints. Inspect with `rr.policy(&#34;br_ana&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
 | Terms stated by ANA | Open data made freely available; see [Terms and citation](#terms-and-citation) |
 | Agency documentation | [HidroWebService](https://www.ana.gov.br/hidrowebservice/swagger-ui/index.html), [Hidroweb](https://www.snirh.gov.br/hidroweb/) |
 
@@ -2347,6 +2394,10 @@ retains commands, source evidence and the limits of these checks.
 <tr>
 <td>Credentials</td>
 <td>Required for retrieval: <code>ANA_IDENTIFICADOR</code>, <code>ANA_SENHA</code></td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>No published numeric rate limit; 366-day maximum request window on daily endpoints. Inspect with <code>rr.policy("br_ana")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
 </tr>
 <tr>
 <td>Terms stated by ANA</td>

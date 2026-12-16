@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1643,10 +1689,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1664,8 +1710,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2031,6 +2077,7 @@
 | Selectable stations | 29,387 in the packaged catalogue. Availability depends on quantity and period |
 | Station metadata | Station name, drainage area and elevation. See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | No personal credentials required for modest public requests; optional `USGS_API_KEY` |
+| Request policy | 50,000-row page cap; unpublished anonymous IP limit; 1,000 requests/hour per `USGS_API_KEY` account. Inspect with `rr.policy(&#34;usgs_nwis&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
 | Terms stated by USGS | USGS-produced data are in the U.S. Public Domain |
 | Agency documentation | [Water Data APIs](https://api.waterdata.usgs.gov/), [Water Data for the Nation](https://waterdata.usgs.gov/) |
 
@@ -2227,9 +2274,9 @@ station&#39;s zone or the bounds of a daily mean from metadata dates.
 
 RivRetrieve splits continuous requests into partitions of at most 365 days and
 packs unrestricted single-station `/daily` and `/continuous` selectors into
-multi-station GET requests (`batch_size=50` by default under `usgs_nwis.waterdata`,
-bounded by request row budgets and the `page_size=50000` publisher limit with
-`skipGeometry=true`). Multi-station cursor chains verify completeness across all
+multi-station GET requests (bounded by request row budgets and the
+`page_size=50000` publisher limit with `skipGeometry=true`; inspect default batch
+sizing with `rr.policy(&#34;usgs_nwis&#34;)`). Multi-station cursor chains verify completeness across all
 interleaved pages before marking an absent station `empty`. This request planning
 reflects RivRetrieve&#39;s execution strategy, distinct from source retention limits or
 documented server query limits. See
@@ -2288,7 +2335,7 @@ requests under `usgs_nwis.waterdata` run under a conservative operating pace, wh
 keyed requests declare USGS&#39;s 1,000 requests/hour `ACCOUNT` allowance; callers with
 agency-granted higher keyed limits can declare an explicit `AccountQuotaAllowance`
 via `RequestPolicy` or inspect effective defaults with
-`rivretrieve.policy(&#34;usgs_nwis&#34;)`. Consult the
+`rr.policy(&#34;usgs_nwis&#34;)` (see [Request policies](../request-policies.md)). Consult the
 [USGS API-key guidance](https://api.waterdata.usgs.gov/docs/ogcapi/keys/) for
 current access conditions; limits depend on the API and whether a key is used.
 
@@ -2347,6 +2394,10 @@ retains the evidence, execution details and limits.
 <tr>
 <td>Credentials</td>
 <td>No personal credentials required for modest public requests; optional <code>USGS_API_KEY</code></td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>50,000-row page cap; unpublished anonymous IP limit; 1,000 requests/hour per <code>USGS_API_KEY</code> account. Inspect with <code>rr.policy("usgs_nwis")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
 </tr>
 <tr>
 <td>Terms stated by USGS</td>
@@ -2566,9 +2617,9 @@ A source timestamp ending in <code>Z</code> has <code>time_zone="+00:00"</code>.
 station's zone or the bounds of a daily mean from metadata dates.</p>
 <p>RivRetrieve splits continuous requests into partitions of at most 365 days and
 packs unrestricted single-station <code>/daily</code> and <code>/continuous</code> selectors into
-multi-station GET requests (<code>batch_size=50</code> by default under <code>usgs_nwis.waterdata</code>,
-bounded by request row budgets and the <code>page_size=50000</code> publisher limit with
-<code>skipGeometry=true</code>). Multi-station cursor chains verify completeness across all
+multi-station GET requests (bounded by request row budgets and the
+<code>page_size=50000</code> publisher limit with <code>skipGeometry=true</code>; inspect default batch
+sizing with <code>rr.policy("usgs_nwis")</code>). Multi-station cursor chains verify completeness across all
 interleaved pages before marking an absent station <code>empty</code>. This request planning
 reflects RivRetrieve's execution strategy, distinct from source retention limits or
 documented server query limits. See
@@ -2616,7 +2667,7 @@ requests under <code>usgs_nwis.waterdata</code> run under a conservative operati
 keyed requests declare USGS's 1,000 requests/hour <code>ACCOUNT</code> allowance; callers with
 agency-granted higher keyed limits can declare an explicit <code>AccountQuotaAllowance</code>
 via <code>RequestPolicy</code> or inspect effective defaults with
-<code>rivretrieve.policy("usgs_nwis")</code>. Consult the
+<code>rr.policy("usgs_nwis")</code> (see <a href="../../request-policies/">Request policies</a>). Consult the
 <a href="https://api.waterdata.usgs.gov/docs/ogcapi/keys/">USGS API-key guidance</a> for
 current access conditions; limits depend on the API and whether a key is used.</p>
 <p>The USGS <a href="https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits">copyrights and credits policy</a>

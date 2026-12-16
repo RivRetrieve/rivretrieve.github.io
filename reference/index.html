@@ -307,6 +307,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../map/" class="md-tabs__link">
         
   
@@ -7765,6 +7784,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../map/" class="md-nav__link">
         
   
@@ -7807,10 +7853,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -7828,8 +7874,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -8734,10 +8780,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -8755,8 +8801,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -16284,6 +16330,10 @@ The columns of both views are listed in the
 
 ### policy
 
+Policy layers, shared transport defaults, and the table of built-in service
+policies are documented in the
+[request policies guide](request-policies.md#policies-by-provider).
+
 ::: rivretrieve.policy
 
 ### products
@@ -18642,7 +18692,7 @@ cannot be parsed or has a time zone, or <code>start</code> is after <code>end</c
             </td>
             <td>
               <div class="doc-md-description">
-                <p>If the provider only publishes a catalogue, such as <code>za_dws</code>.</p>
+                <p>If the provider only publishes a catalogue (registered with <code>CatalogueOnly</code>).</p>
               </div>
             </td>
           </tr>
@@ -20033,6 +20083,9 @@ raise regardless of <code>on_issue</code>.</p>
     </div>
 
 </div><h3 id="policy">policy</h3>
+<p>Policy layers, shared transport defaults, and the table of built-in service
+policies are documented in the
+<a href="../request-policies/#policies-by-provider">request policies guide</a>.</p>
 
 
 <div class="doc doc-object doc-function">
@@ -27507,8 +27560,11 @@ evidence timing, not continuous observation coverage.</p>
 
         <p>Result of one retrieval: success, empty, failed, unsupported, unresolved or no_match.</p>
 <p><code>success</code> and <code>empty</code> retain a concrete series and fact IDs. <code>empty</code>
-means no observation rows, not a row with a null value. <code>failed</code> records
-a source failure; <code>unsupported</code> records an unsupported series.
+means no observation rows, rather than a row with a null value. <code>failed</code>
+records a source request failure or a malformed or structurally unexpected
+source payload (reported with <code>source.unsupported_structure</code>).
+<code>unsupported</code> is reserved for validly parsed source series whose physical
+facts, unit, vertical datum, or admission rules are not supported.
 <code>unresolved</code> means availability cannot be established. <code>no_match</code> means
 the available evidence establishes that nothing matches the request.</p>
 
@@ -35430,7 +35486,7 @@ variable names. No source request is made.</p>
 
 
 
-        <p>Raised by <code>fetch</code> for a catalogue-only provider, such as <code>za_dws</code>.</p>
+        <p>Raised by <code>fetch</code> for a catalogue-only provider.</p>
 <p>The provider ships a station catalogue but no observations.</p>
 
 
@@ -37658,12 +37714,12 @@ compiled store with <code>download</code> or remove an accumulated store with
 <tr>
 <td><code>dk_vanda</code></td>
 <td><code>discharge</code></td>
-<td><code>l/s</code></td>
+<td><code>m3/s</code></td>
 </tr>
 <tr>
 <td><code>dk_vanda</code></td>
 <td><code>stage</code></td>
-<td><code>cm</code></td>
+<td><code>m</code></td>
 </tr>
 <tr>
 <td><code>dk_vanda</code></td>

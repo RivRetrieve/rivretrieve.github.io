@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../map/" class="md-nav__link">
         
   
@@ -600,10 +646,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -621,8 +667,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1530,10 +1576,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
             
   
   
@@ -1551,8 +1597,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2011,14 +2057,15 @@ private source bodies, generated environments or local cache data.
 ## Documentation
 
 Follow the [documentation language guidelines](https://github.com/RivRetrieve/RivRetrieve/blob/main/docs/AGENTS.md) and the
-[public API docstring rule](https://github.com/RivRetrieve/RivRetrieve/blob/main/AGENTS.md#public-api-docstrings). Edit public NumPy
+[public API docstring rule](https://github.com/RivRetrieve/RivRetrieve/blob/main/docs/AGENTS.md#public-api-docstrings). Edit public NumPy
 docstrings in source; mkdocstrings renders the API reference. Add reference
 directives when the supported public surface grows, without exposing private helpers.
 
 The homepage comes from the root README through `docs/hooks.py`. Edit that source,
-not the generated `docs/index.md`. Schema and provider tables come from
-`scripts/generate_reference.py`; regenerate them only when their underlying facts
-change and commit the updated tables. The coverage map (`docs/assets/coverage-map.png`)
+not the generated `docs/index.md`. Schema, provider, and service-policy tables
+(`docs/_generated/reference-tables.md` and the marked table in
+`docs/request-policies.md`) come from `scripts/generate_reference.py`; regenerate
+them only when their underlying facts change and commit the updated tables. The coverage map (`docs/assets/coverage-map.png`)
 and station explorer (`docs/assets/station-explorer/`) are generated during documentation
 builds rather than committed; render the map locally before running `mkdocs build --strict`.
 
@@ -2099,13 +2146,14 @@ checks. Source-backed tests use the reviewed private
 private source bodies, generated environments or local cache data.</p>
 <h2 id="documentation">Documentation</h2>
 <p>Follow the <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/docs/AGENTS.md">documentation language guidelines</a> and the
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/AGENTS.md#public-api-docstrings">public API docstring rule</a>. Edit public NumPy
+<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/docs/AGENTS.md#public-api-docstrings">public API docstring rule</a>. Edit public NumPy
 docstrings in source; mkdocstrings renders the API reference. Add reference
 directives when the supported public surface grows, without exposing private helpers.</p>
 <p>The homepage comes from the root README through <code>docs/hooks.py</code>. Edit that source,
-not the generated <code>docs/index.md</code>. Schema and provider tables come from
-<code>scripts/generate_reference.py</code>; regenerate them only when their underlying facts
-change and commit the updated tables. The coverage map (<code>docs/assets/coverage-map.png</code>)
+not the generated <code>docs/index.md</code>. Schema, provider, and service-policy tables
+(<code>docs/_generated/reference-tables.md</code> and the marked table in
+<code>docs/request-policies.md</code>) come from <code>scripts/generate_reference.py</code>; regenerate
+them only when their underlying facts change and commit the updated tables. The coverage map (<code>docs/assets/coverage-map.png</code>)
 and station explorer (<code>docs/assets/station-explorer/</code>) are generated during documentation
 builds rather than committed; render the map locally before running <code>mkdocs build --strict</code>.</p>
 <div class="language-sh highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>scripts/generate_reference.py<span class="w"> </span>--check

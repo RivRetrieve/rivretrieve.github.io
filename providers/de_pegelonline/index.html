@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1632,10 +1678,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1653,8 +1699,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2010,6 +2056,7 @@
 | Stations in the catalogue | 764. Availability depends on station and quantity |
 | Station metadata | Station name, water-body name, and gauge-zero elevation (`m`). See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | None |
+| Request policy | No published numeric rate limit. Inspect with `rr.policy(&#34;de_pegelonline&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
 | Licence stated by PEGELONLINE | [Datenlizenz Deutschland – Zero – Version 2.0](https://www.govdata.de/dl-de/zero-2-0) (`DL-DE-&gt;Zero-2.0`) |
 | Agency documentation | [PEGELONLINE overview](https://www.pegelonline.wsv.de/webservice/ueberblick), [REST API v2 guide](https://www.pegelonline.wsv.de/webservice/guideRestapi) |
 
@@ -2201,10 +2248,6 @@ source, and retain the station, quantity, requested period and access date to
 make the retrieved record traceable. This is practical guidance, not a
 PEGELONLINE citation template.
 
-WSV/ITZBund publishes no numeric rate limit for REST API v2; RivRetrieve&#39;s
-default operating recommendation (`rr.policy(&#34;de_pegelonline&#34;)`) paces live
-requests conservatively at `0.25 s` (`max_in_flight=2`).
-
 ## Sources
 
 Publisher pages checked on 2026-11-30:
@@ -2261,6 +2304,10 @@ retain commands, source checks, exact output and the limits of these checks.
 <tr>
 <td>Credentials</td>
 <td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>No published numeric rate limit. Inspect with <code>rr.policy("de_pegelonline")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
 </tr>
 <tr>
 <td>Licence stated by PEGELONLINE</td>
@@ -2481,9 +2528,6 @@ redistribution, without mandatory attribution.</p>
 source, and retain the station, quantity, requested period and access date to
 make the retrieved record traceable. This is practical guidance, not a
 PEGELONLINE citation template.</p>
-<p>WSV/ITZBund publishes no numeric rate limit for REST API v2; RivRetrieve's
-default operating recommendation (<code>rr.policy("de_pegelonline")</code>) paces live
-requests conservatively at <code>0.25 s</code> (<code>max_in_flight=2</code>).</p>
 <h2 id="sources">Sources</h2>
 <p>Publisher pages checked on 2026-11-30:</p>
 <ul>

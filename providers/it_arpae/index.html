@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1643,10 +1689,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1664,8 +1710,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2032,6 +2078,7 @@
 | Stations in the catalogue | 380 flowing-water river and canal gauges (525 selectable series). Availability depends on station, quantity, variant, and period |
 | Station metadata | Station name, water-body name, and elevation (drainage area is not published). See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | None |
+| Request policy | No published numeric rate limit (separate pacing across `eve_rest`, `dati_simc`, and `rt_data`). Inspect with `rr.policy(&#34;it_arpae&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
 | Licence stated by ARPAE | Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0); mandatory attribution (`Arpae Emilia-Romagna`, `https://www.arpae.it/`, licence link, and modification notice) |
 | Agency documentation | [ARPAE Open Data portal](https://dati.arpae.it/), [ARPAE Legal &amp; Copyright (CC BY 4.0)](https://www.arpae.it/it/note-legali-e-copyright), [DB-All.e time-range specification](https://arpa-simc.github.io/dballe/general_ref/tranges.html), [Meteozen `rt_data` API doc](https://simc.arpae.it/meteozen/rt_data/apidoc) |
 
@@ -2107,7 +2154,8 @@ No API key or registration is required. RivRetrieve filters the packaged
 catalogue offline and fetches observations on demand from ARPAE&#39;s public JSON
 and NDJSON endpoints. Request pacing is separated across ARPAE&#39;s three upstream
 services (`it_arpae.eve_rest`, `it_arpae.dati_simc`, and `it_arpae.rt_data`),
-which you can inspect offline with `rr.policy(&#34;it_arpae&#34;)`:
+which you can inspect offline with `rr.policy(&#34;it_arpae&#34;)` (see
+[Request policies](../request-policies.md)):
 
 ```python
 station = rr.find(provider=&#34;it_arpae&#34;, station=&#34;11255&#34;)
@@ -2185,12 +2233,6 @@ streams (`525` selectable series in total: `133` `discharge_daily_mean`, `18`
   endpoints include explicit `&#34;value&#34;: null` records for unmeasured slots (for
   example Spessa Po `11265` in July and August 1990). RivRetrieve preserves
   these as `null` rows distinct from absent dates.
-- **Polite service policy:** RivRetrieve recommends
-  `minimum_interval_seconds=0.25` and `max_in_flight=2` on `it_arpae.eve_rest`,
-  and `minimum_interval_seconds=0.5` and `max_in_flight=2` on
-  `it_arpae.dati_simc` and `it_arpae.rt_data` (zero hard publisher numeric rate
-  limits). Callers can adjust pacing via `RequestPolicy`,
-  `ServicePolicyOverride`, or `RIVRETRIEVE_MAX_IN_FLIGHT`.
 
 ## Source annotations
 
@@ -2349,6 +2391,10 @@ retains the captured inputs and verification commands.
 <td>None</td>
 </tr>
 <tr>
+<td>Request policy</td>
+<td>No published numeric rate limit (separate pacing across <code>eve_rest</code>, <code>dati_simc</code>, and <code>rt_data</code>). Inspect with <code>rr.policy("it_arpae")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
 <td>Licence stated by ARPAE</td>
 <td>Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0); mandatory attribution (<code>Arpae Emilia-Romagna</code>, <code>https://www.arpae.it/</code>, licence link, and modification notice)</td>
 </tr>
@@ -2420,7 +2466,8 @@ verified back to <code>1923-01-02</code>).</p>
 catalogue offline and fetches observations on demand from ARPAE's public JSON
 and NDJSON endpoints. Request pacing is separated across ARPAE's three upstream
 services (<code>it_arpae.eve_rest</code>, <code>it_arpae.dati_simc</code>, and <code>it_arpae.rt_data</code>),
-which you can inspect offline with <code>rr.policy("it_arpae")</code>:</p>
+which you can inspect offline with <code>rr.policy("it_arpae")</code> (see
+<a href="../../request-policies/">Request policies</a>):</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">station</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">&quot;it_arpae&quot;</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="s2">&quot;11255&quot;</span><span class="p">)</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">series_table</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">station</span><span class="p">)</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">station_info</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">metadata</span><span class="p">(</span><span class="n">station</span><span class="p">)</span>
@@ -2548,12 +2595,6 @@ streams (<code>525</code> selectable series in total: <code>133</code> <code>dis
   endpoints include explicit <code>"value": null</code> records for unmeasured slots (for
   example Spessa Po <code>11265</code> in July and August 1990). RivRetrieve preserves
   these as <code>null</code> rows distinct from absent dates.</li>
-<li><strong>Polite service policy:</strong> RivRetrieve recommends
-  <code>minimum_interval_seconds=0.25</code> and <code>max_in_flight=2</code> on <code>it_arpae.eve_rest</code>,
-  and <code>minimum_interval_seconds=0.5</code> and <code>max_in_flight=2</code> on
-  <code>it_arpae.dati_simc</code> and <code>it_arpae.rt_data</code> (zero hard publisher numeric rate
-  limits). Callers can adjust pacing via <code>RequestPolicy</code>,
-  <code>ServicePolicyOverride</code>, or <code>RIVRETRIEVE_MAX_IN_FLIGHT</code>.</li>
 </ul>
 <h2 id="source-annotations">Source annotations</h2>
 <p>RivRetrieve preserves ARPAE's validation regime, DB-All.e network identifier,

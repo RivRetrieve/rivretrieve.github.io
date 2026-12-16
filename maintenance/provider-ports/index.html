@@ -301,6 +301,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -552,6 +571,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -594,10 +640,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -615,8 +661,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1521,10 +1567,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1542,8 +1588,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2138,6 +2184,12 @@ scope, available routes, access conditions, terms and attribution. Obtain small
 genuine examples of metadata and observations. Distinguish unavailable access from
 an empty response and from evidence that has not yet been collected.
 
+Retain the source recording for any publisher terms or attribution you plan to quote.
+Before marking a `SourceStatement` as `verified_public_recording`, check that its
+`exact_text` is copied verbatim from the cited recording in the publisher&#39;s original
+language. Never put a translation, paraphrase, summary or RivRetrieve-authored note
+in `exact_text`.
+
 A terms or licence page that automated tools cannot read, such as one requiring
 JavaScript, is not the same as terms that do not exist. Ask a person to open it
 directly before drafting external correspondence; a publisher&#39;s own data catalogue
@@ -2163,16 +2215,59 @@ Check whether a field describes a station, sensor or series. Do not infer observ
 availability from a station listing or turn unknown coverage into a promise.
 
 Use the [catalogue schemas](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/schemas.py)
-and [publication path](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/publication.py).
-The [Lithuania builder](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/lt_lhmt/generate_catalogue.py)
-illustrates provider, product, station, series and physical-fact tables. The
-publication path writes format version 3 (`format.json` with `provenance_sha256`),
-columnar discovery and series Parquets (`products.parquet`, `stations.parquet`,
-`station_products.parquet`, `source_series.parquet`, `physical_facts.parquet`,
-`series_claims.parquet`), `provider.json` (whose `license` and `citation` must
-match `verified_catalogue_terms` verbatim), `provenance.json`, the five
-`provenance_*.parquet` relation tables, and `croissant.json`. Descriptive station
-metadata and its supporting evidence are also published through the shared path.
+and the shared catalogue publication helpers:
+
+- **Publication and verification:** `publish_catalogue_dir` and
+  `build_catalogue_metadata(..., extra_files=...)` in
+  [`publication.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/publication.py) write
+  format version 3 (`format.json` with `provenance_sha256`), columnar discovery and
+  series Parquets (`products.parquet`, `stations.parquet`, `station_products.parquet`,
+  `source_series.parquet`, `physical_facts.parquet`, `series_claims.parquet`),
+  `provider.json`, `provenance.json`, the five `provenance_*.parquet` relation tables,
+  and `croissant.json`. Use `load_verified_catalogue_json` in
+  [`verified_json.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/verified_json.py) to
+  read extra packaged JSON files verified against `croissant.json`.
+- **Products and input/output guards:** use `product_row` in
+  [`products.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/products.py) to project
+  admitted `PhysicalFacts` or explicit fields into `products.parquet` rows, and use
+  [`inputs.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/inputs.py)
+  (`guard_catalogue_output_dir`, `read_selection_document`, `read_original_recording`,
+  `read_verified_input_bytes`, `selected_supporting_inputs_from_captures`,
+  `verify_terminal_http_receipt`, `read_fixture_json`, and `read_live_json`) for
+  verified archive inputs and guarded output directories.
+- **Station metadata:** omit pass-through `station_metadata.py` wrappers when every
+  `MetadataField` column already exists on `native_table`, because
+  `build_catalogue_metadata` builds station metadata automatically. Use
+  `merge_scoped_metadata` in
+  [`station_metadata.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/station_metadata.py)
+  for multi-scope or multi-source metadata partitions.
+- **Origins, provenance, and catalogue series:** use
+  `SelectedAcquisitionProvenanceSpec` and `build_selected_acquisition_provenance` in
+  [`selected_provenance.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/selected_provenance.py)
+  for selection-driven `origins.py` modules, and reuse parameterized `FieldConversion`
+  subclasses in [`catalogue_origins.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogue_origins.py)
+  (`PyprojCrsConversion`, `NullableFloatConversion`, `ConstantCrsConversion`, and
+  `MappedCrsConversion`). Omit thin pass-through `catalogue_series.py` wrappers when
+  `build_catalogue_metadata(..., source_config=..., source_mappings=...)`
+  ([`publication.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/publication.py)) or
+  `describe_mapped_products`, `build_source_descriptions`, or
+  `generic_source_descriptions` in
+  [`source_descriptions.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/source_descriptions.py)
+  suffice.
+
+The [Denmark VandA catalogue builder](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/dk_vanda/generate_catalogue.py)
+and [origins module](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/dk_vanda/origins.py)
+demonstrate the selection-driven catalogue and provenance stack end to end.
+
+Follow the [catalogue provenance rules](../catalogue-provenance.md#provider-maintenance)
+for `provider.json`. Record custom licence clauses verbatim as `kind=&#34;terms&#34;`. If the
+publisher gives no short licence identifier, leave `license` as `null`. For `citation`,
+record the publisher&#39;s prescribed citation or its exact instruction about whom to
+credit as `kind=&#34;citation&#34;`. If neither exists, leave `citation` as `null`. Each
+populated field must match `verified_catalogue_terms` verbatim. Never invent a
+source statement to make the fields match. `verified_public_recording` `exact_text`
+parity against retained recordings is enforced automatically during catalogue builds
+and origin certification.
 
 **Outcome:** supported field mappings, catalogue coverage limits and original inputs
 needed to reproduce and verify the build. Missing optional metadata need not block
@@ -2189,10 +2284,24 @@ Look for parallel series and real exceptions to proposed mappings. Do not interp
 quality codes as a ranking or infer a daily mean from cadence or a field name alone.
 
 [`SourceIdentity`, `PhysicalFacts` and admission](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/source_series.py)
-keep identity and physical interpretation separate.
-[`SeriesMapping`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/provider_series.py)
-can share supported mappings between catalogue publication and parsing; it is not
-a substitute for response-specific identities when the source requires them.
+keep identity and physical interpretation separate. Reuse `reuse_known_series` in
+[`source_series.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/source_series.py) instead of
+hand-rolling `_fact_signature` or ad-hoc series-reuse helpers.
+[`SeriesMapping`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/provider_series.py) shares supported
+mappings between catalogue publication and parsing, provides value-memoized
+`physical_facts()` and `identity()`, supports opt-in `variant`, and carries an opt-in
+observation annotation channel (`MappedAnnotationColumns`, `MappedNativeSeries`). Dynamic
+1:N providers that establish response-specific identities remain explicit parsers built
+from standalone composable helpers.
+
+When a response is malformed or structurally unexpected, raise
+`UnsupportedSourceStructureError`
+([`provider_series.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/provider_series.py)) or map it
+to `OutcomeStatus.FAILED`
+([`source_series.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/source_series.py)) with an error
+issue carrying code `source.unsupported_structure`. Reserve `OutcomeStatus.UNSUPPORTED`
+for validly parsed series whose physical facts, unit, datum, or admission rules are not
+supported.
 
 Do not generalize provider-wide temporal facts (`time_zone`, `label_time`,
 `day_definition`, DST behavior) from a single station or region. For providers
@@ -2208,8 +2317,13 @@ Preserve observation qualifiers, approval statuses, method notes, unmeasured sou
 slots, and non-identity series attributes through declared
 [`AnnotationSchema`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/source_annotations.py) definitions
 with plain Polars types, verified descriptions (never placeholders such as
-`&#34;unknown&#34;`), and official `http` or `https` `reference_url` links. Do not alter
-`ObservationResult.data`, create stream variants solely for annotation changes, or
+`&#34;unknown&#34;`), and official `http` or `https` `reference_url` links. Build columnar
+annotation tables with `ObservationAnnotationTable.from_measured_rows` (for 1:1
+measured rows, or sparse measured rows via `measurement_indices`) and
+`ObservationAnnotationTable.from_slot_rows` (for single-series mixed measured and
+unmeasured slots) in
+[`source_annotations.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/source_annotations.py). Do not
+alter `ObservationResult.data`, create stream variants solely for annotation changes, or
 emit per-row informational quality-code issues when annotations carry those source
 fields.
 
@@ -2232,26 +2346,67 @@ successful response actually supports the claimed coverage. Preserve differences
 between published nulls, absent rows, empty answers and failed requests.
 
 Providers declare windows through [engine types](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/engine.py).
-The [shared planner](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/window_planning.py)
-prepares bounds; providers consume those bounds without shifting them.
-[Provider stages](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/driver.py) exchange bytes,
-source-call origins, rows, identities, inventories, outcomes and issues.
-Use the shared [cursor pagination helper](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/page_acquisition.py)
-(`acquire_pages`) for cursor-paginated endpoints. When acquisition inspects a response
-to follow pagination links, check completeness, validate a response envelope, or
-resolve a prerequisite lookup, it narrows each consumer context with
-`narrow_payload_for_pair`, attaches context-bound `InterpretedPayload` entries on
-`SourceAcquisition.interpretations`, and releases decoded source structures before
-returning. The driver reuses the `ParsedSeries` when effective inputs match and falls
-back to shared or per-pair parsing whenever context inputs change. The
-[Peru SENAMHI fetcher](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/pe_senamhi/fetch.py),
-[Austria eHYD fetcher](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/at_ehyd/fetch.py),
-[Hub&#39;Eau fetcher](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/fr_hubeau/fetch.py),
-[USGS fetcher](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/usgs_nwis/fetch.py), and
-[Argentina INA fetcher](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ar_ina/fetch.py)
-show these inspection and handoff patterns, while the
-[Lithuania fetcher](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/lt_lhmt/fetch.py)
-fetches shared bytes without decoding during acquisition.
+The [shared planner](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/window_planning.py) prepares
+bounds; providers consume those bounds without shifting them.
+[Provider stages](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/driver/__init__.py) exchange bytes,
+source-call origins, rows, identities, inventories, outcomes, and issues, and defer
+windowed `COMPLETE` inventory finalization until after per-payload parsing completes
+(downgrading overlapping snapshots to `INCOMPLETE` on post-parse failure, unsupported,
+or unresolved outcomes).
+
+Implement acquisition planning through
+[`request_planning.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/request_planning.py), using
+`SourceRequestPlanner`, `PlannedLookup`, `PlannedObservationRequest`, `ObservationPlan`,
+`BatchSelector`, `merge_fetch_windows`, `failure_targets_for_consumers`,
+`BatchPaginationSpec`, and `WindowSubdivisionSpec` / `SubdivisionStep`.
+`request_planning.py` drives `acquire_pages`
+([`page_acquisition.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/page_acquisition.py)) internally
+and narrows consumer payloads automatically for `interpret_group`, `resolve_payload`, and
+`BatchPaginationSpec`, attaching context-bound `InterpretedPayload` entries on
+`SourceAcquisition.interpretations` and releasing decoded source structures before
+returning. `narrow_payload_for_pair`
+([`engine.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/engine.py)) remains public for parsers
+that explicitly need per-pair narrowing.
+
+Follow these `BatchPaginationSpec` and subdivision safety invariants:
+
+- `PaginationStopPolicy.SANITIZE_AND_UNRESOLVED` is the default stop policy. When a
+  chain stops early, it sanitizes partial page rows, annotations, inventories, and
+  success-or-empty outcomes, and emits `UNRESOLVED` for non-failed consumers (suppressing
+  duplicate `UNRESOLVED` when `failed_requests` already covers a consumer).
+- `PaginationStopPolicy.SANITIZE_ONLY` and `PaginationStopPolicy.PRESERVE_PARTIAL`
+  require `finalize_chain` (enforced at construction) and can return `ChainFinalization`
+  for selective sanitization.
+- Handle pagination cycles through `on_cycle`.
+- Return failed `ParsedSeries` (and rely on empty `InterpretedPayload` emission on
+  stopped pages) rather than leaving stopped pages unparsed for `provider.parse()`
+  fallback.
+- Avoid per-request closures on `BatchPaginationSpec` or `WindowSubdivisionSpec` when
+  requests can deduplicate by `SourceRequestIdentity`: the planner enforces value
+  equality and raises `FatalContractError` on mismatch. Use module-level specs or frozen
+  dataclass handlers.
+
+Current fetcher exemplars on `main`:
+
+- **Paginated acquisition (`BatchPaginationSpec`):**
+  [`fr_hubeau/fetch.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/fr_hubeau/fetch.py)
+  (default `PaginationStopPolicy.SANITIZE_AND_UNRESOLVED` and `BatchSelector`) and
+  [`usgs_nwis/fetch.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/usgs_nwis/fetch.py)
+  (`PaginationStopPolicy.SANITIZE_ONLY`, `ChainFinalization`, and
+  `ObservationPlan.finalize`).
+- **Window subdivision (`WindowSubdivisionSpec`):**
+  [`ch_foen/official_fetch.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ch_foen/official_fetch.py)
+  (frozen dataclass handler).
+- **Prerequisite lookup decode:**
+  [`at_ehyd/fetch.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/at_ehyd/fetch.py)
+  (`PlannedLookup(..., resolve_payload=...)` and `interpret_group=parse_group`) and
+  [`ar_ina/fetch.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ar_ina/fetch.py)
+  (`PlannedLookup(..., interpret_payload=parse)`).
+- **Multi-consumer shared parsing:**
+  [`pe_senamhi/fetch.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/pe_senamhi/fetch.py)
+  and [`lt_lhmt/fetch.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/lt_lhmt/fetch.py)
+  (which wires `interpret_group=parse_group` for multi-consumer batches while leaving
+  single-product payloads to `parse`).
 
 **Outcome:** a defensible acquisition contract, including failure and completeness
 limits. Identify necessary shared-engine changes rather than hiding them in source code.
@@ -2276,24 +2431,65 @@ and [manifest](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretri
 registration. Keep `declaration.py` free of eager `fetch`, `parse`, `bulk`,
 `config`, or `stage` imports by passing lazy callables through
 `LiveStages(stages_loader=...)` or `BulkStore(config_loader=...)` so discovery
-commands load only catalogues and headers. The [Lithuania parser](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/lt_lhmt/parse.py),
-[Peru SENAMHI parser](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/pe_senamhi/parse.py),
-[Austria eHYD parser](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/at_ehyd/parse.py),
-[Hub&#39;Eau parser](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/fr_hubeau/parse.py),
-[USGS parser](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/usgs_nwis/parse.py), and
-[Argentina INA parser](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ar_ina/parse.py)
-show native parsing connected to source-series mappings, single-pass shared response
-decoding, and per-page memoization of repeated series and physical fact definitions
-without retaining mutable state across pages. When multiple co-acquired products share
-an undecoded response, implement `SharedParseProvider` (`parse_group`) from
-[provider stages](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/driver.py). Mapped providers can
-delegate to `parse_mapped_group` in the
-[mapped series helper](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/provider_series.py) inside
-`parse_group`. Both paths decode source bytes once into independent per-product
-`ParsedSeries` results and drop intermediate decoded structures immediately after
-parsing, keeping only per-product tables in memory.
-[Canada&#39;s declaration](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ca_eccc/declaration.py)
-shows the bulk alternative. Reuse shared conversion, clipping, assembly and storage.
+commands load only catalogues and headers. Legacy module-level `fetch(...)` wrappers and
+per-provider `issue_codes.py` modules are retired: planners expose `SourceRequestPlanner`
+directly and emit canonical string issue codes.
+
+Write live parsers using the columnar Polars pattern:
+
+- Build frames with `build_native_frame` and `build_rows_frame` in
+  [`provider_series.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/provider_series.py), using
+  empty-input short-circuits and parallel typed column lists instead of `list[dict]`.
+- Construct observation annotations column-wise with
+  `ObservationAnnotationTable.from_measured_rows`,
+  `ObservationAnnotationTable.from_slot_rows`, or `MappedAnnotationColumns`.
+- `SeriesMapping` memoizes `physical_facts()` and `identity()` automatically, and static
+  `series.py` constructors use bounded `@lru_cache`, so parsers do not need custom
+  per-page memoization caches.
+- Check live-parser throughput with
+  [`tests/benchmarks/live_parsing.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/tests/benchmarks/live_parsing.py).
+
+Choose the parser dispatch path that matches the source structure:
+
+- **Mapped providers:** use `parse_mapped_series` and `parse_mapped_group` in
+  [`provider_series.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/provider_series.py), including
+  opt-in `coverage=&#34;observations&#34;` when a response establishes only observed rows (for
+  example [`ba_fhmzbih/parse.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ba_fhmzbih/parse.py)).
+- **Dynamic 1:N providers:** implement explicit `parse(...)` (for example
+  [`de_pegelonline/parse.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/de_pegelonline/parse.py),
+  [`usgs_nwis/parse.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/usgs_nwis/parse.py),
+  and [`ar_ina/parse.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ar_ina/parse.py)).
+- **Shared multi-consumer payloads outside `parse_mapped_group`:** implement
+  `SharedParseProvider` (`parse_group`) from
+  [`driver/protocols.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/driver/protocols.py), as in
+  [`nl_rws/parse.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/nl_rws/parse.py) (dynamic
+  1:N) or [`at_ehyd/parse.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/at_ehyd/parse.py)
+  and [`pe_senamhi/parse.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/pe_senamhi/parse.py)
+  (multi-product shared decoding).
+
+Both `parse_mapped_group` and `parse_group` decode source bytes once into independent
+per-product `ParsedSeries` results and drop intermediate decoded structures immediately
+after parsing, keeping only per-product tables in memory.
+
+For bulk providers, register lazily with `BulkStore(config_loader=...)` and compile
+through the shared streaming store pipeline: `compile_store_batches`
+([`compiler.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/store/compiler.py)) and
+`certify_store_batches`
+([`certification.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/store/certification.py)), both
+re-exported from [`src/rivretrieve/_internal/store/`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/store/__init__.py).
+Use `compilation_transaction`, `verify_publisher_artifact`, and
+`verify_publisher_artifacts` in
+[`certification.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/store/certification.py) for
+single-pass certification, and reuse shared bulk I/O helpers in
+[`bulk_io.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/store/bulk_io.py) (`file_sha256`,
+`transfer_artifacts_parallel`, `SpillHandlePool`, `SpillClosingIterator`, and
+`iter_station_sorted_lines`). See
+[`ca_eccc/declaration.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ca_eccc/declaration.py)
+and [`ca_eccc/bulk.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ca_eccc/bulk.py) for a
+single-artifact bulk provider, and
+[`cl_dga/declaration.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/cl_dga/declaration.py)
+and [`cl_dga/bulk.py`](https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/cl_dga/bulk.py) for a
+multi-artifact bulk provider. Reuse shared conversion, clipping, assembly, and storage.
 
 **Outcome:** working provider behavior, including supported source failures alongside
 independent successful results. Registration alone is not a completed provider.
@@ -2303,7 +2499,9 @@ independent successful results. Registration alone is not a completed provider.
 **Build toward:** evidence that both the code behavior and the adopted source meanings
 are correct within the stated scope.
 
-Extend shared contracts and the [all-provider catalogue rebuild](https://github.com/RivRetrieve/RivRetrieve/blob/main/tests/test_catalogue_origin_certification.py).
+Extend shared contracts and the [all-provider catalogue rebuild](https://github.com/RivRetrieve/RivRetrieve/blob/main/tests/test_catalogue_origin_certification.py),
+which automatically verifies `verified_public_recording` `exact_text` parity against
+retained recordings across every enrolled provider.
 Verify genuine retained responses for distinct supported routes and independently
 established expected results. Check identities, timestamps and values together.
 Verify relevant cache/store behavior, catalogue lineage, lazy declaration imports,
@@ -2370,11 +2568,27 @@ time and units, availability limits, terms and unresolved facts that affect inte
 State consequences clearly rather than publishing the whole investigation. Keep detailed
 research and correspondence in the private record.
 
+Use `docs/providers/&lt;provider&gt;.md` for English explanations of the terms and for
+RivRetrieve&#39;s notes about changes such as unit conversions. Label any citation
+that RivRetrieve composes as a suggested citation so readers can distinguish it
+from the publisher&#39;s own wording.
+
 Follow [documentation guidance](../AGENTS.md) and use existing
 [provider pages](../providers) for scope. Link general usage rather
 than repeat it. Do not present a successful example as proof of continuous coverage.
 
 Reuse shared layout verbatim rather than inventing a new shape per provider.
+Include a `Request policy` row in the opening summary table (directly after
+`Credentials`, mirroring `Station metadata`) stating the one-line source rate-limit
+or access-bound fact, the offline inspection call `rr.policy(&#34;&lt;provider&gt;&#34;)`, and
+a link to `[Policies by provider](../request-policies.md#policies-by-provider)`.
+Do not repeat RivRetrieve&#39;s operating-recommendation defaults
+(`minimum_interval_seconds`, `max_in_flight`, `batch_size`, or default window
+chunking) or generic quota-wait and logging mechanics in provider prose; keep
+provider body prose only for genuine publisher-stated rate limits, auth tiers,
+response or window caps, or service terms, and link to `../request-policies.md`
+and `rr.policy(&#34;&lt;provider&gt;&#34;)`.
+
 In particular, the &#34;What you can retrieve&#34; table uses this exact header, in
 every provider page that has one, whether or not the data needs every column:
 
@@ -2521,6 +2735,11 @@ credentials and publication identity.</p>
 scope, available routes, access conditions, terms and attribution. Obtain small
 genuine examples of metadata and observations. Distinguish unavailable access from
 an empty response and from evidence that has not yet been collected.</p>
+<p>Retain the source recording for any publisher terms or attribution you plan to quote.
+Before marking a <code>SourceStatement</code> as <code>verified_public_recording</code>, check that its
+<code>exact_text</code> is copied verbatim from the cited recording in the publisher's original
+language. Never put a translation, paraphrase, summary or RivRetrieve-authored note
+in <code>exact_text</code>.</p>
 <p>A terms or licence page that automated tools cannot read, such as one requiring
 JavaScript, is not the same as terms that do not exist. Ask a person to open it
 directly before drafting external correspondence; a publisher's own data catalogue
@@ -2540,16 +2759,58 @@ reference systems, supported descriptive metadata and station-product associatio
 Check whether a field describes a station, sensor or series. Do not infer observation
 availability from a station listing or turn unknown coverage into a promise.</p>
 <p>Use the <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/schemas.py">catalogue schemas</a>
-and <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/publication.py">publication path</a>.
-The <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/lt_lhmt/generate_catalogue.py">Lithuania builder</a>
-illustrates provider, product, station, series and physical-fact tables. The
-publication path writes format version 3 (<code>format.json</code> with <code>provenance_sha256</code>),
-columnar discovery and series Parquets (<code>products.parquet</code>, <code>stations.parquet</code>,
-<code>station_products.parquet</code>, <code>source_series.parquet</code>, <code>physical_facts.parquet</code>,
-<code>series_claims.parquet</code>), <code>provider.json</code> (whose <code>license</code> and <code>citation</code> must
-match <code>verified_catalogue_terms</code> verbatim), <code>provenance.json</code>, the five
-<code>provenance_*.parquet</code> relation tables, and <code>croissant.json</code>. Descriptive station
-metadata and its supporting evidence are also published through the shared path.</p>
+and the shared catalogue publication helpers:</p>
+<ul>
+<li><strong>Publication and verification:</strong> <code>publish_catalogue_dir</code> and
+  <code>build_catalogue_metadata(..., extra_files=...)</code> in
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/publication.py"><code>publication.py</code></a> write
+  format version 3 (<code>format.json</code> with <code>provenance_sha256</code>), columnar discovery and
+  series Parquets (<code>products.parquet</code>, <code>stations.parquet</code>, <code>station_products.parquet</code>,
+  <code>source_series.parquet</code>, <code>physical_facts.parquet</code>, <code>series_claims.parquet</code>),
+  <code>provider.json</code>, <code>provenance.json</code>, the five <code>provenance_*.parquet</code> relation tables,
+  and <code>croissant.json</code>. Use <code>load_verified_catalogue_json</code> in
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/verified_json.py"><code>verified_json.py</code></a> to
+  read extra packaged JSON files verified against <code>croissant.json</code>.</li>
+<li><strong>Products and input/output guards:</strong> use <code>product_row</code> in
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/products.py"><code>products.py</code></a> to project
+  admitted <code>PhysicalFacts</code> or explicit fields into <code>products.parquet</code> rows, and use
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/inputs.py"><code>inputs.py</code></a>
+  (<code>guard_catalogue_output_dir</code>, <code>read_selection_document</code>, <code>read_original_recording</code>,
+  <code>read_verified_input_bytes</code>, <code>selected_supporting_inputs_from_captures</code>,
+  <code>verify_terminal_http_receipt</code>, <code>read_fixture_json</code>, and <code>read_live_json</code>) for
+  verified archive inputs and guarded output directories.</li>
+<li><strong>Station metadata:</strong> omit pass-through <code>station_metadata.py</code> wrappers when every
+  <code>MetadataField</code> column already exists on <code>native_table</code>, because
+  <code>build_catalogue_metadata</code> builds station metadata automatically. Use
+  <code>merge_scoped_metadata</code> in
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/station_metadata.py"><code>station_metadata.py</code></a>
+  for multi-scope or multi-source metadata partitions.</li>
+<li><strong>Origins, provenance, and catalogue series:</strong> use
+  <code>SelectedAcquisitionProvenanceSpec</code> and <code>build_selected_acquisition_provenance</code> in
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/selected_provenance.py"><code>selected_provenance.py</code></a>
+  for selection-driven <code>origins.py</code> modules, and reuse parameterized <code>FieldConversion</code>
+  subclasses in <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogue_origins.py"><code>catalogue_origins.py</code></a>
+  (<code>PyprojCrsConversion</code>, <code>NullableFloatConversion</code>, <code>ConstantCrsConversion</code>, and
+  <code>MappedCrsConversion</code>). Omit thin pass-through <code>catalogue_series.py</code> wrappers when
+  <code>build_catalogue_metadata(..., source_config=..., source_mappings=...)</code>
+  (<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/publication.py"><code>publication.py</code></a>) or
+  <code>describe_mapped_products</code>, <code>build_source_descriptions</code>, or
+  <code>generic_source_descriptions</code> in
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/catalogues/source_descriptions.py"><code>source_descriptions.py</code></a>
+  suffice.</li>
+</ul>
+<p>The <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/dk_vanda/generate_catalogue.py">Denmark VandA catalogue builder</a>
+and <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/dk_vanda/origins.py">origins module</a>
+demonstrate the selection-driven catalogue and provenance stack end to end.</p>
+<p>Follow the <a href="../../catalogue-provenance/#provider-maintenance">catalogue provenance rules</a>
+for <code>provider.json</code>. Record custom licence clauses verbatim as <code>kind="terms"</code>. If the
+publisher gives no short licence identifier, leave <code>license</code> as <code>null</code>. For <code>citation</code>,
+record the publisher's prescribed citation or its exact instruction about whom to
+credit as <code>kind="citation"</code>. If neither exists, leave <code>citation</code> as <code>null</code>. Each
+populated field must match <code>verified_catalogue_terms</code> verbatim. Never invent a
+source statement to make the fields match. <code>verified_public_recording</code> <code>exact_text</code>
+parity against retained recordings is enforced automatically during catalogue builds
+and origin certification.</p>
 <p><strong>Outcome:</strong> supported field mappings, catalogue coverage limits and original inputs
 needed to reproduce and verify the build. Missing optional metadata need not block
 retrieval; an unresolved station-to-observation relationship can.</p>
@@ -2561,10 +2822,23 @@ information, vertical references, missing-value encodings and source statuses.
 Look for parallel series and real exceptions to proposed mappings. Do not interpret
 quality codes as a ranking or infer a daily mean from cadence or a field name alone.</p>
 <p><a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/source_series.py"><code>SourceIdentity</code>, <code>PhysicalFacts</code> and admission</a>
-keep identity and physical interpretation separate.
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/provider_series.py"><code>SeriesMapping</code></a>
-can share supported mappings between catalogue publication and parsing; it is not
-a substitute for response-specific identities when the source requires them.</p>
+keep identity and physical interpretation separate. Reuse <code>reuse_known_series</code> in
+<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/source_series.py"><code>source_series.py</code></a> instead of
+hand-rolling <code>_fact_signature</code> or ad-hoc series-reuse helpers.
+<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/provider_series.py"><code>SeriesMapping</code></a> shares supported
+mappings between catalogue publication and parsing, provides value-memoized
+<code>physical_facts()</code> and <code>identity()</code>, supports opt-in <code>variant</code>, and carries an opt-in
+observation annotation channel (<code>MappedAnnotationColumns</code>, <code>MappedNativeSeries</code>). Dynamic
+1:N providers that establish response-specific identities remain explicit parsers built
+from standalone composable helpers.</p>
+<p>When a response is malformed or structurally unexpected, raise
+<code>UnsupportedSourceStructureError</code>
+(<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/provider_series.py"><code>provider_series.py</code></a>) or map it
+to <code>OutcomeStatus.FAILED</code>
+(<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/source_series.py"><code>source_series.py</code></a>) with an error
+issue carrying code <code>source.unsupported_structure</code>. Reserve <code>OutcomeStatus.UNSUPPORTED</code>
+for validly parsed series whose physical facts, unit, datum, or admission rules are not
+supported.</p>
 <p>Do not generalize provider-wide temporal facts (<code>time_zone</code>, <code>label_time</code>,
 <code>day_definition</code>, DST behavior) from a single station or region. For providers
 spanning multiple time zones, DST regimes, or federated sub-agencies behind one
@@ -2578,8 +2852,13 @@ multi-region check rather than reusing single-station evidence.</p>
 slots, and non-identity series attributes through declared
 <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/source_annotations.py"><code>AnnotationSchema</code></a> definitions
 with plain Polars types, verified descriptions (never placeholders such as
-<code>"unknown"</code>), and official <code>http</code> or <code>https</code> <code>reference_url</code> links. Do not alter
-<code>ObservationResult.data</code>, create stream variants solely for annotation changes, or
+<code>"unknown"</code>), and official <code>http</code> or <code>https</code> <code>reference_url</code> links. Build columnar
+annotation tables with <code>ObservationAnnotationTable.from_measured_rows</code> (for 1:1
+measured rows, or sparse measured rows via <code>measurement_indices</code>) and
+<code>ObservationAnnotationTable.from_slot_rows</code> (for single-series mixed measured and
+unmeasured slots) in
+<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/source_annotations.py"><code>source_annotations.py</code></a>. Do not
+alter <code>ObservationResult.data</code>, create stream variants solely for annotation changes, or
 emit per-row informational quality-code issues when annotations carry those source
 fields.</p>
 <p>Distinguish stream selectors, which belong in <code>SourceSeries.variant</code>, from
@@ -2596,26 +2875,66 @@ empty-response meanings, errors, rolling retention and revisions. Check that a
 successful response actually supports the claimed coverage. Preserve differences
 between published nulls, absent rows, empty answers and failed requests.</p>
 <p>Providers declare windows through <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/engine.py">engine types</a>.
-The <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/window_planning.py">shared planner</a>
-prepares bounds; providers consume those bounds without shifting them.
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/driver.py">Provider stages</a> exchange bytes,
-source-call origins, rows, identities, inventories, outcomes and issues.
-Use the shared <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/page_acquisition.py">cursor pagination helper</a>
-(<code>acquire_pages</code>) for cursor-paginated endpoints. When acquisition inspects a response
-to follow pagination links, check completeness, validate a response envelope, or
-resolve a prerequisite lookup, it narrows each consumer context with
-<code>narrow_payload_for_pair</code>, attaches context-bound <code>InterpretedPayload</code> entries on
-<code>SourceAcquisition.interpretations</code>, and releases decoded source structures before
-returning. The driver reuses the <code>ParsedSeries</code> when effective inputs match and falls
-back to shared or per-pair parsing whenever context inputs change. The
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/pe_senamhi/fetch.py">Peru SENAMHI fetcher</a>,
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/at_ehyd/fetch.py">Austria eHYD fetcher</a>,
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/fr_hubeau/fetch.py">Hub'Eau fetcher</a>,
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/usgs_nwis/fetch.py">USGS fetcher</a>, and
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ar_ina/fetch.py">Argentina INA fetcher</a>
-show these inspection and handoff patterns, while the
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/lt_lhmt/fetch.py">Lithuania fetcher</a>
-fetches shared bytes without decoding during acquisition.</p>
+The <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/window_planning.py">shared planner</a> prepares
+bounds; providers consume those bounds without shifting them.
+<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/driver/__init__.py">Provider stages</a> exchange bytes,
+source-call origins, rows, identities, inventories, outcomes, and issues, and defer
+windowed <code>COMPLETE</code> inventory finalization until after per-payload parsing completes
+(downgrading overlapping snapshots to <code>INCOMPLETE</code> on post-parse failure, unsupported,
+or unresolved outcomes).</p>
+<p>Implement acquisition planning through
+<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/request_planning.py"><code>request_planning.py</code></a>, using
+<code>SourceRequestPlanner</code>, <code>PlannedLookup</code>, <code>PlannedObservationRequest</code>, <code>ObservationPlan</code>,
+<code>BatchSelector</code>, <code>merge_fetch_windows</code>, <code>failure_targets_for_consumers</code>,
+<code>BatchPaginationSpec</code>, and <code>WindowSubdivisionSpec</code> / <code>SubdivisionStep</code>.
+<code>request_planning.py</code> drives <code>acquire_pages</code>
+(<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/page_acquisition.py"><code>page_acquisition.py</code></a>) internally
+and narrows consumer payloads automatically for <code>interpret_group</code>, <code>resolve_payload</code>, and
+<code>BatchPaginationSpec</code>, attaching context-bound <code>InterpretedPayload</code> entries on
+<code>SourceAcquisition.interpretations</code> and releasing decoded source structures before
+returning. <code>narrow_payload_for_pair</code>
+(<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/engine.py"><code>engine.py</code></a>) remains public for parsers
+that explicitly need per-pair narrowing.</p>
+<p>Follow these <code>BatchPaginationSpec</code> and subdivision safety invariants:</p>
+<ul>
+<li><code>PaginationStopPolicy.SANITIZE_AND_UNRESOLVED</code> is the default stop policy. When a
+  chain stops early, it sanitizes partial page rows, annotations, inventories, and
+  success-or-empty outcomes, and emits <code>UNRESOLVED</code> for non-failed consumers (suppressing
+  duplicate <code>UNRESOLVED</code> when <code>failed_requests</code> already covers a consumer).</li>
+<li><code>PaginationStopPolicy.SANITIZE_ONLY</code> and <code>PaginationStopPolicy.PRESERVE_PARTIAL</code>
+  require <code>finalize_chain</code> (enforced at construction) and can return <code>ChainFinalization</code>
+  for selective sanitization.</li>
+<li>Handle pagination cycles through <code>on_cycle</code>.</li>
+<li>Return failed <code>ParsedSeries</code> (and rely on empty <code>InterpretedPayload</code> emission on
+  stopped pages) rather than leaving stopped pages unparsed for <code>provider.parse()</code>
+  fallback.</li>
+<li>Avoid per-request closures on <code>BatchPaginationSpec</code> or <code>WindowSubdivisionSpec</code> when
+  requests can deduplicate by <code>SourceRequestIdentity</code>: the planner enforces value
+  equality and raises <code>FatalContractError</code> on mismatch. Use module-level specs or frozen
+  dataclass handlers.</li>
+</ul>
+<p>Current fetcher exemplars on <code>main</code>:</p>
+<ul>
+<li><strong>Paginated acquisition (<code>BatchPaginationSpec</code>):</strong>
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/fr_hubeau/fetch.py"><code>fr_hubeau/fetch.py</code></a>
+  (default <code>PaginationStopPolicy.SANITIZE_AND_UNRESOLVED</code> and <code>BatchSelector</code>) and
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/usgs_nwis/fetch.py"><code>usgs_nwis/fetch.py</code></a>
+  (<code>PaginationStopPolicy.SANITIZE_ONLY</code>, <code>ChainFinalization</code>, and
+  <code>ObservationPlan.finalize</code>).</li>
+<li><strong>Window subdivision (<code>WindowSubdivisionSpec</code>):</strong>
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ch_foen/official_fetch.py"><code>ch_foen/official_fetch.py</code></a>
+  (frozen dataclass handler).</li>
+<li><strong>Prerequisite lookup decode:</strong>
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/at_ehyd/fetch.py"><code>at_ehyd/fetch.py</code></a>
+  (<code>PlannedLookup(..., resolve_payload=...)</code> and <code>interpret_group=parse_group</code>) and
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ar_ina/fetch.py"><code>ar_ina/fetch.py</code></a>
+  (<code>PlannedLookup(..., interpret_payload=parse)</code>).</li>
+<li><strong>Multi-consumer shared parsing:</strong>
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/pe_senamhi/fetch.py"><code>pe_senamhi/fetch.py</code></a>
+  and <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/lt_lhmt/fetch.py"><code>lt_lhmt/fetch.py</code></a>
+  (which wires <code>interpret_group=parse_group</code> for multi-consumer batches while leaving
+  single-product payloads to <code>parse</code>).</li>
+</ul>
 <p><strong>Outcome:</strong> a defensible acquisition contract, including failure and completeness
 limits. Identify necessary shared-engine changes rather than hiding them in source code.</p>
 <h3 id="5-provider-integration">5. Provider integration</h3>
@@ -2635,30 +2954,71 @@ and <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretriev
 registration. Keep <code>declaration.py</code> free of eager <code>fetch</code>, <code>parse</code>, <code>bulk</code>,
 <code>config</code>, or <code>stage</code> imports by passing lazy callables through
 <code>LiveStages(stages_loader=...)</code> or <code>BulkStore(config_loader=...)</code> so discovery
-commands load only catalogues and headers. The <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/lt_lhmt/parse.py">Lithuania parser</a>,
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/pe_senamhi/parse.py">Peru SENAMHI parser</a>,
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/at_ehyd/parse.py">Austria eHYD parser</a>,
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/fr_hubeau/parse.py">Hub'Eau parser</a>,
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/usgs_nwis/parse.py">USGS parser</a>, and
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ar_ina/parse.py">Argentina INA parser</a>
-show native parsing connected to source-series mappings, single-pass shared response
-decoding, and per-page memoization of repeated series and physical fact definitions
-without retaining mutable state across pages. When multiple co-acquired products share
-an undecoded response, implement <code>SharedParseProvider</code> (<code>parse_group</code>) from
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/driver.py">provider stages</a>. Mapped providers can
-delegate to <code>parse_mapped_group</code> in the
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/provider_series.py">mapped series helper</a> inside
-<code>parse_group</code>. Both paths decode source bytes once into independent per-product
-<code>ParsedSeries</code> results and drop intermediate decoded structures immediately after
-parsing, keeping only per-product tables in memory.
-<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ca_eccc/declaration.py">Canada's declaration</a>
-shows the bulk alternative. Reuse shared conversion, clipping, assembly and storage.</p>
+commands load only catalogues and headers. Legacy module-level <code>fetch(...)</code> wrappers and
+per-provider <code>issue_codes.py</code> modules are retired: planners expose <code>SourceRequestPlanner</code>
+directly and emit canonical string issue codes.</p>
+<p>Write live parsers using the columnar Polars pattern:</p>
+<ul>
+<li>Build frames with <code>build_native_frame</code> and <code>build_rows_frame</code> in
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/provider_series.py"><code>provider_series.py</code></a>, using
+  empty-input short-circuits and parallel typed column lists instead of <code>list[dict]</code>.</li>
+<li>Construct observation annotations column-wise with
+  <code>ObservationAnnotationTable.from_measured_rows</code>,
+  <code>ObservationAnnotationTable.from_slot_rows</code>, or <code>MappedAnnotationColumns</code>.</li>
+<li><code>SeriesMapping</code> memoizes <code>physical_facts()</code> and <code>identity()</code> automatically, and static
+  <code>series.py</code> constructors use bounded <code>@lru_cache</code>, so parsers do not need custom
+  per-page memoization caches.</li>
+<li>Check live-parser throughput with
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/tests/benchmarks/live_parsing.py"><code>tests/benchmarks/live_parsing.py</code></a>.</li>
+</ul>
+<p>Choose the parser dispatch path that matches the source structure:</p>
+<ul>
+<li><strong>Mapped providers:</strong> use <code>parse_mapped_series</code> and <code>parse_mapped_group</code> in
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/provider_series.py"><code>provider_series.py</code></a>, including
+  opt-in <code>coverage="observations"</code> when a response establishes only observed rows (for
+  example <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ba_fhmzbih/parse.py"><code>ba_fhmzbih/parse.py</code></a>).</li>
+<li><strong>Dynamic 1:N providers:</strong> implement explicit <code>parse(...)</code> (for example
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/de_pegelonline/parse.py"><code>de_pegelonline/parse.py</code></a>,
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/usgs_nwis/parse.py"><code>usgs_nwis/parse.py</code></a>,
+  and <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ar_ina/parse.py"><code>ar_ina/parse.py</code></a>).</li>
+<li><strong>Shared multi-consumer payloads outside <code>parse_mapped_group</code>:</strong> implement
+  <code>SharedParseProvider</code> (<code>parse_group</code>) from
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/driver/protocols.py"><code>driver/protocols.py</code></a>, as in
+  <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/nl_rws/parse.py"><code>nl_rws/parse.py</code></a> (dynamic
+  1:N) or <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/at_ehyd/parse.py"><code>at_ehyd/parse.py</code></a>
+  and <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/pe_senamhi/parse.py"><code>pe_senamhi/parse.py</code></a>
+  (multi-product shared decoding).</li>
+</ul>
+<p>Both <code>parse_mapped_group</code> and <code>parse_group</code> decode source bytes once into independent
+per-product <code>ParsedSeries</code> results and drop intermediate decoded structures immediately
+after parsing, keeping only per-product tables in memory.</p>
+<p>For bulk providers, register lazily with <code>BulkStore(config_loader=...)</code> and compile
+through the shared streaming store pipeline: <code>compile_store_batches</code>
+(<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/store/compiler.py"><code>compiler.py</code></a>) and
+<code>certify_store_batches</code>
+(<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/store/certification.py"><code>certification.py</code></a>), both
+re-exported from <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/store/__init__.py"><code>src/rivretrieve/_internal/store/</code></a>.
+Use <code>compilation_transaction</code>, <code>verify_publisher_artifact</code>, and
+<code>verify_publisher_artifacts</code> in
+<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/store/certification.py"><code>certification.py</code></a> for
+single-pass certification, and reuse shared bulk I/O helpers in
+<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/store/bulk_io.py"><code>bulk_io.py</code></a> (<code>file_sha256</code>,
+<code>transfer_artifacts_parallel</code>, <code>SpillHandlePool</code>, <code>SpillClosingIterator</code>, and
+<code>iter_station_sorted_lines</code>). See
+<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ca_eccc/declaration.py"><code>ca_eccc/declaration.py</code></a>
+and <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/ca_eccc/bulk.py"><code>ca_eccc/bulk.py</code></a> for a
+single-artifact bulk provider, and
+<a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/cl_dga/declaration.py"><code>cl_dga/declaration.py</code></a>
+and <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/src/rivretrieve/_internal/providers/cl_dga/bulk.py"><code>cl_dga/bulk.py</code></a> for a
+multi-artifact bulk provider. Reuse shared conversion, clipping, assembly, and storage.</p>
 <p><strong>Outcome:</strong> working provider behavior, including supported source failures alongside
 independent successful results. Registration alone is not a completed provider.</p>
 <h3 id="6-verification">6. Verification</h3>
 <p><strong>Build toward:</strong> evidence that both the code behavior and the adopted source meanings
 are correct within the stated scope.</p>
-<p>Extend shared contracts and the <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/tests/test_catalogue_origin_certification.py">all-provider catalogue rebuild</a>.
+<p>Extend shared contracts and the <a href="https://github.com/RivRetrieve/RivRetrieve/blob/main/tests/test_catalogue_origin_certification.py">all-provider catalogue rebuild</a>,
+which automatically verifies <code>verified_public_recording</code> <code>exact_text</code> parity against
+retained recordings across every enrolled provider.
 Verify genuine retained responses for distinct supported routes and independently
 established expected results. Check identities, timestamps and values together.
 Verify relevant cache/store behavior, catalogue lineage, lazy declaration imports,
@@ -2715,11 +3075,25 @@ series distinctions, declared source-annotation schemas and fields where applica
 time and units, availability limits, terms and unresolved facts that affect interpretation.
 State consequences clearly rather than publishing the whole investigation. Keep detailed
 research and correspondence in the private record.</p>
+<p>Use <code>docs/providers/&lt;provider&gt;.md</code> for English explanations of the terms and for
+RivRetrieve's notes about changes such as unit conversions. Label any citation
+that RivRetrieve composes as a suggested citation so readers can distinguish it
+from the publisher's own wording.</p>
 <p>Follow <a href="../../AGENTS/">documentation guidance</a> and use existing
 <a href="../providers">provider pages</a> for scope. Link general usage rather
 than repeat it. Do not present a successful example as proof of continuous coverage.</p>
 <p>Reuse shared layout verbatim rather than inventing a new shape per provider.
-In particular, the "What you can retrieve" table uses this exact header, in
+Include a <code>Request policy</code> row in the opening summary table (directly after
+<code>Credentials</code>, mirroring <code>Station metadata</code>) stating the one-line source rate-limit
+or access-bound fact, the offline inspection call <code>rr.policy("&lt;provider&gt;")</code>, and
+a link to <code>[Policies by provider](../request-policies.md#policies-by-provider)</code>.
+Do not repeat RivRetrieve's operating-recommendation defaults
+(<code>minimum_interval_seconds</code>, <code>max_in_flight</code>, <code>batch_size</code>, or default window
+chunking) or generic quota-wait and logging mechanics in provider prose; keep
+provider body prose only for genuine publisher-stated rate limits, auth tiers,
+response or window caps, or service terms, and link to <code>../request-policies.md</code>
+and <code>rr.policy("&lt;provider&gt;")</code>.</p>
+<p>In particular, the "What you can retrieve" table uses this exact header, in
 every provider page that has one, whether or not the data needs every column:</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
 </span></code></pre></div>

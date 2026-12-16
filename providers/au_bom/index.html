@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1654,10 +1700,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1675,8 +1721,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2053,6 +2099,7 @@
 | Stations in the catalogue | 8,120 river-gauge stations, all with at least one selectable series |
 | Station metadata | Station name only. See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | None |
+| Request policy | No published numeric rate limit. Inspect with `rr.policy(&#34;au_bom&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
 | Licence stated by BoM | Creative Commons Attribution (see [Terms and citation](#terms-and-citation)) |
 | Agency documentation | [Water Data Online](https://www.bom.gov.au/waterdata/) |
 
@@ -2334,8 +2381,6 @@ An absent observation supplies no row. A failed request remains an issue and
 an identified outcome alongside independent successful records. Check
 [issues](../usage.md#issues) before interpreting gaps or empty results.
 
-BoM&#39;s service does not publish a numeric request-rate limit.
-
 A small number of stations carry physically implausible coordinates exactly as
 BoM&#39;s own `getStationList` publishes them. Several Seqwater (Queensland)
 stations report a longitude near -153.6° to -153.9° (the Pacific Ocean, not
@@ -2414,6 +2459,10 @@ independently published CAMELS-AUS v2 streamflow dataset.
 <tr>
 <td>Credentials</td>
 <td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>No published numeric rate limit. Inspect with <code>rr.policy("au_bom")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
 </tr>
 <tr>
 <td>Licence stated by BoM</td>
@@ -2805,7 +2854,6 @@ RivRetrieve does not filter observations by this code or rank them.</p>
 An absent observation supplies no row. A failed request remains an issue and
 an identified outcome alongside independent successful records. Check
 <a href="../../usage/#issues">issues</a> before interpreting gaps or empty results.</p>
-<p>BoM's service does not publish a numeric request-rate limit.</p>
 <p>A small number of stations carry physically implausible coordinates exactly as
 BoM's own <code>getStationList</code> publishes them. Several Seqwater (Queensland)
 stations report a longitude near -153.6° to -153.9° (the Pacific Ocean, not

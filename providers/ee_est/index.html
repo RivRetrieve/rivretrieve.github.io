@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1654,10 +1700,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1675,8 +1721,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2054,7 +2100,8 @@
 | Stations in the catalogue | 60 inland river gauges. Availability depends on station, quantity, series, and period |
 | Station metadata | Station name, water-body name, and catchment drainage area. See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | None |
-| Licence stated by Keskkonnaagentuur | Creative Commons Attribution 4.0 International (CC BY 4.0); statutory citation required under Section 13(4) of the Environmental Monitoring Act (*Keskkonnaseire seadus*) |
+| Request policy | No published numeric rate limit; 20,000-row response cap on `f_hydroseire`. Inspect with `rr.policy(&#34;ee_est&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
+| Licence stated by Keskkonnaagentuur | `CC-BY 4.0` (Creative Commons Attribution 4.0 International); statutory citation required under Section 13(4) of the Environmental Monitoring Act (*Keskkonnaseire seadus*) |
 | Agency documentation | [Keskkonnaportaal open data](https://keskkonnaportaal.ee/et/avaandmed), [Hydrological monitoring dataset](https://keskkonnaportaal.ee/et/avaandmed/hudroloogilise-seire-andmestik), [EstModel API](https://estmodel.envir.ee/), [Keskkonnaagentuur citation guide](https://keskkonnaagentuur.ee/asutus-uudised-ja-kontakt/organisatsioon/visuaalne-visiitkaart-viitamine) |
 
 Retrieve one week of daily mean discharge at station `SJA8821000`, `Ahja HJ` on
@@ -2251,15 +2298,15 @@ on `2012-01-01T00:00:00Z` and update operationally with an observed lag of
 roughly three to four days behind the current date.
 
 - **EstModel chunking and transport policy:** Requests query whole calendar
-  years via `start-year` and `end-year` in spans of up to `25` calendar years.
-  The provider relies on the shared transport policy and `cache=&#34;reuse&#34;` to
-  avoid repeated multi-decade calls; a live burst of `24` multi-decade calls
-  returned only HTTP `200` responses.
+  years via `start-year` and `end-year`. Inspect default window chunking and
+  pacing with `rr.policy(&#34;ee_est&#34;)` (see [Request policies](../request-policies.md)),
+  and use `cache=&#34;reuse&#34;` to avoid repeated multi-decade calls.
 - **`f_hydroseire` row ceiling:** Keskkonnaandmed enforces a `20,000`-row cap
   per response and discourages unindexed `limit`/`offset` paging. RivRetrieve
-  splits hourly requests into `365`-day spans (at most `8,760` hourly rows per
-  series) and raises a structural issue instead of truncating results if an
-  upstream response ever reaches `20,000` rows.
+  splits hourly requests into bounded windows (one calendar year of hourly
+  values is at most `8,760` rows per series; inspect the default window size
+  with `rr.policy(&#34;ee_est&#34;)`) and raises a structural issue instead of
+  truncating results if an upstream response ever reaches `20,000` rows.
 
 ## Time, missing values, and data status
 
@@ -2311,15 +2358,15 @@ Both annotation outputs were checked live on 2026-11-23.
 ## Terms and citation
 
 *Keskkonnaagentuur* publishes Estonia&#39;s hydrological High-Value Datasets under
-the [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
+the [Creative Commons Attribution 4.0 International (CC-BY 4.0)](https://creativecommons.org/licenses/by/4.0/)
 licence. Under Section 13(4) of the Estonian Environmental Monitoring Act
 (*Keskkonnaseire seadus* § 13(4)) and *Keskkonnaportaal* open-data guidance,
 reusers must cite *Keskkonnaagentuur* as the data source:
 
-&gt; Estonian Environment Agency (Keskkonnaagentuur)
+&gt; Tuginedes keskkonnaseire seaduse § 13 lõikele 4 on riikliku keskkonnaseire andmete kasutamisel ja avaldamisel kohustuslik viidata Keskkonnaagentuurile.
 
-Both `rr.describe(&#34;ee_est&#34;)` and `result.provenance` expose `license=&#34;CC BY 4.0&#34;`
-and `citation=&#34;Estonian Environment Agency (Keskkonnaagentuur)&#34;`. For scientific
+Both `rr.describe(&#34;ee_est&#34;)` and `result.provenance` expose `license=&#34;CC-BY 4.0&#34;`
+and that verbatim statutory citation clause. For scientific
 reproducibility, also record the station code (`SJA*`/`SJB*`), native series
 identifier, requested period, and retrieval date.
 
@@ -2397,8 +2444,12 @@ exact verification commands.
 <td>None</td>
 </tr>
 <tr>
+<td>Request policy</td>
+<td>No published numeric rate limit; 20,000-row response cap on <code>f_hydroseire</code>. Inspect with <code>rr.policy("ee_est")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
 <td>Licence stated by Keskkonnaagentuur</td>
-<td>Creative Commons Attribution 4.0 International (CC BY 4.0); statutory citation required under Section 13(4) of the Environmental Monitoring Act (<em>Keskkonnaseire seadus</em>)</td>
+<td><code>CC-BY 4.0</code> (Creative Commons Attribution 4.0 International); statutory citation required under Section 13(4) of the Environmental Monitoring Act (<em>Keskkonnaseire seadus</em>)</td>
 </tr>
 <tr>
 <td>Agency documentation</td>
@@ -2715,15 +2766,15 @@ on <code>2012-01-01T00:00:00Z</code> and update operationally with an observed l
 roughly three to four days behind the current date.</p>
 <ul>
 <li><strong>EstModel chunking and transport policy:</strong> Requests query whole calendar
-  years via <code>start-year</code> and <code>end-year</code> in spans of up to <code>25</code> calendar years.
-  The provider relies on the shared transport policy and <code>cache="reuse"</code> to
-  avoid repeated multi-decade calls; a live burst of <code>24</code> multi-decade calls
-  returned only HTTP <code>200</code> responses.</li>
+  years via <code>start-year</code> and <code>end-year</code>. Inspect default window chunking and
+  pacing with <code>rr.policy("ee_est")</code> (see <a href="../../request-policies/">Request policies</a>),
+  and use <code>cache="reuse"</code> to avoid repeated multi-decade calls.</li>
 <li><strong><code>f_hydroseire</code> row ceiling:</strong> Keskkonnaandmed enforces a <code>20,000</code>-row cap
   per response and discourages unindexed <code>limit</code>/<code>offset</code> paging. RivRetrieve
-  splits hourly requests into <code>365</code>-day spans (at most <code>8,760</code> hourly rows per
-  series) and raises a structural issue instead of truncating results if an
-  upstream response ever reaches <code>20,000</code> rows.</li>
+  splits hourly requests into bounded windows (one calendar year of hourly
+  values is at most <code>8,760</code> rows per series; inspect the default window size
+  with <code>rr.policy("ee_est")</code>) and raises a structural issue instead of
+  truncating results if an upstream response ever reaches <code>20,000</code> rows.</li>
 </ul>
 <h2 id="time-missing-values-and-data-status">Time, missing values, and data status</h2>
 <p>The two APIs follow distinct timestamp conventions:</p>
@@ -2766,15 +2817,15 @@ preserves the raw flag under schema <code>ee_est.estmodel</code> (observation sc
 <p>Both annotation outputs were checked live on 2026-11-23.</p>
 <h2 id="terms-and-citation">Terms and citation</h2>
 <p><em>Keskkonnaagentuur</em> publishes Estonia's hydrological High-Value Datasets under
-the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>
+the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC-BY 4.0)</a>
 licence. Under Section 13(4) of the Estonian Environmental Monitoring Act
 (<em>Keskkonnaseire seadus</em> § 13(4)) and <em>Keskkonnaportaal</em> open-data guidance,
 reusers must cite <em>Keskkonnaagentuur</em> as the data source:</p>
 <blockquote>
-<p>Estonian Environment Agency (Keskkonnaagentuur)</p>
+<p>Tuginedes keskkonnaseire seaduse § 13 lõikele 4 on riikliku keskkonnaseire andmete kasutamisel ja avaldamisel kohustuslik viidata Keskkonnaagentuurile.</p>
 </blockquote>
-<p>Both <code>rr.describe("ee_est")</code> and <code>result.provenance</code> expose <code>license="CC BY 4.0"</code>
-and <code>citation="Estonian Environment Agency (Keskkonnaagentuur)"</code>. For scientific
+<p>Both <code>rr.describe("ee_est")</code> and <code>result.provenance</code> expose <code>license="CC-BY 4.0"</code>
+and that verbatim statutory citation clause. For scientific
 reproducibility, also record the station code (<code>SJA*</code>/<code>SJB*</code>), native series
 identifier, requested period, and retrieval date.</p>
 <h2 id="sources">Sources</h2>

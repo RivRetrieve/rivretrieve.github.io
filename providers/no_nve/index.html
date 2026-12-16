@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1654,10 +1700,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1675,8 +1721,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2053,6 +2099,7 @@
 | Stations in the catalogue | 4,902 locations; 3,804 have catalogued series for the supported quantities and resolutions |
 | Station metadata | Station name, water-body name, drainage area and elevation. See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | Required for retrieval: `NVE_API_KEY`; see [Credentials and requests](#credentials-and-requests) |
+| Request policy | Unpublished per-key request and response-size limits. Inspect with `rr.policy(&#34;no_nve&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
 | Licence stated by NVE | Norwegian Licence for Open Government Data (NLOD) |
 | Agency documentation | [HydAPI documentation](https://hydapi.nve.no/UserDocumentation/) |
 
@@ -2147,7 +2194,9 @@ requests a slightly wider period than selected, then clips the returned rows.
 For Norway, it does not automatically subdivide that period to meet the source&#39;s
 observation-count limit. If NVE reports that a response is too large, request
 shorter periods, as its documentation advises. Check the returned issues rather
-than treating a failed request as missing observations.
+than treating a failed request as missing observations. Inspect RivRetrieve&#39;s
+default pacing with `rr.policy(&#34;no_nve&#34;)` and see
+[Request policies](../request-policies.md) for override options.
 
 ## What you can retrieve
 
@@ -2339,6 +2388,10 @@ source checks, exact output and the limits of these checks.
 <td>Required for retrieval: <code>NVE_API_KEY</code>; see <a href="#credentials-and-requests">Credentials and requests</a></td>
 </tr>
 <tr>
+<td>Request policy</td>
+<td>Unpublished per-key request and response-size limits. Inspect with <code>rr.policy("no_nve")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
 <td>Licence stated by NVE</td>
 <td>Norwegian Licence for Open Government Data (NLOD)</td>
 </tr>
@@ -2425,7 +2478,9 @@ requests a slightly wider period than selected, then clips the returned rows.
 For Norway, it does not automatically subdivide that period to meet the source's
 observation-count limit. If NVE reports that a response is too large, request
 shorter periods, as its documentation advises. Check the returned issues rather
-than treating a failed request as missing observations.</p>
+than treating a failed request as missing observations. Inspect RivRetrieve's
+default pacing with <code>rr.policy("no_nve")</code> and see
+<a href="../../request-policies/">Request policies</a> for override options.</p>
 <h2 id="what-you-can-retrieve">What you can retrieve</h2>
 <table>
 <thead>

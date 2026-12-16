@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1654,10 +1700,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1675,8 +1721,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2054,6 +2100,7 @@
 | Stations in the catalogue | 338 flowing-water gauges. Availability depends on station, series, and period |
 | Station metadata | Station name, water-body name, and catchment drainage area. See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | None |
+| Request policy | No published numeric rate limit; SPW terms (Art. 5) prohibit server-overloading calls. Inspect with `rr.policy(&#34;be_wal&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
 | Terms | End-user read and download permitted free of charge; third-party redistribution and commercial diffusion require prior SPW authorization; source attribution required (`Sources des données : Service public de Wallonie` or `SPW`) |
 | Agency documentation | [SPW Hydrométrie portal](https://hydrometrie.wallonie.be/), [Legal notice (*Mentions légales*)](https://hydrometrie.wallonie.be/mentions-legales.html), [KiWIS `queryServices` (`datasource=0`)](https://hydrometrie.wallonie.be/services/KiWIS/KiWIS?service=kisters&amp;type=queryServices&amp;datasource=0) |
 
@@ -2136,8 +2183,8 @@ anonymous HTTP 200 observations on KiWIS and remain selectable.
 
 No API key or account is required. RivRetrieve searches the packaged station and
 series catalogue offline, and `rr.fetch` requests observations over HTTPS using
-the shared request policy (`rr.policy(&#34;be_wal&#34;)`: `0.25 s` minimum interval and
-up to `2` in-flight requests by default). SPW publishes no numeric rate limit,
+the shared request policy (`rr.policy(&#34;be_wal&#34;)`; see
+[Request policies](../request-policies.md)). SPW publishes no numeric rate limit,
 while `LicServicesSPW.pdf` Art. 5 prohibits disproportionate or
 server-overloading calls.
 
@@ -2464,6 +2511,10 @@ verification commands.
 <td>None</td>
 </tr>
 <tr>
+<td>Request policy</td>
+<td>No published numeric rate limit; SPW terms (Art. 5) prohibit server-overloading calls. Inspect with <code>rr.policy("be_wal")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
 <td>Terms</td>
 <td>End-user read and download permitted free of charge; third-party redistribution and commercial diffusion require prior SPW authorization; source attribution required (<code>Sources des données : Service public de Wallonie</code> or <code>SPW</code>)</td>
 </tr>
@@ -2541,8 +2592,8 @@ marked <code>STA_PUBINT="no"</code> in SPW metadata (such as <code>"L8470"</code
 anonymous HTTP 200 observations on KiWIS and remain selectable.</p>
 <p>No API key or account is required. RivRetrieve searches the packaged station and
 series catalogue offline, and <code>rr.fetch</code> requests observations over HTTPS using
-the shared request policy (<code>rr.policy("be_wal")</code>: <code>0.25 s</code> minimum interval and
-up to <code>2</code> in-flight requests by default). SPW publishes no numeric rate limit,
+the shared request policy (<code>rr.policy("be_wal")</code>; see
+<a href="../../request-policies/">Request policies</a>). SPW publishes no numeric rate limit,
 while <code>LicServicesSPW.pdf</code> Art. 5 prohibits disproportionate or
 server-overloading calls.</p>
 <p>The packaged <code>be_wal</code> catalogue includes <code>338</code> geolocated flowing-water gauges

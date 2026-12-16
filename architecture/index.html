@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../map/" class="md-nav__link">
         
   
@@ -600,10 +646,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -621,8 +667,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1530,10 +1576,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="">
             
   
   
@@ -1551,8 +1597,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2082,10 +2128,14 @@ The stages preserve distinct responsibilities:
   trace them, including outcomes without rows.
 
 Providers that implement `PlannedAcquisitionProvider` expose a `SourceRequestPlanner`
-so the engine plans lookups and observation requests across the full provider selection.
-Identical prerequisite metadata calls run once per identity and supply resolved mappings
-to dependent requests, while supported multi-station or multi-series endpoints batch
-selectors within publisher limits and keep consumer attribution separate.
+so the engine plans prerequisite lookups (`PlannedLookup`) and observation requests
+(`PlannedObservationRequest`) across the full provider selection. Identical prerequisite
+metadata calls run once per identity and supply resolved mappings to dependent requests.
+Shared execution mechanisms handle multi-station or multi-series selector batching within
+publisher limits (`BatchSelector`) while keeping consumer attribution separate, cursor
+pagination (`BatchPaginationSpec`, with `PaginationStopPolicy` defaults and cycle
+handling), and dynamic window subdivision (`WindowSubdivisionSpec`) when a publisher caps
+response size or time range.
 
 Publisher access rules resolve once through the shared
 [request policy](reference.md#requestpolicy) layer before execution begins. Service
@@ -2099,13 +2149,15 @@ persistence; during observation acquisition, the shared execution scheduler enfo
 `max_pending_results` backpressure. Bulk downloads stream through hidden temporary
 files and commit verified outputs atomically.
 
-When a planner or fetch stage decodes a shared or paginated response directly, it
-narrows each consumer pair with `narrow_payload_for_pair`, decodes once through
-`interpret_group`, `resolve_payload`, or `SharedParseProvider`, attaches
-context-bound `InterpretedPayload` entries, and releases intermediate decoded
-structures before returning. The engine reuses matching interpretations, falls back to
-**Parse** or `parse_group` when effective parsing inputs differ, and drops unretained
-response bytes once every remaining consumer plan has an interpretation.
+When a planner supplies `interpret_group`, `resolve_payload`, or `BatchPaginationSpec`,
+`request_planning.py` narrows each consumer payload and attaches context-bound
+`InterpretedPayload` entries automatically, then releases intermediate decoded structures
+before returning. The engine reuses matching interpretations, falls back to **Parse** or
+`parse_group` (`SharedParseProvider`) when effective parsing inputs differ, and drops
+unretained response bytes once every remaining consumer plan has an interpretation.
+Windowed `COMPLETE` inventories emitted during acquisition are deferred until per-payload
+parsing finishes and downgraded to `INCOMPLETE` if an overlapping post-parse failure,
+unsupported, or unresolved outcome occurs.
 
 Typed contracts and runtime validation check the boundaries between these stages.
 A fetch window must contain its requested window; converted rows must remain within
@@ -2124,9 +2176,12 @@ A null value, an absent row, a successful empty answer and a failed request carr
 different meanings. Outcomes retain the requested scope and reason even when no
 concrete series identity can be established. Source failures remain attached to partial
 results so independent series and independently exhaustive intervals can still return.
-Caller issue policy controls reporting, not classification or retention. Provider-defined
-empty responses wholly within request padding can remain in provenance without a
-requested-data warning; other failures remain diagnostic.
+Malformed or structurally unexpected source payloads (such as those raising
+`UnsupportedSourceStructureError`) map to `failed` with an error issue carrying
+`source.unsupported_structure`. The `unsupported` status is reserved for validly parsed
+source series whose physical facts, unit, datum or admission rules are not supported. Caller issue policy controls reporting, not classification or
+retention. Provider-defined empty responses wholly within request padding can remain in
+provenance without a requested-data warning; other failures remain diagnostic.
 
 Results retain one provider identity, license and citation. Multi-provider retrieval
 returns separate results because station identifiers can overlap and source terms must
@@ -2137,8 +2192,11 @@ remain attributable.
 Stores retain native values and native wall-clock labels. Live retrieval and store
 reads use the same conversion stage, which avoids double conversion and keeps physical
 interpretation consistent. Compiled stores preserve declared source columns and value
-states from publisher artifacts. Accumulated stores retain parsed observations and the
-evidence needed to decide whether a later request can reuse them.
+states from publisher artifacts. Bulk compilation streams batches through
+`compile_store_batches` and `certify_store_batches` (`src/rivretrieve/_internal/store/`),
+verifying written data in a single read-back pass against compile-pass row-group digests
+before atomic publication. Accumulated stores retain parsed observations and the evidence
+needed to decide whether a later request can reuse them.
 
 Provider-scoped observation annotations and unmeasured source slots are stored alongside
 observations in native-year Parquet partitions (`annotations=&lt;schema_id&gt;/rows.parquet`),
@@ -2284,10 +2342,14 @@ developing incompatible interpretations of the same request.</p>
   trace them, including outcomes without rows.</li>
 </ul>
 <p>Providers that implement <code>PlannedAcquisitionProvider</code> expose a <code>SourceRequestPlanner</code>
-so the engine plans lookups and observation requests across the full provider selection.
-Identical prerequisite metadata calls run once per identity and supply resolved mappings
-to dependent requests, while supported multi-station or multi-series endpoints batch
-selectors within publisher limits and keep consumer attribution separate.</p>
+so the engine plans prerequisite lookups (<code>PlannedLookup</code>) and observation requests
+(<code>PlannedObservationRequest</code>) across the full provider selection. Identical prerequisite
+metadata calls run once per identity and supply resolved mappings to dependent requests.
+Shared execution mechanisms handle multi-station or multi-series selector batching within
+publisher limits (<code>BatchSelector</code>) while keeping consumer attribution separate, cursor
+pagination (<code>BatchPaginationSpec</code>, with <code>PaginationStopPolicy</code> defaults and cycle
+handling), and dynamic window subdivision (<code>WindowSubdivisionSpec</code>) when a publisher caps
+response size or time range.</p>
 <p>Publisher access rules resolve once through the shared
 <a href="../reference/#requestpolicy">request policy</a> layer before execution begins. Service
 declarations (<code>PublisherServicePolicy</code>) record established publisher restrictions,
@@ -2299,13 +2361,15 @@ pacing and bounded concurrency within one Python process without cross-process
 persistence; during observation acquisition, the shared execution scheduler enforces
 <code>max_pending_results</code> backpressure. Bulk downloads stream through hidden temporary
 files and commit verified outputs atomically.</p>
-<p>When a planner or fetch stage decodes a shared or paginated response directly, it
-narrows each consumer pair with <code>narrow_payload_for_pair</code>, decodes once through
-<code>interpret_group</code>, <code>resolve_payload</code>, or <code>SharedParseProvider</code>, attaches
-context-bound <code>InterpretedPayload</code> entries, and releases intermediate decoded
-structures before returning. The engine reuses matching interpretations, falls back to
-<strong>Parse</strong> or <code>parse_group</code> when effective parsing inputs differ, and drops unretained
-response bytes once every remaining consumer plan has an interpretation.</p>
+<p>When a planner supplies <code>interpret_group</code>, <code>resolve_payload</code>, or <code>BatchPaginationSpec</code>,
+<code>request_planning.py</code> narrows each consumer payload and attaches context-bound
+<code>InterpretedPayload</code> entries automatically, then releases intermediate decoded structures
+before returning. The engine reuses matching interpretations, falls back to <strong>Parse</strong> or
+<code>parse_group</code> (<code>SharedParseProvider</code>) when effective parsing inputs differ, and drops
+unretained response bytes once every remaining consumer plan has an interpretation.
+Windowed <code>COMPLETE</code> inventories emitted during acquisition are deferred until per-payload
+parsing finishes and downgraded to <code>INCOMPLETE</code> if an overlapping post-parse failure,
+unsupported, or unresolved outcome occurs.</p>
 <p>Typed contracts and runtime validation check the boundaries between these stages.
 A fetch window must contain its requested window; converted rows must remain within
 the requested bounds. Contract violations raise because invalid stage output cannot
@@ -2320,9 +2384,12 @@ UTC is a separate operation with its own information requirements.</p>
 different meanings. Outcomes retain the requested scope and reason even when no
 concrete series identity can be established. Source failures remain attached to partial
 results so independent series and independently exhaustive intervals can still return.
-Caller issue policy controls reporting, not classification or retention. Provider-defined
-empty responses wholly within request padding can remain in provenance without a
-requested-data warning; other failures remain diagnostic.</p>
+Malformed or structurally unexpected source payloads (such as those raising
+<code>UnsupportedSourceStructureError</code>) map to <code>failed</code> with an error issue carrying
+<code>source.unsupported_structure</code>. The <code>unsupported</code> status is reserved for validly parsed
+source series whose physical facts, unit, datum or admission rules are not supported. Caller issue policy controls reporting, not classification or
+retention. Provider-defined empty responses wholly within request padding can remain in
+provenance without a requested-data warning; other failures remain diagnostic.</p>
 <p>Results retain one provider identity, license and citation. Multi-provider retrieval
 returns separate results because station identifiers can overlap and source terms must
 remain attributable.</p>
@@ -2330,8 +2397,11 @@ remain attributable.</p>
 <p>Stores retain native values and native wall-clock labels. Live retrieval and store
 reads use the same conversion stage, which avoids double conversion and keeps physical
 interpretation consistent. Compiled stores preserve declared source columns and value
-states from publisher artifacts. Accumulated stores retain parsed observations and the
-evidence needed to decide whether a later request can reuse them.</p>
+states from publisher artifacts. Bulk compilation streams batches through
+<code>compile_store_batches</code> and <code>certify_store_batches</code> (<code>src/rivretrieve/_internal/store/</code>),
+verifying written data in a single read-back pass against compile-pass row-group digests
+before atomic publication. Accumulated stores retain parsed observations and the evidence
+needed to decide whether a later request can reuse them.</p>
 <p>Provider-scoped observation annotations and unmeasured source slots are stored alongside
 observations in native-year Parquet partitions (<code>annotations=&lt;schema_id&gt;/rows.parquet</code>),
 while non-identity series annotations are stored once in <code>manifest.json</code>. <code>ObservationResult.data</code>

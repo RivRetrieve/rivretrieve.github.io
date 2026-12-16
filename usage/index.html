@@ -307,6 +307,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../map/" class="md-tabs__link">
         
   
@@ -816,6 +835,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../map/" class="md-nav__link">
         
   
@@ -858,10 +904,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
             
   
   
@@ -879,8 +925,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1785,10 +1831,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1806,8 +1852,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2657,16 +2703,12 @@ retrieval starts.
 ## Request policies and rate limits
 
 Publisher access rules resolve through three policy layers before requests start:
+established publisher restrictions and correctness bounds, RivRetrieve operating
+recommendations, and caller preferences (`RequestPolicy`, per-service
+`ServicePolicyOverride`, `AccountQuotaAllowance`, and environment defaults
+`RIVRETRIEVE_MAX_QUOTA_WAIT` and `RIVRETRIEVE_MAX_IN_FLIGHT`).
 
-1. **Established publisher restrictions and correctness bounds** declared per service
-   (for example, USGS `page_size=50000`, which `RequestPolicy` cannot widen).
-2. **Operating recommendations** for conservative default pacing, `batch_size`, and
-   `max_in_flight` concurrency when upstream bounds are partial or unconfirmed.
-3. **Caller preferences** supplied through `RequestPolicy` (global fields or per-service
-   `ServicePolicyOverride` entries), `AccountQuotaAllowance`, or environment defaults
-   `RIVRETRIEVE_MAX_QUOTA_WAIT` and `RIVRETRIEVE_MAX_IN_FLIGHT`.
-
-Inspect effective defaults, units, and quota rules offline with `rivretrieve.policy`:
+Inspect effective defaults, units, and quota rules offline with `rr.policy`:
 
 ```python
 effective = rr.policy(&#34;usgs_nwis&#34;, auth_tier=&#34;keyed&#34;)
@@ -2688,37 +2730,14 @@ print(limited.max_in_flight, limited.minimum_interval_seconds, limited.settings[
 # 2 0.5 caller_preference
 ```
 
-Coordination shares host and account pacing within one Python process across live
-retrieval, bulk downloads, and maintained capture commands without cross-process state.
-By default, `max_quota_wait` is unbounded (`None`) for all known-reset quotas,
-including declared rolling-window limits and HTTP 429 `Retry-After` responses.
-Small interactive requests keep their normal burst speed, while archive-scale
-downloads wait across quota windows so every series completes. When a quota pause
-reaches 5 seconds or longer, RivRetrieve emits one `WARNING` log message per pause
-episode per service on the `rivretrieve.quota` logger, stating the service, quota
-rule or `Retry-After` reason, expected wait duration, and remaining
-`max_quota_wait` allowance if a finite cap is set. Unconfigured terminal and
-Jupyter sessions print that line to `stderr`; applications and scripts can capture
-or silence it with standard Python `logging` (for example,
-`logging.getLogger(&#34;rivretrieve&#34;).setLevel(logging.ERROR)`). Waiting remains
-interruptible with `KeyboardInterrupt`.
-
-You can set an explicit finite `max_quota_wait` cap in seconds when you prefer
-calls to fail fast rather than wait through long quota windows. Policy precedence runs
-from lowest to highest: provider operating recommendation, `RIVRETRIEVE_MAX_QUOTA_WAIT`
-in the process environment or `.env`, `RequestPolicy.max_quota_wait`,
-`ServicePolicyOverride.max_quota_wait`, and a direct `max_quota_wait` call argument.
-Passing `None` at any layer inherits the lower layer&#39;s setting. Passing `math.inf`
-(or `&#34;inf&#34;` / `&#34;unbounded&#34;` in `RIVRETRIEVE_MAX_QUOTA_WAIT`) overrides a lower
-finite cap back to unbounded. When a required wait exceeds a finite `max_quota_wait`
-cap, affected requests fail with `QUOTA_WAIT_EXCEEDED` while already completed
-requests stay in the result. When a publisher exhausts quota without a known reset
-time (such as an HTTP 429 response with no `Retry-After` on a service whose reset
-timing is unknown, or exhausted `X-RateLimit-Remaining` headers), RivRetrieve
-fails immediately with `QUOTA_EXHAUSTED` regardless of `max_quota_wait`. Attempts
-to override hard publisher restrictions raise `PolicyViolationError`. Callers who
-hold an agency-granted higher keyed limit can declare an explicit
-`AccountQuotaAllowance` in `RequestPolicy`.
+Coordination is process-local. By default, `max_quota_wait` is unbounded
+(`None`) for known-reset quotas so archive-scale retrievals wait across quota
+windows; pass a finite cap in seconds to fail fast with `QUOTA_WAIT_EXCEEDED`.
+Attempts to relax hard publisher restrictions raise `PolicyViolationError`
+before execution. See the [request policies guide](request-policies.md) for
+precedence rules, `rivretrieve.quota` pause logging, `AccountQuotaAllowance`,
+shared transport defaults, and
+[policies by provider](request-policies.md#policies-by-provider).
 
 ## Cache and bulk downloads
 
@@ -3232,17 +3251,12 @@ not establish that an agency accepts them. Required credentials are checked even
 for cache reads. Mixed-provider requests check all selected providers before any
 retrieval starts.</p>
 <h2 id="request-policies-and-rate-limits">Request policies and rate limits</h2>
-<p>Publisher access rules resolve through three policy layers before requests start:</p>
-<ol>
-<li><strong>Established publisher restrictions and correctness bounds</strong> declared per service
-   (for example, USGS <code>page_size=50000</code>, which <code>RequestPolicy</code> cannot widen).</li>
-<li><strong>Operating recommendations</strong> for conservative default pacing, <code>batch_size</code>, and
-   <code>max_in_flight</code> concurrency when upstream bounds are partial or unconfirmed.</li>
-<li><strong>Caller preferences</strong> supplied through <code>RequestPolicy</code> (global fields or per-service
-   <code>ServicePolicyOverride</code> entries), <code>AccountQuotaAllowance</code>, or environment defaults
-   <code>RIVRETRIEVE_MAX_QUOTA_WAIT</code> and <code>RIVRETRIEVE_MAX_IN_FLIGHT</code>.</li>
-</ol>
-<p>Inspect effective defaults, units, and quota rules offline with <code>rivretrieve.policy</code>:</p>
+<p>Publisher access rules resolve through three policy layers before requests start:
+established publisher restrictions and correctness bounds, RivRetrieve operating
+recommendations, and caller preferences (<code>RequestPolicy</code>, per-service
+<code>ServicePolicyOverride</code>, <code>AccountQuotaAllowance</code>, and environment defaults
+<code>RIVRETRIEVE_MAX_QUOTA_WAIT</code> and <code>RIVRETRIEVE_MAX_IN_FLIGHT</code>).</p>
+<p>Inspect effective defaults, units, and quota rules offline with <code>rr.policy</code>:</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">effective</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">policy</span><span class="p">(</span><span class="s2">&quot;usgs_nwis&quot;</span><span class="p">,</span> <span class="n">auth_tier</span><span class="o">=</span><span class="s2">&quot;keyed&quot;</span><span class="p">)</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">waterdata</span> <span class="o">=</span> <span class="n">effective</span><span class="o">.</span><span class="n">service</span><span class="p">(</span><span class="s2">&quot;usgs_nwis.waterdata&quot;</span><span class="p">)</span>
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">waterdata</span><span class="o">.</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">waterdata</span><span class="o">.</span><span class="n">page_size</span><span class="p">,</span> <span class="n">waterdata</span><span class="o">.</span><span class="n">max_in_flight</span><span class="p">)</span>
@@ -3261,36 +3275,14 @@ retrieval starts.</p>
 </span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="c1"># Output:</span>
 </span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="c1"># 2 0.5 caller_preference</span>
 </span></code></pre></div>
-<p>Coordination shares host and account pacing within one Python process across live
-retrieval, bulk downloads, and maintained capture commands without cross-process state.
-By default, <code>max_quota_wait</code> is unbounded (<code>None</code>) for all known-reset quotas,
-including declared rolling-window limits and HTTP 429 <code>Retry-After</code> responses.
-Small interactive requests keep their normal burst speed, while archive-scale
-downloads wait across quota windows so every series completes. When a quota pause
-reaches 5 seconds or longer, RivRetrieve emits one <code>WARNING</code> log message per pause
-episode per service on the <code>rivretrieve.quota</code> logger, stating the service, quota
-rule or <code>Retry-After</code> reason, expected wait duration, and remaining
-<code>max_quota_wait</code> allowance if a finite cap is set. Unconfigured terminal and
-Jupyter sessions print that line to <code>stderr</code>; applications and scripts can capture
-or silence it with standard Python <code>logging</code> (for example,
-<code>logging.getLogger("rivretrieve").setLevel(logging.ERROR)</code>). Waiting remains
-interruptible with <code>KeyboardInterrupt</code>.</p>
-<p>You can set an explicit finite <code>max_quota_wait</code> cap in seconds when you prefer
-calls to fail fast rather than wait through long quota windows. Policy precedence runs
-from lowest to highest: provider operating recommendation, <code>RIVRETRIEVE_MAX_QUOTA_WAIT</code>
-in the process environment or <code>.env</code>, <code>RequestPolicy.max_quota_wait</code>,
-<code>ServicePolicyOverride.max_quota_wait</code>, and a direct <code>max_quota_wait</code> call argument.
-Passing <code>None</code> at any layer inherits the lower layer's setting. Passing <code>math.inf</code>
-(or <code>"inf"</code> / <code>"unbounded"</code> in <code>RIVRETRIEVE_MAX_QUOTA_WAIT</code>) overrides a lower
-finite cap back to unbounded. When a required wait exceeds a finite <code>max_quota_wait</code>
-cap, affected requests fail with <code>QUOTA_WAIT_EXCEEDED</code> while already completed
-requests stay in the result. When a publisher exhausts quota without a known reset
-time (such as an HTTP 429 response with no <code>Retry-After</code> on a service whose reset
-timing is unknown, or exhausted <code>X-RateLimit-Remaining</code> headers), RivRetrieve
-fails immediately with <code>QUOTA_EXHAUSTED</code> regardless of <code>max_quota_wait</code>. Attempts
-to override hard publisher restrictions raise <code>PolicyViolationError</code>. Callers who
-hold an agency-granted higher keyed limit can declare an explicit
-<code>AccountQuotaAllowance</code> in <code>RequestPolicy</code>.</p>
+<p>Coordination is process-local. By default, <code>max_quota_wait</code> is unbounded
+(<code>None</code>) for known-reset quotas so archive-scale retrievals wait across quota
+windows; pass a finite cap in seconds to fail fast with <code>QUOTA_WAIT_EXCEEDED</code>.
+Attempts to relax hard publisher restrictions raise <code>PolicyViolationError</code>
+before execution. See the <a href="../request-policies/">request policies guide</a> for
+precedence rules, <code>rivretrieve.quota</code> pause logging, <code>AccountQuotaAllowance</code>,
+shared transport defaults, and
+<a href="../request-policies/#policies-by-provider">policies by provider</a>.</p>
 <h2 id="cache-and-bulk-downloads">Cache and bulk downloads</h2>
 <p>Live retrieval defaults to <code>cache="bypass"</code>, which neither reads nor writes the
 observation cache. Choose <code>"reuse"</code> to reuse covered requests, or <code>"refresh"</code> to

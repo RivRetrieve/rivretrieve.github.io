@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1654,10 +1700,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1675,8 +1721,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2054,6 +2100,7 @@
 | Stations in the catalogue | 97. Availability depends on quantity and period |
 | Station metadata | Station name and water-body name. See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | None |
+| Request policy | 180 requests/min and 20,000 requests/day per IP. Inspect with `rr.policy(&#34;lt_lhmt&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
 | Licence stated by LHMT | Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0), unless stated otherwise |
 | Agency documentation | [Meteo.lt API](https://api.meteo.lt/) |
 
@@ -2208,6 +2255,11 @@ request is not reported as an issue. Twenty years at one station take about 240
 requests in a single `fetch`, whether it selects one quantity or both, so many
 stations add up quickly.
 
+RivRetrieve enforces both rolling-window limits within the current Python
+process. Inspect effective settings with `rr.policy(&#34;lt_lhmt&#34;)`, and see
+[Request policies](../request-policies.md) for quota waiting, logging, and
+`max_quota_wait` controls.
+
 ## Terms and citation
 
 LHMT&#39;s data-use conditions, on the [API page](https://api.meteo.lt/), state that
@@ -2290,6 +2342,10 @@ retains commands, source checks, exact output and the limits of these checks.
 <tr>
 <td>Credentials</td>
 <td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>180 requests/min and 20,000 requests/day per IP. Inspect with <code>rr.policy("lt_lhmt")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
 </tr>
 <tr>
 <td>Licence stated by LHMT</td>
@@ -2449,6 +2505,10 @@ month, or ends on one of its last two days. If that extra month is unpublished, 
 request is not reported as an issue. Twenty years at one station take about 240
 requests in a single <code>fetch</code>, whether it selects one quantity or both, so many
 stations add up quickly.</p>
+<p>RivRetrieve enforces both rolling-window limits within the current Python
+process. Inspect effective settings with <code>rr.policy("lt_lhmt")</code>, and see
+<a href="../../request-policies/">Request policies</a> for quota waiting, logging, and
+<code>max_quota_wait</code> controls.</p>
 <h2 id="terms-and-citation">Terms and citation</h2>
 <p>LHMT's data-use conditions, on the <a href="https://api.meteo.lt/">API page</a>, state that
 the data are publicly available and free for public use, distribution and further

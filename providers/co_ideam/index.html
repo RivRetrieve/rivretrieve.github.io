@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1654,10 +1700,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1675,8 +1721,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2054,6 +2100,7 @@
 | Stations in the catalogue | 1,372 river gauges. Availability depends on station, quantity, series and period |
 | Station metadata | Station name, water-body name and elevation. See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | None |
+| Request policy | No published numeric rate limit. Inspect with `rr.policy(&#34;co_ideam&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
 | Licence stated by IDEAM | Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0); source attribution required |
 | Agency documentation | [IDEAM Open Data portal](https://datos.ideam.gov.co/), [IDEAM Hydrometeorology](https://www.ideam.gov.co/), [Datos Abiertos Colombia](https://www.datos.gov.co/) |
 
@@ -2358,9 +2405,8 @@ and `result.provenance` expose
 For scientific reproducibility, also record the ten-digit station code, published
 series code (such as `Q_MEDIA_D`), requested period, and retrieval date.
 
-RivRetrieve paces requests to `datos.ideam.gov.co` at a maximum of one request
-per second. Use `cache=&#34;reuse&#34;` when running repeated analyses across many
-stations or multi-decade records.
+Use `cache=&#34;reuse&#34;` when running repeated analyses across many stations or
+multi-decade records.
 
 ## Sources
 
@@ -2434,6 +2480,10 @@ retains the captured inputs, external CAMELS-COL comparison, and exact commands.
 <tr>
 <td>Credentials</td>
 <td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>No published numeric rate limit. Inspect with <code>rr.policy("co_ideam")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
 </tr>
 <tr>
 <td>Licence stated by IDEAM</td>
@@ -2863,9 +2913,8 @@ and <code>result.provenance</code> expose
 <code>citation="Instituto de Hidrología, Meteorología y Estudios Ambientales - IDEAM, Bogotá D.C."</code>.
 For scientific reproducibility, also record the ten-digit station code, published
 series code (such as <code>Q_MEDIA_D</code>), requested period, and retrieval date.</p>
-<p>RivRetrieve paces requests to <code>datos.ideam.gov.co</code> at a maximum of one request
-per second. Use <code>cache="reuse"</code> when running repeated analyses across many
-stations or multi-decade records.</p>
+<p>Use <code>cache="reuse"</code> when running repeated analyses across many stations or
+multi-decade records.</p>
 <h2 id="sources">Sources</h2>
 <p>Publisher portals, metadata cards, and manuals checked on 2026-11-06 through
 2026-11-09:</p>

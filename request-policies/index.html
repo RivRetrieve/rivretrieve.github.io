@@ -1,0 +1,2882 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for downloading global river gauge data">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/request-policies/">
+      
+      
+        <link rel="prev" href="../station-metadata/">
+      
+      
+        <link rel="next" href="../map/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Request Policies - RivRetrieve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#request-policies-and-rate-limits" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Request Policies
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../providers/ar_ina/" class="md-tabs__link">
+          
+  
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../development-conventions/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#policy-layers-and-precedence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Policy layers and precedence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspect-policies-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect policies offline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coordination-waiting-and-failure-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coordination, waiting, and failure codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-transport-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared transport defaults
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#policies-by-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Policies by provider
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/usgs_nwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#policy-layers-and-precedence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Policy layers and precedence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inspect-policies-offline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inspect policies offline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#coordination-waiting-and-failure-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coordination, waiting, and failure codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#shared-transport-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared transport defaults
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#policies-by-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Policies by provider
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Request policies and rate limits
+
+RivRetrieve declares a request policy for each upstream service before any
+network call starts. Policies keep requests within known publisher limits,
+apply conservative pacing where an agency publishes no numeric limit, and let
+callers tighten or tune operating defaults without bypassing hard bounds.
+
+Inspect effective defaults, units, basis labels, and quota rules offline with
+`rr.policy(...)`. Calling `rr.policy(...)` reads built-in service declarations
+and local configuration without contacting any agency. See the
+[API reference](reference.md#policy) for full parameter and return-type
+signatures.
+
+## Policy layers and precedence
+
+Every resolved setting carries a `ConstraintBasis` showing why that value
+applies:
+
+1. **Established publisher restrictions (`established_publisher_restriction`)
+   and correctness bounds (`correctness_bound`):** hard limits declared per
+   service from agency documentation or protocol requirements (for example, the
+   USGS 50,000-row page cap or Syke&#39;s 500-row OData page size). Caller settings
+   can tighten these limits, but attempting to relax them raises
+   `PolicyViolationError` before any request runs.
+2. **Operating recommendations (`operating_recommendation`):** RivRetrieve&#39;s
+   conservative defaults for pacing, concurrency, batching, paging, and window
+   splitting when an agency publishes no numeric bound or allows a wider range.
+3. **Caller preferences (`caller_preference`) and account allowances
+   (`account_allowance`):** overrides supplied through environment variables,
+   `RequestPolicy`, `ServicePolicyOverride`, direct `max_quota_wait` arguments,
+   or an explicit `AccountQuotaAllowance` for an agency-granted higher keyed
+   limit.
+
+Policy precedence runs from lowest to highest:
+
+1. Provider operating recommendation for the active `auth_tier`.
+2. Process environment or working-directory `.env` defaults:
+   `RIVRETRIEVE_MAX_QUOTA_WAIT` and `RIVRETRIEVE_MAX_IN_FLIGHT`.
+3. Global fields on `RequestPolicy`.
+4. Per-service entries in `RequestPolicy.services[service_id]`
+   (`ServicePolicyOverride`).
+5. A direct `max_quota_wait` argument passed to `fetch`, `download`, or
+   `policy`.
+
+Passing `None` at any layer inherits the lower layer&#39;s value. For
+`max_quota_wait`, passing `math.inf` (or `&#34;inf&#34;` or `&#34;unbounded&#34;` in
+`RIVRETRIEVE_MAX_QUOTA_WAIT`) overrides a finite lower-layer cap back to
+unbounded waiting.
+
+## Inspect policies offline
+
+Pass a provider identifier to inspect its services. When a provider supports
+both anonymous and keyed access (such as `usgs_nwis`), pass `auth_tier`
+explicitly so offline inspection does not depend on whether local `.env`
+credentials are present:
+
+```python
+import rivretrieve as rr
+
+effective = rr.policy(&#34;usgs_nwis&#34;, auth_tier=&#34;keyed&#34;)
+waterdata = effective.service(&#34;usgs_nwis.waterdata&#34;)
+
+print(waterdata.batch_size, waterdata.page_size, waterdata.max_in_flight)
+# 50 50000 4
+
+print(waterdata.settings[&#34;page_size&#34;].basis.value)
+# established_publisher_restriction
+```
+
+`RequestPolicy` overrides operating recommendations within hard publisher
+bounds, and records `caller_preference` as the resulting basis:
+
+```python
+constrained = rr.policy(
+    &#34;usgs_nwis&#34;,
+    policy=rr.RequestPolicy(max_in_flight=2, minimum_interval_seconds=0.5),
+    auth_tier=&#34;keyed&#34;,
+)
+limited = constrained.service(&#34;usgs_nwis.waterdata&#34;)
+
+print(limited.max_in_flight, limited.minimum_interval_seconds, limited.settings[&#34;max_in_flight&#34;].basis.value)
+# 2 0.5 caller_preference
+```
+
+Call `to_polars()` on an `EffectivePolicy` to inspect all resolved settings and
+quota rules as a flat Polars table without exposing secrets:
+
+```python
+import polars as pl
+
+quotas = rr.policy(&#34;lt_lhmt&#34;).to_polars().filter(pl.col(&#34;kind&#34;) == &#34;quota&#34;)
+
+for row in quotas.select(&#34;name&#34;, &#34;value&#34;, &#34;basis&#34;).iter_rows():
+    print(row)
+# (&#39;ip_minute&#39;, &#39;180/60s&#39;, &#39;established_publisher_restriction&#39;)
+# (&#39;ip_day&#39;, &#39;20000/86400s&#39;, &#39;established_publisher_restriction&#39;)
+```
+
+Callers who hold an agency-granted higher quota on a keyed account can declare
+an explicit `AccountQuotaAllowance` using the service and rule identifiers from
+`rr.policy(...)`:
+
+```python
+higher_allowance = rr.policy(
+    &#34;usgs_nwis&#34;,
+    policy=rr.RequestPolicy(
+        account_allowances=(
+            rr.AccountQuotaAllowance(
+                service_id=&#34;usgs_nwis.waterdata&#34;,
+                rule_id=&#34;keyed_hourly&#34;,
+                max_attempts=5000,
+                period_seconds=3600.0,
+                reason=&#34;Agency-granted higher USGS API key allowance&#34;,
+            ),
+        ),
+    ),
+    auth_tier=&#34;keyed&#34;,
+)
+quota = higher_allowance.service(&#34;usgs_nwis.waterdata&#34;).quotas[0]
+
+print(quota.max_attempts, quota.basis.value, quota.account_allowance_applied)
+# 5000 account_allowance True
+```
+
+## Coordination, waiting, and failure codes
+
+Coordination is process-local. Within one Python process, RivRetrieve shares
+host and account pacing across live retrieval, bulk downloads, observation
+recording, and maintained capture commands. It does not persist usage across
+process restarts and cannot observe requests sent by other processes or machines
+sharing an IP address or account.
+
+By default, `max_quota_wait` is unbounded (`None`) for all known-reset quotas,
+including declared rolling-window limits and HTTP 429 `Retry-After` responses.
+Small interactive requests run at their normal pace, while archive-scale
+retrievals wait across quota windows so every series completes. Waiting remains
+interruptible with `KeyboardInterrupt`.
+
+When a quota pause lasts 5 seconds or longer, RivRetrieve emits one `WARNING`
+message per pause episode per service on the `rivretrieve.quota` logger. The
+message states the service identifier, the quota rule or `Retry-After` reason,
+the expected wait duration, and the remaining `max_quota_wait` allowance when a
+finite cap is set. Unconfigured terminal and Jupyter sessions print that line to
+`stderr`; scripts and applications can capture or silence it with standard
+Python logging (for example,
+`logging.getLogger(&#34;rivretrieve&#34;).setLevel(logging.ERROR)`).
+
+Policy and quota failures use distinct codes and exceptions:
+
+- **`PolicyViolationError`:** raised before execution when caller configuration
+  attempts to relax an established publisher restriction or correctness bound,
+  or supplies an inapplicable `AccountQuotaAllowance`.
+- **`QUOTA_WAIT_EXCEEDED`:** reported when a finite `max_quota_wait` cap is set
+  and a required wait exceeds the remaining allowance. Affected requests stop
+  according to `on_issue`, while already completed requests stay in the result.
+- **`QUOTA_EXHAUSTED`:** reported immediately when a publisher exhausts quota
+  without a known reset time (such as an HTTP 429 response with no `Retry-After`
+  header on a service whose reset timing is unknown, or exhausted
+  `X-RateLimit-Remaining` headers), regardless of `max_quota_wait`.
+
+## Shared transport defaults
+
+Across all 34 built-in services, the following transport defaults are uniform
+and omitted from the per-service table below:
+
+- `timeout_seconds`: `60.0` s per HTTP attempt.
+- `max_attempts`: `3` total attempts per replay-safe request, using
+  `backoff_seconds=(1.0, 2.0)` s between retries.
+- `max_retry_delay_seconds`: `60.0` s cap on non-429 retry delays (HTTP 429
+  `Retry-After` waits follow `max_quota_wait`).
+- `max_pending_results`: `8` completed worker responses buffered in memory.
+- `max_quota_wait_seconds`: `None` (unbounded for known-reset quotas).
+
+Streaming defaults for bulk downloads differ on three services:
+`stream_read_timeout_seconds` is `120.0` s on `ca_eccc.hydat`,
+`cl_dga.mop_bulk`, and `pl_imgw.danepubliczne` (`60.0` s elsewhere), and
+`stream_chunk_bytes` is `262,144` bytes on `ca_eccc.hydat` and
+`cl_dga.mop_bulk` (`65,536` bytes elsewhere).
+
+Header-guided rate-limit feedback (`rate_limit_feedback`) is currently declared
+only by `usgs_nwis.waterdata`, which reads `X-RateLimit-Limit`,
+`X-RateLimit-Remaining`, and `Retry-After` (USGS does not publish a reset
+timestamp header).
+
+## Policies by provider
+
+The table below is generated offline from the built-in provider declarations
+and checked on every documentation build. Untagged values are RivRetrieve
+operating recommendations (`operating_recommendation`). Tags identify hard
+limits that `RequestPolicy` cannot relax: `(publisher)` marks an
+`established_publisher_restriction`, and `(correctness)` marks a
+`correctness_bound`. `none` means no limit or quota is declared for that
+column.
+
+&lt;!-- service-policies:start --&gt;
+| Provider | Service | Tier | Operations | Min interval | Concurrency | Batch / page / window | Quotas |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [`ar_ina`](providers/ar_ina.md) | `ar_ina.alerta5` | public | `observations`, `lookup` | 0.5 s | 2 | none | none |
+| [`at_ehyd`](providers/at_ehyd.md) | `at_ehyd.ehyd` | public | `observations`, `lookup` | 0.5 s | 2 | none | none |
+| [`au_bom`](providers/au_bom.md) | `au_bom.kiwis` | public | `observations`, `lookup` | 0.25 s | 2 | batch 20 | none |
+| [`ba_fhmzbih`](providers/ba_fhmzbih.md) | `ba_fhmzbih.vodostaji` | public | `observations`, `lookup` | 0.25 s | 4 | none | none |
+| [`be_wal`](providers/be_wal.md) | `be_wal.kiwis` | public | `observations`, `lookup` | 0.25 s | 2 | none | none |
+| [`bg_nimh`](providers/bg_nimh.md) | `bg_nimh.opendata` | public | `observations`, `catalogue_capture` | 0.25 s | 2 | none | none |
+| [`br_ana`](providers/br_ana.md) | `br_ana.hidroweb` | keyed | `observations`, `auth_exchange` | 0.5 s | 2 | window 366 d (publisher) | none |
+| [`ca_eccc`](providers/ca_eccc.md) | `ca_eccc.hydat` | public | `bulk_probe`, `bulk_download` | 0.1 s | 4 | none | none |
+| [`ca_eccc`](providers/ca_eccc.md) | `ca_eccc.msc_geomet` | public | `catalogue_capture` | 0.25 s | 2 | page 1,000 | none |
+| [`ch_foen`](providers/ch_foen.md) | `ch_foen.bafu_graphql` | public | `observations`, `catalogue_capture` | 0.1 s | 4 | page max 10,000 (publisher) | 500 / 5 min per IP, rolling (publisher) |
+| [`cl_dga`](providers/cl_dga.md) | `cl_dga.mop_bulk` | public | `bulk_download` | 0.25 s | 2 | none | none |
+| [`co_ideam`](providers/co_ideam.md) | `co_ideam.s3_csv` | public | `observations` | 0.1 s | 4 | none | none |
+| [`cz_chmi`](providers/cz_chmi.md) | `cz_chmi.opendata` | public | `observations`, `catalogue_capture` | 0.1 s | 4 | none | none |
+| [`de_pegelonline`](providers/de_pegelonline.md) | `de_pegelonline.rest_v2` | public | `observations` | 0.25 s | 2 | none | none |
+| [`dk_vanda`](providers/dk_vanda.md) | `dk_vanda.vanda` | public | `observations` | 0.25 s | 2 | none | none |
+| [`ee_est`](providers/ee_est.md) | `ee_est.estmodel` | public | `observations` | 0.2 s | 4 | window 25 y | none |
+| [`ee_est`](providers/ee_est.md) | `ee_est.keskkonnaandmed` | public | `observations`, `lookup` | 0.25 s | 2 | page max 20,000 (publisher); window 365 d | none |
+| [`fi_syke`](providers/fi_syke.md) | `fi_syke.odata` | public | `observations` | 0.25 s | 2 | page 500 (correctness) | none |
+| [`fr_hubeau`](providers/fr_hubeau.md) | `fr_hubeau.api` | public | `observations` | 0.2 s | 4 | batch 50; page 2,500 (publisher max 20,000) | none |
+| [`fr_hydroportail`](providers/fr_hydroportail.md) | `fr_hydroportail.ajax` | public | `observations` | 0.5 s | 2 | window 1,000 d | none |
+| [`ie_opw`](providers/ie_opw.md) | `ie_opw.hydro_data` | public | `observations` | 1 s | 1 | none | none |
+| [`it_arpae`](providers/it_arpae.md) | `it_arpae.eve_rest` | public | `observations`, `lookup` | 0.25 s | 2 | none | none |
+| [`it_arpae`](providers/it_arpae.md) | `it_arpae.dati_simc` | public | `observations` | 0.5 s | 2 | none | none |
+| [`it_arpae`](providers/it_arpae.md) | `it_arpae.rt_data` | public | `observations`, `lookup` | 0.5 s | 2 | none | none |
+| [`lt_lhmt`](providers/lt_lhmt.md) | `lt_lhmt.meteo_lt` | public | `observations`, `catalogue_capture` | 0.35 s | 2 | none | 180 / min per IP, rolling (publisher); 20,000 / day per IP, rolling (publisher) |
+| [`nl_rws`](providers/nl_rws.md) | `nl_rws.ddapi20` | public | `observations` | 1 s | 1 | none | none |
+| [`no_nve`](providers/no_nve.md) | `no_nve.hydapi` | keyed | `observations`, `lookup`, `catalogue_capture` | 0.25 s | 2 | batch 25 | none |
+| [`pe_senamhi`](providers/pe_senamhi.md) | `pe_senamhi.api` | public | `observations` | 1 s (publisher) | 1 (publisher) | none | none |
+| [`pl_imgw`](providers/pl_imgw.md) | `pl_imgw.danepubliczne` | public | `bulk_index`, `bulk_download` | 0.1 s | 4 | none | none |
+| [`si_arso`](providers/si_arso.md) | `si_arso.hidarhiv` | public | `observations` | 0.25 s | 2 | none | none |
+| [`si_arso`](providers/si_arso.md) | `si_arso.amp` | public | `observations` | 0.25 s | 2 | none | none |
+| [`th_thaiwater`](providers/th_thaiwater.md) | `th_thaiwater.api_v3` | public | `observations`, `catalogue_capture` | 0.25 s | 2 | window 365 d | none |
+| [`uk_nrfa`](providers/uk_nrfa.md) | `uk_nrfa.ws` | public | `observations`, `lookup` | 0.25 s | 2 | none | none |
+| [`usgs_nwis`](providers/usgs_nwis.md) | `usgs_nwis.waterdata` | anonymous | `observations`, `catalogue_capture` | 0.5 s | 1 | batch 50; page 50,000 (publisher) | unpublished per IP (publisher) |
+| [`usgs_nwis`](providers/usgs_nwis.md) | `usgs_nwis.waterdata` | keyed | `observations`, `catalogue_capture` | 0.1 s | 4 | batch 50; page 50,000 (publisher) | 1,000 / h per account, header-guided (publisher) |
+&lt;!-- service-policies:end --&gt;
+
+See the [API reference](reference.md#policy) for `policy`, `RequestPolicy`,
+`ServicePolicyOverride`, `AccountQuotaAllowance`, and returned policy types.
+</textarea>
+
+<h1 id="request-policies-and-rate-limits">Request policies and rate limits</h1>
+<p>RivRetrieve declares a request policy for each upstream service before any
+network call starts. Policies keep requests within known publisher limits,
+apply conservative pacing where an agency publishes no numeric limit, and let
+callers tighten or tune operating defaults without bypassing hard bounds.</p>
+<p>Inspect effective defaults, units, basis labels, and quota rules offline with
+<code>rr.policy(...)</code>. Calling <code>rr.policy(...)</code> reads built-in service declarations
+and local configuration without contacting any agency. See the
+<a href="../reference/#policy">API reference</a> for full parameter and return-type
+signatures.</p>
+<h2 id="policy-layers-and-precedence">Policy layers and precedence</h2>
+<p>Every resolved setting carries a <code>ConstraintBasis</code> showing why that value
+applies:</p>
+<ol>
+<li><strong>Established publisher restrictions (<code>established_publisher_restriction</code>)
+   and correctness bounds (<code>correctness_bound</code>):</strong> hard limits declared per
+   service from agency documentation or protocol requirements (for example, the
+   USGS 50,000-row page cap or Syke's 500-row OData page size). Caller settings
+   can tighten these limits, but attempting to relax them raises
+   <code>PolicyViolationError</code> before any request runs.</li>
+<li><strong>Operating recommendations (<code>operating_recommendation</code>):</strong> RivRetrieve's
+   conservative defaults for pacing, concurrency, batching, paging, and window
+   splitting when an agency publishes no numeric bound or allows a wider range.</li>
+<li><strong>Caller preferences (<code>caller_preference</code>) and account allowances
+   (<code>account_allowance</code>):</strong> overrides supplied through environment variables,
+   <code>RequestPolicy</code>, <code>ServicePolicyOverride</code>, direct <code>max_quota_wait</code> arguments,
+   or an explicit <code>AccountQuotaAllowance</code> for an agency-granted higher keyed
+   limit.</li>
+</ol>
+<p>Policy precedence runs from lowest to highest:</p>
+<ol>
+<li>Provider operating recommendation for the active <code>auth_tier</code>.</li>
+<li>Process environment or working-directory <code>.env</code> defaults:
+   <code>RIVRETRIEVE_MAX_QUOTA_WAIT</code> and <code>RIVRETRIEVE_MAX_IN_FLIGHT</code>.</li>
+<li>Global fields on <code>RequestPolicy</code>.</li>
+<li>Per-service entries in <code>RequestPolicy.services[service_id]</code>
+   (<code>ServicePolicyOverride</code>).</li>
+<li>A direct <code>max_quota_wait</code> argument passed to <code>fetch</code>, <code>download</code>, or
+   <code>policy</code>.</li>
+</ol>
+<p>Passing <code>None</code> at any layer inherits the lower layer's value. For
+<code>max_quota_wait</code>, passing <code>math.inf</code> (or <code>"inf"</code> or <code>"unbounded"</code> in
+<code>RIVRETRIEVE_MAX_QUOTA_WAIT</code>) overrides a finite lower-layer cap back to
+unbounded waiting.</p>
+<h2 id="inspect-policies-offline">Inspect policies offline</h2>
+<p>Pass a provider identifier to inspect its services. When a provider supports
+both anonymous and keyed access (such as <code>usgs_nwis</code>), pass <code>auth_tier</code>
+explicitly so offline inspection does not depend on whether local <code>.env</code>
+credentials are present:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">effective</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">policy</span><span class="p">(</span><span class="s2">&quot;usgs_nwis&quot;</span><span class="p">,</span> <span class="n">auth_tier</span><span class="o">=</span><span class="s2">&quot;keyed&quot;</span><span class="p">)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">waterdata</span> <span class="o">=</span> <span class="n">effective</span><span class="o">.</span><span class="n">service</span><span class="p">(</span><span class="s2">&quot;usgs_nwis.waterdata&quot;</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">waterdata</span><span class="o">.</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">waterdata</span><span class="o">.</span><span class="n">page_size</span><span class="p">,</span> <span class="n">waterdata</span><span class="o">.</span><span class="n">max_in_flight</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="c1"># 50 50000 4</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">waterdata</span><span class="o">.</span><span class="n">settings</span><span class="p">[</span><span class="s2">&quot;page_size&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">basis</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="c1"># established_publisher_restriction</span>
+</span></code></pre></div>
+<p><code>RequestPolicy</code> overrides operating recommendations within hard publisher
+bounds, and records <code>caller_preference</code> as the resulting basis:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">constrained</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">policy</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="s2">&quot;usgs_nwis&quot;</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">policy</span><span class="o">=</span><span class="n">rr</span><span class="o">.</span><span class="n">RequestPolicy</span><span class="p">(</span><span class="n">max_in_flight</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">minimum_interval_seconds</span><span class="o">=</span><span class="mf">0.5</span><span class="p">),</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">auth_tier</span><span class="o">=</span><span class="s2">&quot;keyed&quot;</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="p">)</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">limited</span> <span class="o">=</span> <span class="n">constrained</span><span class="o">.</span><span class="n">service</span><span class="p">(</span><span class="s2">&quot;usgs_nwis.waterdata&quot;</span><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">limited</span><span class="o">.</span><span class="n">max_in_flight</span><span class="p">,</span> <span class="n">limited</span><span class="o">.</span><span class="n">minimum_interval_seconds</span><span class="p">,</span> <span class="n">limited</span><span class="o">.</span><span class="n">settings</span><span class="p">[</span><span class="s2">&quot;max_in_flight&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">basis</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="c1"># 2 0.5 caller_preference</span>
+</span></code></pre></div>
+<p>Call <code>to_polars()</code> on an <code>EffectivePolicy</code> to inspect all resolved settings and
+quota rules as a flat Polars table without exposing secrets:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">quotas</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">policy</span><span class="p">(</span><span class="s2">&quot;lt_lhmt&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">to_polars</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;kind&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;quota&quot;</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">quotas</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;basis&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">iter_rows</span><span class="p">():</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="c1"># (&#39;ip_minute&#39;, &#39;180/60s&#39;, &#39;established_publisher_restriction&#39;)</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># (&#39;ip_day&#39;, &#39;20000/86400s&#39;, &#39;established_publisher_restriction&#39;)</span>
+</span></code></pre></div>
+<p>Callers who hold an agency-granted higher quota on a keyed account can declare
+an explicit <code>AccountQuotaAllowance</code> using the service and rule identifiers from
+<code>rr.policy(...)</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">higher_allowance</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">policy</span><span class="p">(</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>    <span class="s2">&quot;usgs_nwis&quot;</span><span class="p">,</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>    <span class="n">policy</span><span class="o">=</span><span class="n">rr</span><span class="o">.</span><span class="n">RequestPolicy</span><span class="p">(</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>        <span class="n">account_allowances</span><span class="o">=</span><span class="p">(</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>            <span class="n">rr</span><span class="o">.</span><span class="n">AccountQuotaAllowance</span><span class="p">(</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>                <span class="n">service_id</span><span class="o">=</span><span class="s2">&quot;usgs_nwis.waterdata&quot;</span><span class="p">,</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>                <span class="n">rule_id</span><span class="o">=</span><span class="s2">&quot;keyed_hourly&quot;</span><span class="p">,</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>                <span class="n">max_attempts</span><span class="o">=</span><span class="mi">5000</span><span class="p">,</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>                <span class="n">period_seconds</span><span class="o">=</span><span class="mf">3600.0</span><span class="p">,</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>                <span class="n">reason</span><span class="o">=</span><span class="s2">&quot;Agency-granted higher USGS API key allowance&quot;</span><span class="p">,</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>            <span class="p">),</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>        <span class="p">),</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>    <span class="p">),</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>    <span class="n">auth_tier</span><span class="o">=</span><span class="s2">&quot;keyed&quot;</span><span class="p">,</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="p">)</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="n">quota</span> <span class="o">=</span> <span class="n">higher_allowance</span><span class="o">.</span><span class="n">service</span><span class="p">(</span><span class="s2">&quot;usgs_nwis.waterdata&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">quotas</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">quota</span><span class="o">.</span><span class="n">max_attempts</span><span class="p">,</span> <span class="n">quota</span><span class="o">.</span><span class="n">basis</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">quota</span><span class="o">.</span><span class="n">account_allowance_applied</span><span class="p">)</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="c1"># 5000 account_allowance True</span>
+</span></code></pre></div>
+<h2 id="coordination-waiting-and-failure-codes">Coordination, waiting, and failure codes</h2>
+<p>Coordination is process-local. Within one Python process, RivRetrieve shares
+host and account pacing across live retrieval, bulk downloads, observation
+recording, and maintained capture commands. It does not persist usage across
+process restarts and cannot observe requests sent by other processes or machines
+sharing an IP address or account.</p>
+<p>By default, <code>max_quota_wait</code> is unbounded (<code>None</code>) for all known-reset quotas,
+including declared rolling-window limits and HTTP 429 <code>Retry-After</code> responses.
+Small interactive requests run at their normal pace, while archive-scale
+retrievals wait across quota windows so every series completes. Waiting remains
+interruptible with <code>KeyboardInterrupt</code>.</p>
+<p>When a quota pause lasts 5 seconds or longer, RivRetrieve emits one <code>WARNING</code>
+message per pause episode per service on the <code>rivretrieve.quota</code> logger. The
+message states the service identifier, the quota rule or <code>Retry-After</code> reason,
+the expected wait duration, and the remaining <code>max_quota_wait</code> allowance when a
+finite cap is set. Unconfigured terminal and Jupyter sessions print that line to
+<code>stderr</code>; scripts and applications can capture or silence it with standard
+Python logging (for example,
+<code>logging.getLogger("rivretrieve").setLevel(logging.ERROR)</code>).</p>
+<p>Policy and quota failures use distinct codes and exceptions:</p>
+<ul>
+<li><strong><code>PolicyViolationError</code>:</strong> raised before execution when caller configuration
+  attempts to relax an established publisher restriction or correctness bound,
+  or supplies an inapplicable <code>AccountQuotaAllowance</code>.</li>
+<li><strong><code>QUOTA_WAIT_EXCEEDED</code>:</strong> reported when a finite <code>max_quota_wait</code> cap is set
+  and a required wait exceeds the remaining allowance. Affected requests stop
+  according to <code>on_issue</code>, while already completed requests stay in the result.</li>
+<li><strong><code>QUOTA_EXHAUSTED</code>:</strong> reported immediately when a publisher exhausts quota
+  without a known reset time (such as an HTTP 429 response with no <code>Retry-After</code>
+  header on a service whose reset timing is unknown, or exhausted
+  <code>X-RateLimit-Remaining</code> headers), regardless of <code>max_quota_wait</code>.</li>
+</ul>
+<h2 id="shared-transport-defaults">Shared transport defaults</h2>
+<p>Across all 34 built-in services, the following transport defaults are uniform
+and omitted from the per-service table below:</p>
+<ul>
+<li><code>timeout_seconds</code>: <code>60.0</code> s per HTTP attempt.</li>
+<li><code>max_attempts</code>: <code>3</code> total attempts per replay-safe request, using
+  <code>backoff_seconds=(1.0, 2.0)</code> s between retries.</li>
+<li><code>max_retry_delay_seconds</code>: <code>60.0</code> s cap on non-429 retry delays (HTTP 429
+  <code>Retry-After</code> waits follow <code>max_quota_wait</code>).</li>
+<li><code>max_pending_results</code>: <code>8</code> completed worker responses buffered in memory.</li>
+<li><code>max_quota_wait_seconds</code>: <code>None</code> (unbounded for known-reset quotas).</li>
+</ul>
+<p>Streaming defaults for bulk downloads differ on three services:
+<code>stream_read_timeout_seconds</code> is <code>120.0</code> s on <code>ca_eccc.hydat</code>,
+<code>cl_dga.mop_bulk</code>, and <code>pl_imgw.danepubliczne</code> (<code>60.0</code> s elsewhere), and
+<code>stream_chunk_bytes</code> is <code>262,144</code> bytes on <code>ca_eccc.hydat</code> and
+<code>cl_dga.mop_bulk</code> (<code>65,536</code> bytes elsewhere).</p>
+<p>Header-guided rate-limit feedback (<code>rate_limit_feedback</code>) is currently declared
+only by <code>usgs_nwis.waterdata</code>, which reads <code>X-RateLimit-Limit</code>,
+<code>X-RateLimit-Remaining</code>, and <code>Retry-After</code> (USGS does not publish a reset
+timestamp header).</p>
+<h2 id="policies-by-provider">Policies by provider</h2>
+<p>The table below is generated offline from the built-in provider declarations
+and checked on every documentation build. Untagged values are RivRetrieve
+operating recommendations (<code>operating_recommendation</code>). Tags identify hard
+limits that <code>RequestPolicy</code> cannot relax: <code>(publisher)</code> marks an
+<code>established_publisher_restriction</code>, and <code>(correctness)</code> marks a
+<code>correctness_bound</code>. <code>none</code> means no limit or quota is declared for that
+column.</p>
+<!-- service-policies:start -->
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Service</th>
+<th>Tier</th>
+<th>Operations</th>
+<th>Min interval</th>
+<th>Concurrency</th>
+<th>Batch / page / window</th>
+<th>Quotas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../providers/ar_ina/"><code>ar_ina</code></a></td>
+<td><code>ar_ina.alerta5</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>lookup</code></td>
+<td>0.5 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/at_ehyd/"><code>at_ehyd</code></a></td>
+<td><code>at_ehyd.ehyd</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>lookup</code></td>
+<td>0.5 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/au_bom/"><code>au_bom</code></a></td>
+<td><code>au_bom.kiwis</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>lookup</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>batch 20</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/ba_fhmzbih/"><code>ba_fhmzbih</code></a></td>
+<td><code>ba_fhmzbih.vodostaji</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>lookup</code></td>
+<td>0.25 s</td>
+<td>4</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/be_wal/"><code>be_wal</code></a></td>
+<td><code>be_wal.kiwis</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>lookup</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/bg_nimh/"><code>bg_nimh</code></a></td>
+<td><code>bg_nimh.opendata</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>catalogue_capture</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/br_ana/"><code>br_ana</code></a></td>
+<td><code>br_ana.hidroweb</code></td>
+<td>keyed</td>
+<td><code>observations</code>, <code>auth_exchange</code></td>
+<td>0.5 s</td>
+<td>2</td>
+<td>window 366 d (publisher)</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/ca_eccc/"><code>ca_eccc</code></a></td>
+<td><code>ca_eccc.hydat</code></td>
+<td>public</td>
+<td><code>bulk_probe</code>, <code>bulk_download</code></td>
+<td>0.1 s</td>
+<td>4</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/ca_eccc/"><code>ca_eccc</code></a></td>
+<td><code>ca_eccc.msc_geomet</code></td>
+<td>public</td>
+<td><code>catalogue_capture</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>page 1,000</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/ch_foen/"><code>ch_foen</code></a></td>
+<td><code>ch_foen.bafu_graphql</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>catalogue_capture</code></td>
+<td>0.1 s</td>
+<td>4</td>
+<td>page max 10,000 (publisher)</td>
+<td>500 / 5 min per IP, rolling (publisher)</td>
+</tr>
+<tr>
+<td><a href="../providers/cl_dga/"><code>cl_dga</code></a></td>
+<td><code>cl_dga.mop_bulk</code></td>
+<td>public</td>
+<td><code>bulk_download</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/co_ideam/"><code>co_ideam</code></a></td>
+<td><code>co_ideam.s3_csv</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>0.1 s</td>
+<td>4</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/cz_chmi/"><code>cz_chmi</code></a></td>
+<td><code>cz_chmi.opendata</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>catalogue_capture</code></td>
+<td>0.1 s</td>
+<td>4</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/de_pegelonline/"><code>de_pegelonline</code></a></td>
+<td><code>de_pegelonline.rest_v2</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/dk_vanda/"><code>dk_vanda</code></a></td>
+<td><code>dk_vanda.vanda</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/ee_est/"><code>ee_est</code></a></td>
+<td><code>ee_est.estmodel</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>0.2 s</td>
+<td>4</td>
+<td>window 25 y</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/ee_est/"><code>ee_est</code></a></td>
+<td><code>ee_est.keskkonnaandmed</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>lookup</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>page max 20,000 (publisher); window 365 d</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/fi_syke/"><code>fi_syke</code></a></td>
+<td><code>fi_syke.odata</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>page 500 (correctness)</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/fr_hubeau/"><code>fr_hubeau</code></a></td>
+<td><code>fr_hubeau.api</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>0.2 s</td>
+<td>4</td>
+<td>batch 50; page 2,500 (publisher max 20,000)</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/fr_hydroportail/"><code>fr_hydroportail</code></a></td>
+<td><code>fr_hydroportail.ajax</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>0.5 s</td>
+<td>2</td>
+<td>window 1,000 d</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/ie_opw/"><code>ie_opw</code></a></td>
+<td><code>ie_opw.hydro_data</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>1 s</td>
+<td>1</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/it_arpae/"><code>it_arpae</code></a></td>
+<td><code>it_arpae.eve_rest</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>lookup</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/it_arpae/"><code>it_arpae</code></a></td>
+<td><code>it_arpae.dati_simc</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>0.5 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/it_arpae/"><code>it_arpae</code></a></td>
+<td><code>it_arpae.rt_data</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>lookup</code></td>
+<td>0.5 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/lt_lhmt/"><code>lt_lhmt</code></a></td>
+<td><code>lt_lhmt.meteo_lt</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>catalogue_capture</code></td>
+<td>0.35 s</td>
+<td>2</td>
+<td>none</td>
+<td>180 / min per IP, rolling (publisher); 20,000 / day per IP, rolling (publisher)</td>
+</tr>
+<tr>
+<td><a href="../providers/nl_rws/"><code>nl_rws</code></a></td>
+<td><code>nl_rws.ddapi20</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>1 s</td>
+<td>1</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/no_nve/"><code>no_nve</code></a></td>
+<td><code>no_nve.hydapi</code></td>
+<td>keyed</td>
+<td><code>observations</code>, <code>lookup</code>, <code>catalogue_capture</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>batch 25</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/pe_senamhi/"><code>pe_senamhi</code></a></td>
+<td><code>pe_senamhi.api</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>1 s (publisher)</td>
+<td>1 (publisher)</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/pl_imgw/"><code>pl_imgw</code></a></td>
+<td><code>pl_imgw.danepubliczne</code></td>
+<td>public</td>
+<td><code>bulk_index</code>, <code>bulk_download</code></td>
+<td>0.1 s</td>
+<td>4</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/si_arso/"><code>si_arso</code></a></td>
+<td><code>si_arso.hidarhiv</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/si_arso/"><code>si_arso</code></a></td>
+<td><code>si_arso.amp</code></td>
+<td>public</td>
+<td><code>observations</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/th_thaiwater/"><code>th_thaiwater</code></a></td>
+<td><code>th_thaiwater.api_v3</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>catalogue_capture</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>window 365 d</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/uk_nrfa/"><code>uk_nrfa</code></a></td>
+<td><code>uk_nrfa.ws</code></td>
+<td>public</td>
+<td><code>observations</code>, <code>lookup</code></td>
+<td>0.25 s</td>
+<td>2</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="../providers/usgs_nwis/"><code>usgs_nwis</code></a></td>
+<td><code>usgs_nwis.waterdata</code></td>
+<td>anonymous</td>
+<td><code>observations</code>, <code>catalogue_capture</code></td>
+<td>0.5 s</td>
+<td>1</td>
+<td>batch 50; page 50,000 (publisher)</td>
+<td>unpublished per IP (publisher)</td>
+</tr>
+<tr>
+<td><a href="../providers/usgs_nwis/"><code>usgs_nwis</code></a></td>
+<td><code>usgs_nwis.waterdata</code></td>
+<td>keyed</td>
+<td><code>observations</code>, <code>catalogue_capture</code></td>
+<td>0.1 s</td>
+<td>4</td>
+<td>batch 50; page 50,000 (publisher)</td>
+<td>1,000 / h per account, header-guided (publisher)</td>
+</tr>
+</tbody>
+</table>
+<!-- service-policies:end -->
+
+<p>See the <a href="../reference/#policy">API reference</a> for <code>policy</code>, <code>RequestPolicy</code>,
+<code>ServicePolicyOverride</code>, <code>AccountQuotaAllowance</code>, and returned policy types.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

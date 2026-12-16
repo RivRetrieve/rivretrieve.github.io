@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1693,10 +1739,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1714,8 +1760,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2132,6 +2178,7 @@
 | Stations in the catalogue | 270 with selectable series (771 station identities retained). Availability depends on quantity and period |
 | Station metadata | Station name, water-body name and elevation. See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | None required |
+| Request policy | At most 1 request/s and no concurrent requests; datacenter IP ranges may time out. Inspect with `rr.policy(&#34;pe_senamhi&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
 | Terms stated by SENAMHI | User sole responsibility notice; see [Terms and citation](#terms-and-citation) |
 | Agency documentation | [Observatorio SENAMHI](https://observatorio.senamhi.gob.pe/) |
 
@@ -2328,9 +2375,11 @@ quality judgements of its own.
 
 ## Rate limits
 
-SENAMHI requests must respect an access limit of at most one request per second.
-RivRetrieve&#39;s transport applies appropriate pacing. Avoid running concurrent
-unthrottled retrievals against SENAMHI endpoints.
+SENAMHI requests must respect an access limit of at most one request per second
+and no concurrent requests. RivRetrieve enforces both limits as publisher
+restrictions (inspect with `rr.policy(&#34;pe_senamhi&#34;)`; see
+[Request policies](../request-policies.md)). Avoid running separate concurrent
+processes against SENAMHI endpoints.
 
 Direct connections to `servicios.senamhi.gob.pe` from some cloud or datacenter IP
 ranges can time out even when the same requests succeed from residential or
@@ -2409,6 +2458,10 @@ retains commands, source checks, exact output and the limits of these checks.
 <tr>
 <td>Credentials</td>
 <td>None required</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>At most 1 request/s and no concurrent requests; datacenter IP ranges may time out. Inspect with <code>rr.policy("pe_senamhi")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
 </tr>
 <tr>
 <td>Terms stated by SENAMHI</td>
@@ -2714,9 +2767,11 @@ publish observation-level or series-level quality flags, so
 without warranty of fitness for a particular purpose. RivRetrieve makes no
 quality judgements of its own.</p>
 <h2 id="rate-limits">Rate limits</h2>
-<p>SENAMHI requests must respect an access limit of at most one request per second.
-RivRetrieve's transport applies appropriate pacing. Avoid running concurrent
-unthrottled retrievals against SENAMHI endpoints.</p>
+<p>SENAMHI requests must respect an access limit of at most one request per second
+and no concurrent requests. RivRetrieve enforces both limits as publisher
+restrictions (inspect with <code>rr.policy("pe_senamhi")</code>; see
+<a href="../../request-policies/">Request policies</a>). Avoid running separate concurrent
+processes against SENAMHI endpoints.</p>
 <p>Direct connections to <code>servicios.senamhi.gob.pe</code> from some cloud or datacenter IP
 ranges can time out even when the same requests succeed from residential or
 institutional networks. If a retrieval times out on a cloud virtual machine or a

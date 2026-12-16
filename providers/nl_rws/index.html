@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1682,10 +1728,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1703,8 +1749,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2110,6 +2156,7 @@
 | Stations in the catalogue | 689. Availability depends on quantity and product |
 | Station metadata | Station name (`Naam`). See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | None |
+| Request policy | No published numeric rate limit. Inspect with `rr.policy(&#34;nl_rws&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
 | Licence stated by Rijkswaterstaat | Public Domain Mark 1.0 / CC0 1.0 |
 | Agency documentation | [Rijkswaterstaat Waterdata](https://rijkswaterstaatdata.nl/onze-data/waterdata/) |
 
@@ -2154,10 +2201,7 @@ The request returned seven daily mean discharge values in m³/s from March 1 to
 not establish the quality of the values).
 
 `cache=&#34;bypass&#34;` requests Rijkswaterstaat&#39;s service directly without reading or
-writing a local cache. Rijkswaterstaat publishes no numeric rate limit for
-DDAPI 2.0, and RivRetrieve&#39;s default operating recommendation
-(`rr.policy(&#34;nl_rws&#34;)`) paces live requests sequentially at `1.0 s`
-(`max_in_flight=1`).
+writing a local cache.
 
 This output was checked live on 2026-11-30. Published values can change, so a
 later retrieval need not reproduce this output exactly. See
@@ -2297,10 +2341,19 @@ remains an issue alongside any successful records; check
 
 ## Terms of use and attribution
 
-Rijkswaterstaat publishes Waterwebservices data under Public Domain Mark 1.0 /
-CC0 1.0. Recommended attribution is `&#34;Bron: Rijkswaterstaat – Waterwebservices&#34;`.
+Rijkswaterstaat publishes Waterwebservices data under its Creative Commons Zero
+(CC0) notice ([rijkswaterstaat.nl/copyright](https://www.rijkswaterstaat.nl/copyright))
+without a mandatory attribution clause, so `rr.describe(&#34;nl_rws&#34;)` and
+`result.provenance` expose Rijkswaterstaat&#39;s verbatim Dutch CC0 statement as
+`license` and leave `citation` unset (`None`).
+
+Suggested citation (RivRetrieve recommendation, not a publisher requirement):
+
+&gt; Bron: Rijkswaterstaat – Waterwebservices
+
 See [Rijkswaterstaat Waterdata](https://rijkswaterstaatdata.nl/onze-data/waterdata/)
-for current service terms, and `rr.policy(&#34;nl_rws&#34;)` for request pacing details.
+for current service terms, and `rr.policy(&#34;nl_rws&#34;)` or
+[Request policies](../request-policies.md) for request pacing details.
 
 ## Sources
 
@@ -2361,6 +2414,10 @@ retains commands, source checks, exact output and limitations.
 <td>None</td>
 </tr>
 <tr>
+<td>Request policy</td>
+<td>No published numeric rate limit. Inspect with <code>rr.policy("nl_rws")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
 <td>Licence stated by Rijkswaterstaat</td>
 <td>Public Domain Mark 1.0 / CC0 1.0</td>
 </tr>
@@ -2404,10 +2461,7 @@ Lobith (<code>lobith.bovenrijn.tolkamer</code>) on the Rhine:</p>
 <code>+01:00</code>, and the empty tuple <code>()</code> means retrieval reported no issues (it does
 not establish the quality of the values).</p>
 <p><code>cache="bypass"</code> requests Rijkswaterstaat's service directly without reading or
-writing a local cache. Rijkswaterstaat publishes no numeric rate limit for
-DDAPI 2.0, and RivRetrieve's default operating recommendation
-(<code>rr.policy("nl_rws")</code>) paces live requests sequentially at <code>1.0 s</code>
-(<code>max_in_flight=1</code>).</p>
+writing a local cache.</p>
 <p>This output was checked live on 2026-11-30. Published values can change, so a
 later retrieval need not reproduce this output exactly. See
 <a href="../../usage/">Usage</a> for general selection and result handling.</p>
@@ -2595,10 +2649,18 @@ period with no published observation supplies no row, and a failed request
 remains an issue alongside any successful records; check
 <a href="../../usage/#issues">issues</a> before interpreting an empty result.</p>
 <h2 id="terms-of-use-and-attribution">Terms of use and attribution</h2>
-<p>Rijkswaterstaat publishes Waterwebservices data under Public Domain Mark 1.0 /
-CC0 1.0. Recommended attribution is <code>"Bron: Rijkswaterstaat – Waterwebservices"</code>.
-See <a href="https://rijkswaterstaatdata.nl/onze-data/waterdata/">Rijkswaterstaat Waterdata</a>
-for current service terms, and <code>rr.policy("nl_rws")</code> for request pacing details.</p>
+<p>Rijkswaterstaat publishes Waterwebservices data under its Creative Commons Zero
+(CC0) notice (<a href="https://www.rijkswaterstaat.nl/copyright">rijkswaterstaat.nl/copyright</a>)
+without a mandatory attribution clause, so <code>rr.describe("nl_rws")</code> and
+<code>result.provenance</code> expose Rijkswaterstaat's verbatim Dutch CC0 statement as
+<code>license</code> and leave <code>citation</code> unset (<code>None</code>).</p>
+<p>Suggested citation (RivRetrieve recommendation, not a publisher requirement):</p>
+<blockquote>
+<p>Bron: Rijkswaterstaat – Waterwebservices</p>
+</blockquote>
+<p>See <a href="https://rijkswaterstaatdata.nl/onze-data/waterdata/">Rijkswaterstaat Waterdata</a>
+for current service terms, and <code>rr.policy("nl_rws")</code> or
+<a href="../../request-policies/">Request policies</a> for request pacing details.</p>
 <h2 id="sources">Sources</h2>
 <p>Publisher pages, Aquo standards, and endpoints checked on 2026-11-25 through 2026-11-30:</p>
 <ul>

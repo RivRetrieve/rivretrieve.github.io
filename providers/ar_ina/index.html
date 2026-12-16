@@ -305,6 +305,25 @@
   
   
     <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
       <a href="../../map/" class="md-tabs__link">
         
   
@@ -558,6 +577,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../map/" class="md-nav__link">
         
   
@@ -603,10 +649,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
-          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
             
   
   
@@ -624,8 +670,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1643,10 +1689,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -1664,8 +1710,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2032,6 +2078,7 @@
 | Stations in the catalogue | 829 river gauges. Availability depends on station, quantity, series and period |
 | Station metadata | Station name and water-body name. See [Fields by provider](../station-metadata.md#fields-by-provider) |
 | Credentials | None |
+| Request policy | No published numeric rate limit. Inspect with `rr.policy(&#34;ar_ina&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
 | Licence stated by Argentina.gob.ar | Creative Commons Attribution 4.0 International (`Creative Commons Atribución 4.0 Internacional`, CC BY 4.0); source attribution required |
 | Agency documentation | [INA Alerta Hidrológico](https://www.ina.gob.ar/alerta), [Alerta5 portal](https://alerta.ina.gob.ar/a5/secciones/mapa/puntual), [Alerta5 OpenAPI specification](https://alerta.ina.gob.ar/a5/yaml/apidocs_v3_1.yml), [Punctual series guide](https://alerta.ina.gob.ar/a5/contents/metadata_series_puntuales.html) |
 
@@ -2366,8 +2413,7 @@ network where applicable (such as *Subsecretaría de Recursos Hídricos*,
 *Prefectura Naval Argentina*, *CARU*, or *Salto Grande*), and record the station
 ID, series variant ID, requested period, and retrieval date.
 
-RivRetrieve paces live requests politely (at most two requests per second) and
-reuses locally cached observations when `cache=&#34;reuse&#34;` is passed.
+Pass `cache=&#34;reuse&#34;` to reuse locally cached observations.
 
 ## Sources
 
@@ -2426,6 +2472,10 @@ live example does not establish continuous coverage.
 <tr>
 <td>Credentials</td>
 <td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>No published numeric rate limit. Inspect with <code>rr.policy("ar_ina")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
 </tr>
 <tr>
 <td>Licence stated by Argentina.gob.ar</td>
@@ -2876,8 +2926,7 @@ Hidrológico (<code>https://alerta.ina.gob.ar/a5</code>)</strong>, name the cont
 network where applicable (such as <em>Subsecretaría de Recursos Hídricos</em>,
 <em>Prefectura Naval Argentina</em>, <em>CARU</em>, or <em>Salto Grande</em>), and record the station
 ID, series variant ID, requested period, and retrieval date.</p>
-<p>RivRetrieve paces live requests politely (at most two requests per second) and
-reuses locally cached observations when <code>cache="reuse"</code> is passed.</p>
+<p>Pass <code>cache="reuse"</code> to reuse locally cached observations.</p>
 <h2 id="sources">Sources</h2>
 <p>Publisher documents and API specifications checked on 2026-11-06 and verified
 reachable on 2026-11-09:</p>
