@@ -1,0 +1,3507 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for downloading global river gauge data">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/it_piemonte/">
+      
+      
+        <link rel="prev" href="../it_bolzano/">
+      
+      
+        <link rel="next" href="../it_sir/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Italy (Piedmont, ARPA Piemonte) - RivRetrieve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#italy-piedmont-arpa-piemonte-meteoidro" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Italy (Piedmont, ARPA Piemonte)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ar_ina/" class="md-tabs__link">
+          
+  
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_snih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (SNIH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_bayern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Bavaria, LfU GKD Bayern)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_niwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_rlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../is_imo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceland (IMO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../il_iwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Israel (Water Authority)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_bolzano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (South Tyrol, Bolzano)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Piedmont, ARPA Piemonte)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Piedmont, ARPA Piemonte)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What you can retrieve">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#irrigation-diversion-stations-and-port_fiu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Irrigation-diversion stations and PORT_FIU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#excluded-upstream-quantities-and-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Excluded upstream quantities and fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-vertical-reference-and-availability-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, vertical reference, and availability limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_sir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lv_lvgmc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latvia (LVĢMC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_aca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (Catalonia, ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_cedex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (MITECO & CEDEX)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../se_smhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweden (SMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_ea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (England, Environment Agency)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usgs_nwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What you can retrieve">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#irrigation-diversion-stations-and-port_fiu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Irrigation-diversion stations and PORT_FIU
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#excluded-upstream-quantities-and-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Excluded upstream quantities and fields
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-vertical-reference-and-availability-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, vertical reference, and availability limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Italy (Piedmont): ARPA Piemonte MeteoIdro
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `it_piemonte` |
+| Country | Italy (Piedmont) |
+| Published by | Arpa Piemonte (Agenzia Regionale per la Protezione Ambientale del Piemonte), Turin |
+| Read from | MeteoIdro REST API (`utility.arpa.piemonte.it/meteoidro/`), Rischi Naturali rolling hourly GeoJSON (`www.arpa.piemonte.it/rischi_naturali/data/tr/idro/`), and Geoportale FLORA/RESBA ArcGIS MapServer (`webgis.arpa.piemonte.it/.../Portate_al_colmo/MapServer`) |
+| Quantities | Discharge, stage |
+| Stations in the catalogue | 144 stations (1,334 selectable series): 141 MeteoIdro measurement points, 2 real-time-only gauges, and 1 FLORA-only gauge. Availability depends on station, quantity, variant, and period |
+| Station metadata | Station name, water-body name, elevation, drainage area (137 of 144 stations), and verbatim multi-scope registry attributes (`meteoidro`, `rischi_naturali`, `flora`) plus `source_scopes` in `extra=True`. See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None |
+| Request policy | No published numeric rate limit (separate pacing across `meteoidro`, `rischi_naturali`, and `webgis_flora`). Inspect with `rr.policy(&#34;it_piemonte&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
+| Licence stated by Arpa Piemonte | Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0); mandatory attribution (`Fonte: Arpa Piemonte - www.arpa.piemonte.it`, and `Arpa Piemonte - Geoportale` for FLORA) |
+| Agency documentation | [Arpa Piemonte Open Data](https://www.arpa.piemonte.it/scheda-informativa/open-data), [MeteoIdro API documentation](https://utility.arpa.piemonte.it/docs/), [Legal notices (CC BY 4.0)](https://www.arpa.piemonte.it/note-legali), [Hydrological historical data guide (PDF)](https://www.arpa.piemonte.it/rischi_naturali/document/Guida_alla_lettura_dati_idrologici_-_Banca_Dati_Storica.pdf), [Meteorological historical data guide (PDF)](https://www.arpa.piemonte.it/rischi_naturali/document/Guida_alla_lettura_dati_meteo_-_Banca_Dati_Storica.pdf), [Real-time data guide (PDF)](https://www.arpa.piemonte.it/rischi_naturali/document/Guida_alla_lettura_dei_dati_dati_in_tempo_reale.pdf), [Portate al colmo (FLORA/RESBA)](https://www.arpa.piemonte.it/dato/portate-al-colmo) |
+
+Retrieve the validated 2020 daily mean discharge record at station `PIE-001058-900`,
+Carignano on the Po:
+
+```python
+import rivretrieve as rr
+
+selection = rr.find(
+    provider=&#34;it_piemonte&#34;,
+    station=&#34;PIE-001058-900&#34;,
+    quantity=&#34;discharge&#34;,
+    variant=&#34;discharge_daily_mean&#34;,
+)
+
+result = rr.fetch(selection, start=&#34;2020-01-01&#34;, end=&#34;2020-12-31&#34;, cache=&#34;bypass&#34;)
+
+preview = result.data.select(&#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;).head(3)
+print(preview.write_csv(), end=&#34;&#34;)
+
+print(result.data.height)
+print(result.issues)
+print(rr.series(result, annotations=True)[&#34;validation_status&#34;].to_list())
+```
+
+Output:
+
+```text
+time,time_zone,value,unit
+2020-01-01T00:00:00.000000,unknown,82.254,m3/s
+2020-01-02T00:00:00.000000,unknown,80.138,m3/s
+2020-01-03T00:00:00.000000,unknown,78.849,m3/s
+366
+()
+[&#39;manually_validated_annual_archive&#39;]
+```
+
+The request returns 366 validated daily mean discharges in `m3/s` across leap year
+2020, with `time_zone=&#34;unknown&#34;` because Arpa Piemonte&#39;s hydrological reading guide
+does not state the UTC or local-time boundary of daily hydrological records (see
+[Time, vertical reference, and availability limits](#time-vertical-reference-and-availability-limits)).
+`rr.series(result, annotations=True)` exposes `validation_status`, `source_endpoint`,
+`source_parameter`, `diversion_role`, `station_code`, `gauge_zero_m`,
+`has_datum_shift_note`, and `weir_backwater_note` from `it_piemonte.series`. The
+empty tuple `()` in `result.issues` indicates no transport, parsing, or gap issues.
+Attribution is required whenever using Arpa Piemonte data; see
+[Terms and citation](#terms-and-citation).
+
+`cache=&#34;bypass&#34;`, the default for live `rr.fetch` calls, requests Arpa Piemonte
+directly without reading or writing a local cache. Passing `cache=&#34;reuse&#34;` stores
+downloaded historical intervals locally so repeated queries within the cached span
+avoid re-downloading; for rolling real-time stage, RivRetrieve records
+observation-level coverage and keeps times outside the snapshot unresolved. Pass
+`cache=&#34;refresh&#34;` to fetch cached intervals again. This output was checked against a
+live call on 2026-12-18. See [Usage](../usage.md) for selection options and result
+handling.
+
+## Who measures, and who publishes
+
+**Arpa Piemonte** (*Agenzia Regionale per la Protezione Ambientale del Piemonte*)
+operates the regional hydrometric monitoring network (*Rete idrometrica regionale*)
+and publishes its validated hydrological archive (*Banca Dati Storica*) through the
+MeteoIdro REST API, updated annually in July (currently covering `1995-01-01` through
+`2025-12-31`). Arpa Piemonte also publishes rolling hourly telemetry GeoJSON files
+under `rischi_naturali/data/tr/` and the historical **FLORA/RESBA** annual maximum
+instantaneous flood peak table (`Portate_al_colmo`, `1926` to `2022`) on its
+Geoportale.
+
+No API key or registration is required. RivRetrieve filters the packaged catalogue
+offline and fetches observations on demand across Arpa Piemonte&#39;s three upstream
+services (`it_piemonte.meteoidro`, `it_piemonte.rischi_naturali`, and
+`it_piemonte.webgis_flora`). Inspect effective request settings offline with
+`rr.policy(&#34;it_piemonte&#34;)` (see [Request policies](../request-policies.md)):
+
+```python
+station = rr.find(provider=&#34;it_piemonte&#34;, station=&#34;PIE-001058-900&#34;)
+series_table = rr.series(station)
+station_info = rr.metadata(station)
+request_policy = rr.policy(&#34;it_piemonte&#34;)
+```
+
+Note that `utility.arpa.piemonte.it/robots.txt` sets `Disallow: /` alongside an
+`X-Robots-Tag: noindex` header, while Arpa Piemonte&#39;s official
+[Open Data page](https://www.arpa.piemonte.it/scheda-informativa/open-data)
+publishes the MeteoIdro API as free and machine-to-machine readable and links
+directly to its Swagger documentation.
+
+The packaged `it_piemonte` catalogue contains **144 stations** (`EPSG:4326`, 1,334
+selectable series) keyed by Arpa Piemonte&#39;s canonical `PIE-NNNNNN-NNN` measurement
+point identifier (`id_punto_misura`):
+
+- **141 MeteoIdro measurement points** (`punti_misura_idro`), retained as published:
+  - **4 lake-level gauges** (`IDRO` stage only, no discharge or drainage area):
+    `PIE-001050-900` (Candia Lago), `PIE-001196-900` (Piverone Lago),
+    `PIE-003110-900` (Omegna Lago d&#39;Orta), and `PIE-003156-900` (Pallanza Lago
+    Maggiore).
+  - **8 historical precursor stations** (`6` labelled `Q.A.` and `2` labelled `FINO`,
+    such as `PIE-001058-700` Carignano Po `1995` to `1995` alongside
+    `PIE-001058-900`), kept separate from their successor stations so relocated or
+    re-datummed series are never merged silently.
+  - **5 cross-border Po-basin gauges** published directly by Arpa Piemonte in Liguria
+    and Lombardy: `PIE-009040-900` (SV), `PIE-009048-900` (SV), `PIE-010027-900` (GE),
+    `PIE-010061-900` (GE), and `PIE-018107-700` (PV).
+- **2 real-time-only gauges** present in `rischi_naturali/data/tr/sensors.geojson`
+  with an active `idro` sensor and absent from `punti_misura_idro`:
+  `PIE-001292-900` (Venaria Ceronda) and `PIE-005005-902` (Asti Versa).
+- **1 FLORA-only gauge** present in `Portate_al_colmo/MapServer/0` and absent from
+  both MeteoIdro and the real-time sensor file: `PIE-006037-700` (Orba a
+  Casalcermelli, `1997` to `2021`, `discharge_annual_peak` only).
+- **Shared `codice_stazione` warning:** Arpa Piemonte assigns the same short
+  `codice_stazione` (`&#34;413&#34;`) to two distinct measurement points (`PIE-002016-900`
+  and `PIE-002016-901`). Always select stations by their unique `PIE-NNNNNN-NNN`
+  `station_id`.
+
+## What you can retrieve
+
+Arpa Piemonte publishes hydrological observations across four upstream routes
+(`1,334` selectable series across `25` variants):
+
+1. **Validated daily archive (`dati_giornalieri_idro`, `1995-01-01` to `2025-12-31`):**
+   Daily river or lake stage (`141` stations), daily mean river discharge (`135`
+   stations), and paired irrigation-diversion columns (`7` stations each). The server
+   enforces a fixed page size of 366 rows and ignores `page_size` and `limit` query
+   parameters. Co-requested daily products for the same station share one HTTP
+   request per window.
+2. **Rolling hourly real-time stage (`rischi_naturali/data/tr/idro/{id9}.geojson`):**
+   Automatically validated hourly instantaneous stage for `115` stations (`113`
+   MeteoIdro stations plus the `2` real-time-only stations), keeping roughly the
+   latest 7 days at the top of each UTC hour and refreshed every 15 minutes. Five
+   stations listed in `sensors.geojson` are absent from the summary file
+   `idro/sensors.json` (`PIE-001032-901`, `PIE-002108-700`, `PIE-004003-900`,
+   `PIE-004213-900`, `PIE-010027-900`); their individual `.geojson` files remain
+   reachable, though some hold older stale snapshots (for example `PIE-001032-901`
+   ended `2026-07-06T12:00Z` on 2026-12-18).
+3. **Validated monthly and annual discharge summaries (`dati_mensili_idro`, `1995` to `2025`):**
+   Monthly (`P1M`) and calendar-year (`P1Y`, from `val_anno`) mean (`QMED`, code `53`),
+   maximum (`QMAX`, code `31`), and minimum (`QMIN`, code `72`) of daily mean
+   discharge in `m3/s`. RivRetrieve exposes `PORTATA`, `PORT_FIU`, and `PORT_NAT` as
+   separate variants and requests one station per call so responses stay within a
+   single 366-row page (unfiltered pagination on `dati_mensili_idro` omits stable
+   ordering on the server and can drop rows). Co-requested monthly and annual
+   variants for the same station share one HTTP request.
+4. **Annual maximum instantaneous flood peaks (`Portate_al_colmo/MapServer/2`, `1926` to `2022`):**
+   Published FLORA/RESBA `q_colmo` peak discharges in `m3/s` for `87` stations
+   (for example back to `1926` at `PIE-002025-900` Sesia a Campertogno and
+   `PIE-006105-700` Tanaro a Montecastello). The ArcGIS service caps responses at
+   2,000 records per page. Note that `q_colmo` is an instantaneous flood peak and
+   differs from `discharge_annual_max` (`QMAX` `val_anno`), which is the maximum of
+   daily means (at Carignano `PIE-001058-900` in 2020, `discharge_annual_peak` is
+   `680.0 m3/s` while `discharge_annual_max` is `503.0 m3/s` and the maximum daily
+   mean is `502.944 m3/s`).
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `discharge_daily_mean` (`dati_giornalieri_idro:portatamedia`, `135` stations) | `P1D` | Mean | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_canal_daily_mean` (`dati_giornalieri_idro:portatamedia1`, `7` stations) | `P1D` | Mean | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_natural_daily_mean` (`dati_giornalieri_idro:portatamediat`, `7` stations) | `P1D` | Mean | `M**3/S` | `m3/s` |
+| `stage` | `stage_daily` (`dati_giornalieri_idro:livellomedio`, `141` stations) | `P1D` | Unknown | `M` | `m` |
+| `stage` | `stage_canal_daily` (`dati_giornalieri_idro:livellomedio1`, `7` stations) | `P1D` | Unknown | `M` | `m` |
+| `stage` | `stage_hourly_realtime` (`rischi_naturali/data/tr/idro`, `115` stations) | `PT1H` | Instantaneous | `M` | `m` |
+| `discharge` | `discharge_monthly_mean` (`dati_mensili_idro:PORTATA:53:month`, `131` stations) | `P1M` | Mean | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_monthly_max` (`dati_mensili_idro:PORTATA:31:month`, `131` stations) | `P1M` | Max | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_monthly_min` (`dati_mensili_idro:PORTATA:72:month`, `131` stations) | `P1M` | Min | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_river_monthly_mean` (`dati_mensili_idro:PORT_FIU:53:month`, `4` stations) | `P1M` | Mean | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_river_monthly_max` (`dati_mensili_idro:PORT_FIU:31:month`, `4` stations) | `P1M` | Max | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_river_monthly_min` (`dati_mensili_idro:PORT_FIU:72:month`, `4` stations) | `P1M` | Min | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_natural_monthly_mean` (`dati_mensili_idro:PORT_NAT:53:month`, `7` stations) | `P1M` | Mean | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_natural_monthly_max` (`dati_mensili_idro:PORT_NAT:31:month`, `7` stations) | `P1M` | Max | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_natural_monthly_min` (`dati_mensili_idro:PORT_NAT:72:month`, `7` stations) | `P1M` | Min | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_annual_mean` (`dati_mensili_idro:PORTATA:53:val_anno`, `126` stations) | `P1Y` | Mean | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_annual_max` (`dati_mensili_idro:PORTATA:31:val_anno`, `126` stations) | `P1Y` | Max | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_annual_min` (`dati_mensili_idro:PORTATA:72:val_anno`, `126` stations) | `P1Y` | Min | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_river_annual_mean` (`dati_mensili_idro:PORT_FIU:53:val_anno`, `4` stations) | `P1Y` | Mean | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_river_annual_max` (`dati_mensili_idro:PORT_FIU:31:val_anno`, `4` stations) | `P1Y` | Max | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_river_annual_min` (`dati_mensili_idro:PORT_FIU:72:val_anno`, `4` stations) | `P1Y` | Min | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_natural_annual_mean` (`dati_mensili_idro:PORT_NAT:53:val_anno`, `6` stations) | `P1Y` | Mean | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_natural_annual_max` (`dati_mensili_idro:PORT_NAT:31:val_anno`, `7` stations) | `P1Y` | Max | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_natural_annual_min` (`dati_mensili_idro:PORT_NAT:72:val_anno`, `6` stations) | `P1Y` | Min | `M**3/S` | `m3/s` |
+| `discharge` | `discharge_annual_peak` (`Portate_al_colmo/MapServer/2:q_colmo`, `87` stations) | `P1Y` | Max | `M**3/S` | `m3/s` |
+
+### Irrigation-diversion stations and `PORT_FIU`
+
+At seven measurement points paired with an irrigation-diversion canal
+(`PIE-001066-900` Spineto Orco, `PIE-002016-901` Borgosesia Sesia,
+`PIE-004197-900` Rossana Varaita, `PIE-006012-700` Basaluzzo Orba,
+`PIE-006043-700` Cassine Bormida Q.A., `PIE-006043-900` Cassine Bormida, and
+`PIE-018107-700` Palestro Sesia), Arpa Piemonte publishes up to three daily discharge
+columns (`portatamedia` in-channel net of the canal withdrawal, `portatamedia1`
+diversion canal, and `portatamediat` reconstructed natural sum of river plus canal)
+and two daily stage columns (`livellomedio` and `livellomedio1`). All distinct
+columns are exposed as separate variants, and the `diversion_role` series annotation
+identifies each series as `river_net_of_diversion`, `diversion_canal`,
+`natural_reconstructed_sum`, or `standard`.
+
+On `dati_mensili_idro`, four non-diversion stations (`PIE-004082-700`,
+`PIE-004179-700`, `PIE-005005-900`, and `PIE-006039-901`) publish monthly and annual
+summaries under `PORT_FIU` (`discharge_river_*`) starting in 2020 or 2023 in place of
+`PORTATA`. RivRetrieve keeps `PORTATA`, `PORT_FIU`, and `PORT_NAT` as separate
+variants.
+
+### Excluded upstream quantities and fields
+
+- **Area-normalized runoff and rainfall in `dati_mensili_idro`:** `DEFLUS` and
+  `DEFLUS_T` (runoff depth, `mm`), `PORT_S` and `PORT_ST` (specific discharge,
+  `l/(s km2)`), `AFF_MET` (basin rainfall, `mm`), and `COEF_D` and `COEF_D_T`
+  (runoff coefficient, dimensionless) exist in the upstream API and are outside
+  RivRetrieve&#39;s scope.
+- **Unpopulated groundwater column:** `livfreamedio` appears in the daily response
+  schema and contains `null` in all inspected witnesses; it is not exposed.
+- **Flow-duration curves and rating curves:** `durate_idrologiche` and
+  `scale_deflusso` are outside RivRetrieve&#39;s time-series scope.
+- **Published `null` values vs absent rows:** MeteoIdro rows frequently carry `null`
+  in one column while another column is populated. RivRetrieve preserves published
+  `null` values as `null` rows distinct from absent dates and failed requests.
+
+## Source annotations
+
+RivRetrieve preserves Arpa Piemonte&#39;s quality strings, validation regimes, and
+station-level notes through four declared annotation schemas without altering
+`result.data`:
+
+- **Daily observation annotations (`it_piemonte.daily_observations`):**
+  - `source_class` (`String`): Verbatim `lclasse` (3 characters) or `pclasse`
+    (4 characters) string. The companion meteorological reading guide documents the
+    leading validation letter (`A` automatic, `M` manual) and positional characters
+    `0` (recorded OK), `*` (recorded uncertain), `Z` (calculated OK), `Y`
+    (calculated uncertain), and `X` (not processable). Additional characters observed
+    in hydrological records (`E`, `A` in a value slot, `N`, and lowercase `x`) are
+    not documented in the hydrological guide and are preserved verbatim without
+    interpretation or ranking.
+  - `validation_level` (`String`): Leading validation character (`A` or `M`).
+  - `value_flag` (`String`): Single positional character for the column&#39;s slot
+    (`lclasse[1]` for `livellomedio`, `lclasse[2]` for `livellomedio1`, `pclasse[1]`
+    for `portatamedia`, `pclasse[2]` for `portatamedia1`, `pclasse[3]` for
+    `portatamediat`).
+  - `reconstructed_without_stage` (`Boolean`): For `discharge_daily_mean`
+    (`portatamedia`), `True` when discharge is non-null while `livellomedio` is
+    `null` (footnote `*` of the hydrological reading guide notes that such values
+    are reconstructed or estimated from a water balance). `False` when both are
+    present; `null` when discharge is `null` or for other variants.
+- **Real-time observation annotations (`it_piemonte.realtime_observations`):**
+  `valid_type` (`String`, for example `&#34;OK&#34;`) and `flag_type` (`String`, for example
+  `&#34;0&#34;`), preserved verbatim.
+- **FLORA observation annotations (`it_piemonte.flora_observations`):**
+  `return_period_years` (`Float64`), preserving `t_ritorno` verbatim.
+- **Series annotations (`it_piemonte.series`):** `validation_status`,
+  `source_endpoint`, `source_parameter`, `diversion_role`, `station_code`,
+  `gauge_zero_m` (`Float64`, from live `zero_hydrometric` when present on real-time
+  responses, otherwise the latest `stazione_idrologica` era),
+  `has_datum_shift_note` (`Boolean`, `True` for `27` stations with multi-era
+  `zero_idrometrico` changes or a `sensore_idro` note mentioning `zero`), and
+  `weir_backwater_note` (`String`, populated for `4` stations affected by a
+  downstream movable weir: `PIE-004179-700`, `PIE-005005-900`, `PIE-006003-901`,
+  and `PIE-006039-901`).
+
+## Time, vertical reference, and availability limits
+
+- **Time zones and day boundaries:**
+  - `stage_hourly_realtime` is published in UTC (`+00:00`) at the top of each hour.
+  - Daily (`P1D`), monthly (`P1M`), and annual (`P1Y`) MeteoIdro series and FLORA
+    annual peaks are labelled at `00:00:00` with `time_zone=&#34;unknown&#34;` and
+    `day_definition=&#34;unknown&#34;` because the hydrological guide does not specify the
+    UTC offset or daily aggregation boundary.
+- **Daily stage statistic is unestablished:** Although the API columns are named
+  `livellomedio` and `livellomedio1`, the hydrological reading guide omits the word
+  `medio` for hydrological stage. RivRetrieve therefore leaves `statistic` as
+  `Unknown` (`None`) on `stage_daily` and `stage_canal_daily` and does not match
+  them to `statistic=&#34;mean&#34;` filters.
+- **Calendar-year label and clipping for `P1Y` products:** Monthly series are
+  labelled `YYYY-MM-01T00:00:00` and annual series (including `discharge_annual_peak`)
+  are labelled `YYYY-01-01T00:00:00`. For FLORA, `YYYY-01-01` identifies the
+  calendar year of the flood peak, and is not the date on which the peak occurred.
+  Because `P1Y` products clip against `YYYY-01-01T00:00:00`, pass `start=&#34;YYYY-01-01&#34;`
+  to include year `YYYY` in `rr.fetch`.
+- **Stage vertical reference and datum shifts:** Stage products are referenced to
+  local `zero_idrometrico` (`vertical_reference=&#34;gauge_zero&#34;`), with `vertical_datum`
+  unset. Check `has_datum_shift_note` before treating `gauge_zero_m` as constant over
+  multi-year records. At two stations (`PIE-002105-900` and `PIE-004185-900`), the
+  live real-time `zero_hydrometric` differs numerically from the latest archived
+  `stazione_idrologica` `zero_idrometrico`.
+- **Annual archive update lag and active-station filter:** MeteoIdro historical data
+  is updated once per year in July, and ten active real-time stations end earlier
+  than `2025-12-31` in the historical archive (including `PIE-001139-901`, ending
+  `2008-12-31`, and three Liguria stations ending `2024-12-31`).
+- **Drainage area and metadata gaps:** `rr.metadata(...)` populates core
+  `drainage_area_km2` for `137` of `144` stations (`6` MeteoIdro stations omit
+  it, including the `4` lakes, `PIE-001032-901`, and `PIE-001309-900`, plus the
+  FLORA-only station `PIE-006037-700`). For `PIE-004233-901` (Andonno Gesso),
+  whose 2025 era omits `superficie_bacino`, RivRetrieve retains `213.0 km2` from
+  the prior published era. For `PIE-006037-700`, `water_body_name` and
+  `elevation_m` remain `null` because the FLORA table publishes only the
+  combined label `&#34;Orba a Casalcermelli&#34;`. Passing `extra=True` exposes the
+  verbatim native columns across `meteoidro`, `rischi_naturali`, and `flora`
+  together with `source_scopes` (qualifying the colliding `comune` column as
+  `meteoidro.comune` and `flora.comune`).
+
+## Terms and citation
+
+Arpa Piemonte releases its open data under
+**Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)**
+([arpa.piemonte.it/note-legali](https://www.arpa.piemonte.it/note-legali),
+[creativecommons.org/licenses/by/4.0/deed.it](https://creativecommons.org/licenses/by/4.0/deed.it)).
+Both `rr.describe(&#34;it_piemonte&#34;)` and `result.provenance` expose the verbatim
+licence and citation string (`Fonte: Arpa Piemonte - www.arpa.piemonte.it`). The
+FLORA/RESBA `Portate_al_colmo` dataset on the Geoportale is also published under
+CC BY 4.0 (with sui generis database rights waived where applicable; licence PDF:
+[licenzaCCBY4.0_Geoportale_Arpa_Piemonte.pdf](https://webgis.arpa.piemonte.it/w-metadoc/_Licenze/licenzaCCBY4.0_Geoportale_Arpa_Piemonte.pdf))
+and specifies the Geoportale attribution `Arpa Piemonte - Geoportale`.
+
+Suggested citation (for MeteoIdro and real-time data):
+
+&gt; Fonte: Arpa Piemonte - www.arpa.piemonte.it (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.it).
+
+Suggested citation (when using FLORA/RESBA `discharge_annual_peak`):
+
+&gt; Arpa Piemonte - Geoportale, Portate al colmo (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.it).
+
+## Sources
+
+Publisher portals, APIs, guides, and legal terms checked on 2026-12-18:
+
+- [Arpa Piemonte Open Data](https://www.arpa.piemonte.it/scheda-informativa/open-data)
+  and [MeteoIdro API documentation](https://utility.arpa.piemonte.it/docs/)
+  (`https://utility.arpa.piemonte.it/meteoidro/`): measurement points, station eras,
+  sensors, daily observations, and monthly/annual discharge summaries.
+- [Arpa Piemonte Rischi Naturali real-time GeoJSON](https://www.arpa.piemonte.it/rischi_naturali/data/tr/sensors.geojson):
+  station registry (`sensors.geojson`) and rolling hourly hydrometric feeds
+  (`idro/{id9}.geojson`).
+- [Portate al colmo (FLORA/RESBA)](https://www.arpa.piemonte.it/dato/portate-al-colmo)
+  and Geoportale ArcGIS MapServer
+  (`https://webgis.arpa.piemonte.it/server/rest/services/meteorologia_clima/Portate_al_colmo/MapServer`):
+  annual maximum instantaneous flood peak catalogue (`1926` to `2022`).
+- [Legal notices](https://www.arpa.piemonte.it/note-legali),
+  [Geoportale CC BY 4.0 licence PDF](https://webgis.arpa.piemonte.it/w-metadoc/_Licenze/licenzaCCBY4.0_Geoportale_Arpa_Piemonte.pdf),
+  and [CC BY 4.0 deed](https://creativecommons.org/licenses/by/4.0/deed.it).
+- Official reading guides:
+  [Hydrological historical data guide (PDF)](https://www.arpa.piemonte.it/rischi_naturali/document/Guida_alla_lettura_dati_idrologici_-_Banca_Dati_Storica.pdf),
+  [Meteorological historical data guide (PDF)](https://www.arpa.piemonte.it/rischi_naturali/document/Guida_alla_lettura_dati_meteo_-_Banca_Dati_Storica.pdf),
+  and [Real-time data guide (PDF)](https://www.arpa.piemonte.it/rischi_naturali/document/Guida_alla_lettura_dei_dati_dati_in_tempo_reale.pdf).
+
+The station count (`144`) and variant count (`25`) describe the packaged catalogue
+snapshot (`2026-12-18`). Live example outputs were checked on `2026-12-18`. A
+successful example retrieval does not guarantee continuous coverage across other
+dates, stations, or series. The
+[private verification archive](https://github.com/RivRetrieve/verification-evidence#readme)
+retains the captured inputs and verification commands.
+</textarea>
+
+<h1 id="italy-piedmont-arpa-piemonte-meteoidro">Italy (Piedmont): ARPA Piemonte MeteoIdro</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>it_piemonte</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Italy (Piedmont)</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>Arpa Piemonte (Agenzia Regionale per la Protezione Ambientale del Piemonte), Turin</td>
+</tr>
+<tr>
+<td>Read from</td>
+<td>MeteoIdro REST API (<code>utility.arpa.piemonte.it/meteoidro/</code>), Rischi Naturali rolling hourly GeoJSON (<code>www.arpa.piemonte.it/rischi_naturali/data/tr/idro/</code>), and Geoportale FLORA/RESBA ArcGIS MapServer (<code>webgis.arpa.piemonte.it/.../Portate_al_colmo/MapServer</code>)</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Discharge, stage</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>144 stations (1,334 selectable series): 141 MeteoIdro measurement points, 2 real-time-only gauges, and 1 FLORA-only gauge. Availability depends on station, quantity, variant, and period</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name, water-body name, elevation, drainage area (137 of 144 stations), and verbatim multi-scope registry attributes (<code>meteoidro</code>, <code>rischi_naturali</code>, <code>flora</code>) plus <code>source_scopes</code> in <code>extra=True</code>. See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>No published numeric rate limit (separate pacing across <code>meteoidro</code>, <code>rischi_naturali</code>, and <code>webgis_flora</code>). Inspect with <code>rr.policy("it_piemonte")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
+<td>Licence stated by Arpa Piemonte</td>
+<td>Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0); mandatory attribution (<code>Fonte: Arpa Piemonte - www.arpa.piemonte.it</code>, and <code>Arpa Piemonte - Geoportale</code> for FLORA)</td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://www.arpa.piemonte.it/scheda-informativa/open-data">Arpa Piemonte Open Data</a>, <a href="https://utility.arpa.piemonte.it/docs/">MeteoIdro API documentation</a>, <a href="https://www.arpa.piemonte.it/note-legali">Legal notices (CC BY 4.0)</a>, <a href="https://www.arpa.piemonte.it/rischi_naturali/document/Guida_alla_lettura_dati_idrologici_-_Banca_Dati_Storica.pdf">Hydrological historical data guide (PDF)</a>, <a href="https://www.arpa.piemonte.it/rischi_naturali/document/Guida_alla_lettura_dati_meteo_-_Banca_Dati_Storica.pdf">Meteorological historical data guide (PDF)</a>, <a href="https://www.arpa.piemonte.it/rischi_naturali/document/Guida_alla_lettura_dei_dati_dati_in_tempo_reale.pdf">Real-time data guide (PDF)</a>, <a href="https://www.arpa.piemonte.it/dato/portate-al-colmo">Portate al colmo (FLORA/RESBA)</a></td>
+</tr>
+</tbody>
+</table>
+<p>Retrieve the validated 2020 daily mean discharge record at station <code>PIE-001058-900</code>,
+Carignano on the Po:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;it_piemonte&quot;</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;PIE-001058-900&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;discharge_daily_mean&quot;</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2020-01-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2020-12-31&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="s2">&quot;validation_status&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">to_list</span><span class="p">())</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>time,time_zone,value,unit
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2020-01-01T00:00:00.000000,unknown,82.254,m3/s
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2020-01-02T00:00:00.000000,unknown,80.138,m3/s
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2020-01-03T00:00:00.000000,unknown,78.849,m3/s
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>366
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>()
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>[&#39;manually_validated_annual_archive&#39;]
+</span></code></pre></div>
+<p>The request returns 366 validated daily mean discharges in <code>m3/s</code> across leap year
+2020, with <code>time_zone="unknown"</code> because Arpa Piemonte's hydrological reading guide
+does not state the UTC or local-time boundary of daily hydrological records (see
+<a href="#time-vertical-reference-and-availability-limits">Time, vertical reference, and availability limits</a>).
+<code>rr.series(result, annotations=True)</code> exposes <code>validation_status</code>, <code>source_endpoint</code>,
+<code>source_parameter</code>, <code>diversion_role</code>, <code>station_code</code>, <code>gauge_zero_m</code>,
+<code>has_datum_shift_note</code>, and <code>weir_backwater_note</code> from <code>it_piemonte.series</code>. The
+empty tuple <code>()</code> in <code>result.issues</code> indicates no transport, parsing, or gap issues.
+Attribution is required whenever using Arpa Piemonte data; see
+<a href="#terms-and-citation">Terms and citation</a>.</p>
+<p><code>cache="bypass"</code>, the default for live <code>rr.fetch</code> calls, requests Arpa Piemonte
+directly without reading or writing a local cache. Passing <code>cache="reuse"</code> stores
+downloaded historical intervals locally so repeated queries within the cached span
+avoid re-downloading; for rolling real-time stage, RivRetrieve records
+observation-level coverage and keeps times outside the snapshot unresolved. Pass
+<code>cache="refresh"</code> to fetch cached intervals again. This output was checked against a
+live call on 2026-12-18. See <a href="../../usage/">Usage</a> for selection options and result
+handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p><strong>Arpa Piemonte</strong> (<em>Agenzia Regionale per la Protezione Ambientale del Piemonte</em>)
+operates the regional hydrometric monitoring network (<em>Rete idrometrica regionale</em>)
+and publishes its validated hydrological archive (<em>Banca Dati Storica</em>) through the
+MeteoIdro REST API, updated annually in July (currently covering <code>1995-01-01</code> through
+<code>2025-12-31</code>). Arpa Piemonte also publishes rolling hourly telemetry GeoJSON files
+under <code>rischi_naturali/data/tr/</code> and the historical <strong>FLORA/RESBA</strong> annual maximum
+instantaneous flood peak table (<code>Portate_al_colmo</code>, <code>1926</code> to <code>2022</code>) on its
+Geoportale.</p>
+<p>No API key or registration is required. RivRetrieve filters the packaged catalogue
+offline and fetches observations on demand across Arpa Piemonte's three upstream
+services (<code>it_piemonte.meteoidro</code>, <code>it_piemonte.rischi_naturali</code>, and
+<code>it_piemonte.webgis_flora</code>). Inspect effective request settings offline with
+<code>rr.policy("it_piemonte")</code> (see <a href="../../request-policies/">Request policies</a>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">station</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">&quot;it_piemonte&quot;</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="s2">&quot;PIE-001058-900&quot;</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">series_table</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">station</span><span class="p">)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">station_info</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">metadata</span><span class="p">(</span><span class="n">station</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">request_policy</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">policy</span><span class="p">(</span><span class="s2">&quot;it_piemonte&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Note that <code>utility.arpa.piemonte.it/robots.txt</code> sets <code>Disallow: /</code> alongside an
+<code>X-Robots-Tag: noindex</code> header, while Arpa Piemonte's official
+<a href="https://www.arpa.piemonte.it/scheda-informativa/open-data">Open Data page</a>
+publishes the MeteoIdro API as free and machine-to-machine readable and links
+directly to its Swagger documentation.</p>
+<p>The packaged <code>it_piemonte</code> catalogue contains <strong>144 stations</strong> (<code>EPSG:4326</code>, 1,334
+selectable series) keyed by Arpa Piemonte's canonical <code>PIE-NNNNNN-NNN</code> measurement
+point identifier (<code>id_punto_misura</code>):</p>
+<ul>
+<li><strong>141 MeteoIdro measurement points</strong> (<code>punti_misura_idro</code>), retained as published:</li>
+<li><strong>4 lake-level gauges</strong> (<code>IDRO</code> stage only, no discharge or drainage area):
+    <code>PIE-001050-900</code> (Candia Lago), <code>PIE-001196-900</code> (Piverone Lago),
+    <code>PIE-003110-900</code> (Omegna Lago d'Orta), and <code>PIE-003156-900</code> (Pallanza Lago
+    Maggiore).</li>
+<li><strong>8 historical precursor stations</strong> (<code>6</code> labelled <code>Q.A.</code> and <code>2</code> labelled <code>FINO</code>,
+    such as <code>PIE-001058-700</code> Carignano Po <code>1995</code> to <code>1995</code> alongside
+    <code>PIE-001058-900</code>), kept separate from their successor stations so relocated or
+    re-datummed series are never merged silently.</li>
+<li><strong>5 cross-border Po-basin gauges</strong> published directly by Arpa Piemonte in Liguria
+    and Lombardy: <code>PIE-009040-900</code> (SV), <code>PIE-009048-900</code> (SV), <code>PIE-010027-900</code> (GE),
+    <code>PIE-010061-900</code> (GE), and <code>PIE-018107-700</code> (PV).</li>
+<li><strong>2 real-time-only gauges</strong> present in <code>rischi_naturali/data/tr/sensors.geojson</code>
+  with an active <code>idro</code> sensor and absent from <code>punti_misura_idro</code>:
+  <code>PIE-001292-900</code> (Venaria Ceronda) and <code>PIE-005005-902</code> (Asti Versa).</li>
+<li><strong>1 FLORA-only gauge</strong> present in <code>Portate_al_colmo/MapServer/0</code> and absent from
+  both MeteoIdro and the real-time sensor file: <code>PIE-006037-700</code> (Orba a
+  Casalcermelli, <code>1997</code> to <code>2021</code>, <code>discharge_annual_peak</code> only).</li>
+<li><strong>Shared <code>codice_stazione</code> warning:</strong> Arpa Piemonte assigns the same short
+  <code>codice_stazione</code> (<code>"413"</code>) to two distinct measurement points (<code>PIE-002016-900</code>
+  and <code>PIE-002016-901</code>). Always select stations by their unique <code>PIE-NNNNNN-NNN</code>
+  <code>station_id</code>.</li>
+</ul>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<p>Arpa Piemonte publishes hydrological observations across four upstream routes
+(<code>1,334</code> selectable series across <code>25</code> variants):</p>
+<ol>
+<li><strong>Validated daily archive (<code>dati_giornalieri_idro</code>, <code>1995-01-01</code> to <code>2025-12-31</code>):</strong>
+   Daily river or lake stage (<code>141</code> stations), daily mean river discharge (<code>135</code>
+   stations), and paired irrigation-diversion columns (<code>7</code> stations each). The server
+   enforces a fixed page size of 366 rows and ignores <code>page_size</code> and <code>limit</code> query
+   parameters. Co-requested daily products for the same station share one HTTP
+   request per window.</li>
+<li><strong>Rolling hourly real-time stage (<code>rischi_naturali/data/tr/idro/{id9}.geojson</code>):</strong>
+   Automatically validated hourly instantaneous stage for <code>115</code> stations (<code>113</code>
+   MeteoIdro stations plus the <code>2</code> real-time-only stations), keeping roughly the
+   latest 7 days at the top of each UTC hour and refreshed every 15 minutes. Five
+   stations listed in <code>sensors.geojson</code> are absent from the summary file
+   <code>idro/sensors.json</code> (<code>PIE-001032-901</code>, <code>PIE-002108-700</code>, <code>PIE-004003-900</code>,
+   <code>PIE-004213-900</code>, <code>PIE-010027-900</code>); their individual <code>.geojson</code> files remain
+   reachable, though some hold older stale snapshots (for example <code>PIE-001032-901</code>
+   ended <code>2026-07-06T12:00Z</code> on 2026-12-18).</li>
+<li><strong>Validated monthly and annual discharge summaries (<code>dati_mensili_idro</code>, <code>1995</code> to <code>2025</code>):</strong>
+   Monthly (<code>P1M</code>) and calendar-year (<code>P1Y</code>, from <code>val_anno</code>) mean (<code>QMED</code>, code <code>53</code>),
+   maximum (<code>QMAX</code>, code <code>31</code>), and minimum (<code>QMIN</code>, code <code>72</code>) of daily mean
+   discharge in <code>m3/s</code>. RivRetrieve exposes <code>PORTATA</code>, <code>PORT_FIU</code>, and <code>PORT_NAT</code> as
+   separate variants and requests one station per call so responses stay within a
+   single 366-row page (unfiltered pagination on <code>dati_mensili_idro</code> omits stable
+   ordering on the server and can drop rows). Co-requested monthly and annual
+   variants for the same station share one HTTP request.</li>
+<li><strong>Annual maximum instantaneous flood peaks (<code>Portate_al_colmo/MapServer/2</code>, <code>1926</code> to <code>2022</code>):</strong>
+   Published FLORA/RESBA <code>q_colmo</code> peak discharges in <code>m3/s</code> for <code>87</code> stations
+   (for example back to <code>1926</code> at <code>PIE-002025-900</code> Sesia a Campertogno and
+   <code>PIE-006105-700</code> Tanaro a Montecastello). The ArcGIS service caps responses at
+   2,000 records per page. Note that <code>q_colmo</code> is an instantaneous flood peak and
+   differs from <code>discharge_annual_max</code> (<code>QMAX</code> <code>val_anno</code>), which is the maximum of
+   daily means (at Carignano <code>PIE-001058-900</code> in 2020, <code>discharge_annual_peak</code> is
+   <code>680.0 m3/s</code> while <code>discharge_annual_max</code> is <code>503.0 m3/s</code> and the maximum daily
+   mean is <code>502.944 m3/s</code>).</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_daily_mean</code> (<code>dati_giornalieri_idro:portatamedia</code>, <code>135</code> stations)</td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_canal_daily_mean</code> (<code>dati_giornalieri_idro:portatamedia1</code>, <code>7</code> stations)</td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_natural_daily_mean</code> (<code>dati_giornalieri_idro:portatamediat</code>, <code>7</code> stations)</td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>stage_daily</code> (<code>dati_giornalieri_idro:livellomedio</code>, <code>141</code> stations)</td>
+<td><code>P1D</code></td>
+<td>Unknown</td>
+<td><code>M</code></td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>stage_canal_daily</code> (<code>dati_giornalieri_idro:livellomedio1</code>, <code>7</code> stations)</td>
+<td><code>P1D</code></td>
+<td>Unknown</td>
+<td><code>M</code></td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>stage_hourly_realtime</code> (<code>rischi_naturali/data/tr/idro</code>, <code>115</code> stations)</td>
+<td><code>PT1H</code></td>
+<td>Instantaneous</td>
+<td><code>M</code></td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_monthly_mean</code> (<code>dati_mensili_idro:PORTATA:53:month</code>, <code>131</code> stations)</td>
+<td><code>P1M</code></td>
+<td>Mean</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_monthly_max</code> (<code>dati_mensili_idro:PORTATA:31:month</code>, <code>131</code> stations)</td>
+<td><code>P1M</code></td>
+<td>Max</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_monthly_min</code> (<code>dati_mensili_idro:PORTATA:72:month</code>, <code>131</code> stations)</td>
+<td><code>P1M</code></td>
+<td>Min</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_river_monthly_mean</code> (<code>dati_mensili_idro:PORT_FIU:53:month</code>, <code>4</code> stations)</td>
+<td><code>P1M</code></td>
+<td>Mean</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_river_monthly_max</code> (<code>dati_mensili_idro:PORT_FIU:31:month</code>, <code>4</code> stations)</td>
+<td><code>P1M</code></td>
+<td>Max</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_river_monthly_min</code> (<code>dati_mensili_idro:PORT_FIU:72:month</code>, <code>4</code> stations)</td>
+<td><code>P1M</code></td>
+<td>Min</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_natural_monthly_mean</code> (<code>dati_mensili_idro:PORT_NAT:53:month</code>, <code>7</code> stations)</td>
+<td><code>P1M</code></td>
+<td>Mean</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_natural_monthly_max</code> (<code>dati_mensili_idro:PORT_NAT:31:month</code>, <code>7</code> stations)</td>
+<td><code>P1M</code></td>
+<td>Max</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_natural_monthly_min</code> (<code>dati_mensili_idro:PORT_NAT:72:month</code>, <code>7</code> stations)</td>
+<td><code>P1M</code></td>
+<td>Min</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_annual_mean</code> (<code>dati_mensili_idro:PORTATA:53:val_anno</code>, <code>126</code> stations)</td>
+<td><code>P1Y</code></td>
+<td>Mean</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_annual_max</code> (<code>dati_mensili_idro:PORTATA:31:val_anno</code>, <code>126</code> stations)</td>
+<td><code>P1Y</code></td>
+<td>Max</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_annual_min</code> (<code>dati_mensili_idro:PORTATA:72:val_anno</code>, <code>126</code> stations)</td>
+<td><code>P1Y</code></td>
+<td>Min</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_river_annual_mean</code> (<code>dati_mensili_idro:PORT_FIU:53:val_anno</code>, <code>4</code> stations)</td>
+<td><code>P1Y</code></td>
+<td>Mean</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_river_annual_max</code> (<code>dati_mensili_idro:PORT_FIU:31:val_anno</code>, <code>4</code> stations)</td>
+<td><code>P1Y</code></td>
+<td>Max</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_river_annual_min</code> (<code>dati_mensili_idro:PORT_FIU:72:val_anno</code>, <code>4</code> stations)</td>
+<td><code>P1Y</code></td>
+<td>Min</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_natural_annual_mean</code> (<code>dati_mensili_idro:PORT_NAT:53:val_anno</code>, <code>6</code> stations)</td>
+<td><code>P1Y</code></td>
+<td>Mean</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_natural_annual_max</code> (<code>dati_mensili_idro:PORT_NAT:31:val_anno</code>, <code>7</code> stations)</td>
+<td><code>P1Y</code></td>
+<td>Max</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_natural_annual_min</code> (<code>dati_mensili_idro:PORT_NAT:72:val_anno</code>, <code>6</code> stations)</td>
+<td><code>P1Y</code></td>
+<td>Min</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge_annual_peak</code> (<code>Portate_al_colmo/MapServer/2:q_colmo</code>, <code>87</code> stations)</td>
+<td><code>P1Y</code></td>
+<td>Max</td>
+<td><code>M**3/S</code></td>
+<td><code>m3/s</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="irrigation-diversion-stations-and-port_fiu">Irrigation-diversion stations and <code>PORT_FIU</code></h3>
+<p>At seven measurement points paired with an irrigation-diversion canal
+(<code>PIE-001066-900</code> Spineto Orco, <code>PIE-002016-901</code> Borgosesia Sesia,
+<code>PIE-004197-900</code> Rossana Varaita, <code>PIE-006012-700</code> Basaluzzo Orba,
+<code>PIE-006043-700</code> Cassine Bormida Q.A., <code>PIE-006043-900</code> Cassine Bormida, and
+<code>PIE-018107-700</code> Palestro Sesia), Arpa Piemonte publishes up to three daily discharge
+columns (<code>portatamedia</code> in-channel net of the canal withdrawal, <code>portatamedia1</code>
+diversion canal, and <code>portatamediat</code> reconstructed natural sum of river plus canal)
+and two daily stage columns (<code>livellomedio</code> and <code>livellomedio1</code>). All distinct
+columns are exposed as separate variants, and the <code>diversion_role</code> series annotation
+identifies each series as <code>river_net_of_diversion</code>, <code>diversion_canal</code>,
+<code>natural_reconstructed_sum</code>, or <code>standard</code>.</p>
+<p>On <code>dati_mensili_idro</code>, four non-diversion stations (<code>PIE-004082-700</code>,
+<code>PIE-004179-700</code>, <code>PIE-005005-900</code>, and <code>PIE-006039-901</code>) publish monthly and annual
+summaries under <code>PORT_FIU</code> (<code>discharge_river_*</code>) starting in 2020 or 2023 in place of
+<code>PORTATA</code>. RivRetrieve keeps <code>PORTATA</code>, <code>PORT_FIU</code>, and <code>PORT_NAT</code> as separate
+variants.</p>
+<h3 id="excluded-upstream-quantities-and-fields">Excluded upstream quantities and fields</h3>
+<ul>
+<li><strong>Area-normalized runoff and rainfall in <code>dati_mensili_idro</code>:</strong> <code>DEFLUS</code> and
+  <code>DEFLUS_T</code> (runoff depth, <code>mm</code>), <code>PORT_S</code> and <code>PORT_ST</code> (specific discharge,
+  <code>l/(s km2)</code>), <code>AFF_MET</code> (basin rainfall, <code>mm</code>), and <code>COEF_D</code> and <code>COEF_D_T</code>
+  (runoff coefficient, dimensionless) exist in the upstream API and are outside
+  RivRetrieve's scope.</li>
+<li><strong>Unpopulated groundwater column:</strong> <code>livfreamedio</code> appears in the daily response
+  schema and contains <code>null</code> in all inspected witnesses; it is not exposed.</li>
+<li><strong>Flow-duration curves and rating curves:</strong> <code>durate_idrologiche</code> and
+  <code>scale_deflusso</code> are outside RivRetrieve's time-series scope.</li>
+<li><strong>Published <code>null</code> values vs absent rows:</strong> MeteoIdro rows frequently carry <code>null</code>
+  in one column while another column is populated. RivRetrieve preserves published
+  <code>null</code> values as <code>null</code> rows distinct from absent dates and failed requests.</li>
+</ul>
+<h2 id="source-annotations">Source annotations</h2>
+<p>RivRetrieve preserves Arpa Piemonte's quality strings, validation regimes, and
+station-level notes through four declared annotation schemas without altering
+<code>result.data</code>:</p>
+<ul>
+<li><strong>Daily observation annotations (<code>it_piemonte.daily_observations</code>):</strong></li>
+<li><code>source_class</code> (<code>String</code>): Verbatim <code>lclasse</code> (3 characters) or <code>pclasse</code>
+    (4 characters) string. The companion meteorological reading guide documents the
+    leading validation letter (<code>A</code> automatic, <code>M</code> manual) and positional characters
+    <code>0</code> (recorded OK), <code>*</code> (recorded uncertain), <code>Z</code> (calculated OK), <code>Y</code>
+    (calculated uncertain), and <code>X</code> (not processable). Additional characters observed
+    in hydrological records (<code>E</code>, <code>A</code> in a value slot, <code>N</code>, and lowercase <code>x</code>) are
+    not documented in the hydrological guide and are preserved verbatim without
+    interpretation or ranking.</li>
+<li><code>validation_level</code> (<code>String</code>): Leading validation character (<code>A</code> or <code>M</code>).</li>
+<li><code>value_flag</code> (<code>String</code>): Single positional character for the column's slot
+    (<code>lclasse[1]</code> for <code>livellomedio</code>, <code>lclasse[2]</code> for <code>livellomedio1</code>, <code>pclasse[1]</code>
+    for <code>portatamedia</code>, <code>pclasse[2]</code> for <code>portatamedia1</code>, <code>pclasse[3]</code> for
+    <code>portatamediat</code>).</li>
+<li><code>reconstructed_without_stage</code> (<code>Boolean</code>): For <code>discharge_daily_mean</code>
+    (<code>portatamedia</code>), <code>True</code> when discharge is non-null while <code>livellomedio</code> is
+    <code>null</code> (footnote <code>*</code> of the hydrological reading guide notes that such values
+    are reconstructed or estimated from a water balance). <code>False</code> when both are
+    present; <code>null</code> when discharge is <code>null</code> or for other variants.</li>
+<li><strong>Real-time observation annotations (<code>it_piemonte.realtime_observations</code>):</strong>
+  <code>valid_type</code> (<code>String</code>, for example <code>"OK"</code>) and <code>flag_type</code> (<code>String</code>, for example
+  <code>"0"</code>), preserved verbatim.</li>
+<li><strong>FLORA observation annotations (<code>it_piemonte.flora_observations</code>):</strong>
+  <code>return_period_years</code> (<code>Float64</code>), preserving <code>t_ritorno</code> verbatim.</li>
+<li><strong>Series annotations (<code>it_piemonte.series</code>):</strong> <code>validation_status</code>,
+  <code>source_endpoint</code>, <code>source_parameter</code>, <code>diversion_role</code>, <code>station_code</code>,
+  <code>gauge_zero_m</code> (<code>Float64</code>, from live <code>zero_hydrometric</code> when present on real-time
+  responses, otherwise the latest <code>stazione_idrologica</code> era),
+  <code>has_datum_shift_note</code> (<code>Boolean</code>, <code>True</code> for <code>27</code> stations with multi-era
+  <code>zero_idrometrico</code> changes or a <code>sensore_idro</code> note mentioning <code>zero</code>), and
+  <code>weir_backwater_note</code> (<code>String</code>, populated for <code>4</code> stations affected by a
+  downstream movable weir: <code>PIE-004179-700</code>, <code>PIE-005005-900</code>, <code>PIE-006003-901</code>,
+  and <code>PIE-006039-901</code>).</li>
+</ul>
+<h2 id="time-vertical-reference-and-availability-limits">Time, vertical reference, and availability limits</h2>
+<ul>
+<li><strong>Time zones and day boundaries:</strong></li>
+<li><code>stage_hourly_realtime</code> is published in UTC (<code>+00:00</code>) at the top of each hour.</li>
+<li>Daily (<code>P1D</code>), monthly (<code>P1M</code>), and annual (<code>P1Y</code>) MeteoIdro series and FLORA
+    annual peaks are labelled at <code>00:00:00</code> with <code>time_zone="unknown"</code> and
+    <code>day_definition="unknown"</code> because the hydrological guide does not specify the
+    UTC offset or daily aggregation boundary.</li>
+<li><strong>Daily stage statistic is unestablished:</strong> Although the API columns are named
+  <code>livellomedio</code> and <code>livellomedio1</code>, the hydrological reading guide omits the word
+  <code>medio</code> for hydrological stage. RivRetrieve therefore leaves <code>statistic</code> as
+  <code>Unknown</code> (<code>None</code>) on <code>stage_daily</code> and <code>stage_canal_daily</code> and does not match
+  them to <code>statistic="mean"</code> filters.</li>
+<li><strong>Calendar-year label and clipping for <code>P1Y</code> products:</strong> Monthly series are
+  labelled <code>YYYY-MM-01T00:00:00</code> and annual series (including <code>discharge_annual_peak</code>)
+  are labelled <code>YYYY-01-01T00:00:00</code>. For FLORA, <code>YYYY-01-01</code> identifies the
+  calendar year of the flood peak, and is not the date on which the peak occurred.
+  Because <code>P1Y</code> products clip against <code>YYYY-01-01T00:00:00</code>, pass <code>start="YYYY-01-01"</code>
+  to include year <code>YYYY</code> in <code>rr.fetch</code>.</li>
+<li><strong>Stage vertical reference and datum shifts:</strong> Stage products are referenced to
+  local <code>zero_idrometrico</code> (<code>vertical_reference="gauge_zero"</code>), with <code>vertical_datum</code>
+  unset. Check <code>has_datum_shift_note</code> before treating <code>gauge_zero_m</code> as constant over
+  multi-year records. At two stations (<code>PIE-002105-900</code> and <code>PIE-004185-900</code>), the
+  live real-time <code>zero_hydrometric</code> differs numerically from the latest archived
+  <code>stazione_idrologica</code> <code>zero_idrometrico</code>.</li>
+<li><strong>Annual archive update lag and active-station filter:</strong> MeteoIdro historical data
+  is updated once per year in July, and ten active real-time stations end earlier
+  than <code>2025-12-31</code> in the historical archive (including <code>PIE-001139-901</code>, ending
+  <code>2008-12-31</code>, and three Liguria stations ending <code>2024-12-31</code>).</li>
+<li><strong>Drainage area and metadata gaps:</strong> <code>rr.metadata(...)</code> populates core
+  <code>drainage_area_km2</code> for <code>137</code> of <code>144</code> stations (<code>6</code> MeteoIdro stations omit
+  it, including the <code>4</code> lakes, <code>PIE-001032-901</code>, and <code>PIE-001309-900</code>, plus the
+  FLORA-only station <code>PIE-006037-700</code>). For <code>PIE-004233-901</code> (Andonno Gesso),
+  whose 2025 era omits <code>superficie_bacino</code>, RivRetrieve retains <code>213.0 km2</code> from
+  the prior published era. For <code>PIE-006037-700</code>, <code>water_body_name</code> and
+  <code>elevation_m</code> remain <code>null</code> because the FLORA table publishes only the
+  combined label <code>"Orba a Casalcermelli"</code>. Passing <code>extra=True</code> exposes the
+  verbatim native columns across <code>meteoidro</code>, <code>rischi_naturali</code>, and <code>flora</code>
+  together with <code>source_scopes</code> (qualifying the colliding <code>comune</code> column as
+  <code>meteoidro.comune</code> and <code>flora.comune</code>).</li>
+</ul>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>Arpa Piemonte releases its open data under
+<strong>Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)</strong>
+(<a href="https://www.arpa.piemonte.it/note-legali">arpa.piemonte.it/note-legali</a>,
+<a href="https://creativecommons.org/licenses/by/4.0/deed.it">creativecommons.org/licenses/by/4.0/deed.it</a>).
+Both <code>rr.describe("it_piemonte")</code> and <code>result.provenance</code> expose the verbatim
+licence and citation string (<code>Fonte: Arpa Piemonte - www.arpa.piemonte.it</code>). The
+FLORA/RESBA <code>Portate_al_colmo</code> dataset on the Geoportale is also published under
+CC BY 4.0 (with sui generis database rights waived where applicable; licence PDF:
+<a href="https://webgis.arpa.piemonte.it/w-metadoc/_Licenze/licenzaCCBY4.0_Geoportale_Arpa_Piemonte.pdf">licenzaCCBY4.0_Geoportale_Arpa_Piemonte.pdf</a>)
+and specifies the Geoportale attribution <code>Arpa Piemonte - Geoportale</code>.</p>
+<p>Suggested citation (for MeteoIdro and real-time data):</p>
+<blockquote>
+<p>Fonte: Arpa Piemonte - www.arpa.piemonte.it (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.it).</p>
+</blockquote>
+<p>Suggested citation (when using FLORA/RESBA <code>discharge_annual_peak</code>):</p>
+<blockquote>
+<p>Arpa Piemonte - Geoportale, Portate al colmo (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.it).</p>
+</blockquote>
+<h2 id="sources">Sources</h2>
+<p>Publisher portals, APIs, guides, and legal terms checked on 2026-12-18:</p>
+<ul>
+<li><a href="https://www.arpa.piemonte.it/scheda-informativa/open-data">Arpa Piemonte Open Data</a>
+  and <a href="https://utility.arpa.piemonte.it/docs/">MeteoIdro API documentation</a>
+  (<code>https://utility.arpa.piemonte.it/meteoidro/</code>): measurement points, station eras,
+  sensors, daily observations, and monthly/annual discharge summaries.</li>
+<li><a href="https://www.arpa.piemonte.it/rischi_naturali/data/tr/sensors.geojson">Arpa Piemonte Rischi Naturali real-time GeoJSON</a>:
+  station registry (<code>sensors.geojson</code>) and rolling hourly hydrometric feeds
+  (<code>idro/{id9}.geojson</code>).</li>
+<li><a href="https://www.arpa.piemonte.it/dato/portate-al-colmo">Portate al colmo (FLORA/RESBA)</a>
+  and Geoportale ArcGIS MapServer
+  (<code>https://webgis.arpa.piemonte.it/server/rest/services/meteorologia_clima/Portate_al_colmo/MapServer</code>):
+  annual maximum instantaneous flood peak catalogue (<code>1926</code> to <code>2022</code>).</li>
+<li><a href="https://www.arpa.piemonte.it/note-legali">Legal notices</a>,
+  <a href="https://webgis.arpa.piemonte.it/w-metadoc/_Licenze/licenzaCCBY4.0_Geoportale_Arpa_Piemonte.pdf">Geoportale CC BY 4.0 licence PDF</a>,
+  and <a href="https://creativecommons.org/licenses/by/4.0/deed.it">CC BY 4.0 deed</a>.</li>
+<li>Official reading guides:
+  <a href="https://www.arpa.piemonte.it/rischi_naturali/document/Guida_alla_lettura_dati_idrologici_-_Banca_Dati_Storica.pdf">Hydrological historical data guide (PDF)</a>,
+  <a href="https://www.arpa.piemonte.it/rischi_naturali/document/Guida_alla_lettura_dati_meteo_-_Banca_Dati_Storica.pdf">Meteorological historical data guide (PDF)</a>,
+  and <a href="https://www.arpa.piemonte.it/rischi_naturali/document/Guida_alla_lettura_dei_dati_dati_in_tempo_reale.pdf">Real-time data guide (PDF)</a>.</li>
+</ul>
+<p>The station count (<code>144</code>) and variant count (<code>25</code>) describe the packaged catalogue
+snapshot (<code>2026-12-18</code>). Live example outputs were checked on <code>2026-12-18</code>. A
+successful example retrieval does not guarantee continuous coverage across other
+dates, stations, or series. The
+<a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>
+retains the captured inputs and verification commands.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

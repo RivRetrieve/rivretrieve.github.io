@@ -1,0 +1,3210 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for downloading global river gauge data">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/es_cedex/">
+      
+      
+        <link rel="prev" href="../es_aca/">
+      
+      
+        <link rel="next" href="../se_smhi/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Spain (MITECO & CEDEX) - RivRetrieve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#spain-miteco-and-cedex-anuario-de-aforos" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Spain (MITECO & CEDEX)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ar_ina/" class="md-tabs__link">
+          
+  
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_snih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (SNIH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_bayern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Bavaria, LfU GKD Bayern)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_niwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_rlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../is_imo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceland (IMO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../il_iwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Israel (Water Authority)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_bolzano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (South Tyrol, Bolzano)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_piemonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Piedmont, ARPA Piemonte)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_sir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lv_lvgmc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latvia (LVĢMC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_aca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (Catalonia, ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (MITECO & CEDEX)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (MITECO & CEDEX)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#downloading-the-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downloading the archive
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-values-and-series-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, values, and series annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../se_smhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweden (SMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_ea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (England, Environment Agency)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usgs_nwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#downloading-the-archive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Downloading the archive
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-values-and-series-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, values, and series annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Spain: MITECO and CEDEX Anuario de Aforos
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `es_cedex` |
+| Country | Spain |
+| Published by | Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO) and Centro de Estudios Hidrográficos (CEH) del CEDEX |
+| Quantities | Historical daily mean discharge and daily mean stage |
+| Stations in the catalogue | 1,508 (1,479 with selectable daily series). Availability depends on period |
+| Station metadata | Station name, water-body name, drainage area, and elevation (plus extra attributes). See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None |
+| Request policy | No published numeric rate limit (bulk per-basin CSV archive; `ceh.cedex.es` uses legacy static-RSA TLS handled automatically). Inspect with `rr.policy(&#34;es_cedex&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
+| Access | Explicit 10-basin CEDEX archive download, then local retrieval |
+| Terms | Free reuse with mandatory attribution to MITECO under Ley 37/2007 (RISP); no SPDX licence identifier; informative/provisional data disclaimers and CEH-CEDEX site-wide *Aviso Legal* apply. See [Terms and citation](#terms-and-citation) |
+| Agency documentation | [CEDEX Anuario de Aforos](https://ceh.cedex.es/anuarioaforos/default.asp), [MITECO Sistema de Información del Anuario de Aforos](https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos.html) |
+
+First prepare the national archive. This transfers and compiles all twenty
+per-basin CSV files across the ten published hydrographic demarcations. Allow
+time and disk space for that operation; see
+[Downloading the archive](#downloading-the-archive).
+
+```python
+import rivretrieve as rr
+
+rr.download(&#34;es_cedex&#34;)
+```
+
+Then retrieve one week of published daily mean discharge and daily mean stage
+at station `9002`, Castejón on the Ebro:
+
+```python
+selection = rr.find(
+    provider=&#34;es_cedex&#34;,
+    station=&#34;9002&#34;,
+    frequency=&#34;P1D&#34;,
+    statistic=&#34;mean&#34;,
+)
+
+result = rr.fetch(
+    selection, start=&#34;2021-10-01&#34;, end=&#34;2021-10-07&#34;, cache=&#34;bypass&#34;
+)
+
+preview = (
+    result.data.sort(&#34;unit&#34;, &#34;time&#34;)
+    .group_by(&#34;unit&#34;, maintain_order=True)
+    .head(2)
+    .select(&#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;)
+)
+print(preview.write_csv(float_precision=2), end=&#34;&#34;)
+
+print(result.data.height)
+print([(issue.severity, issue.code) for issue in result.issues])
+```
+
+Output:
+
+```text
+time,time_zone,value,unit
+2021-10-01T00:00:00.000000,unknown,1.49,m
+2021-10-02T00:00:00.000000,unknown,1.49,m
+2021-10-01T00:00:00.000000,unknown,36.00,m3/s
+2021-10-02T00:00:00.000000,unknown,36.00,m3/s
+14
+[(&#39;info&#39;, &#39;provenance.license_not_established&#39;)]
+```
+
+The request returned 14 rows for 1 to 7 October 2021 (both endpoint dates
+included): seven daily mean stage values in metres (`m`) and seven daily mean
+discharge values in cubic metres per second (`m3/s`). The preview shows the
+first two rows for each unit rounded to two decimal places. RivRetrieve sets
+`time_zone=&#34;unknown&#34;` because the archive publishes calendar dates without a
+time zone or uniform daily clock boundary.
+
+No warning or error issues occurred. The single informational issue reports
+that MITECO does not assign an SPDX licence identifier
+(`result.provenance.license` is `None`). `result.provenance.citation` is
+populated verbatim with MITECO&#39;s mandatory attribution line. Follow the
+conditions in [Terms and citation](#terms-and-citation).
+
+For this bulk provider, `cache=&#34;bypass&#34;` reads the compiled local store. This
+example was verified against the retained 2026-12-20 snapshot of the 2021-2022
+*Anuario de Aforos*. A successful example at one station and week does not
+establish continuous records at that gauge or national coverage. Run the
+snippets in order in the same Python session, and see [Usage](../usage.md) for
+general selection and result handling.
+
+## Who measures, and who publishes
+
+Spain&#39;s *Ministerio para la Transición Ecológica y el Reto Demográfico*
+(MITECO) and the *Centro de Estudios Hidrográficos* (CEH) of CEDEX compile and
+publish the national *Anuario de Aforos*
+([`ceh.cedex.es/anuarioaforos/`](https://ceh.cedex.es/anuarioaforos/default.asp)).
+The archive aggregates river gauging records from nine inter-community basin
+authorities (*Confederaciones Hidrográficas*: Cantábrico, Duero, Ebro,
+Guadalquivir, Guadiana, Júcar, Miño-Sil, Segura, and Tajo) plus Galicia Costa
+(*Augas de Galicia*).
+
+`es_cedex` reads the river gauging station tables (`estaf.csv`) and daily
+discharge and stage tables (`afliq.csv`) for those ten demarcations. Several
+Spanish regional networks and other CEDEX tables fall outside this scope:
+
+- **Excluded regional basins:** Catalonia internal basins (*Agència Catalana de
+  l&#39;Aigua*, tracked separately for `es_aca`), Andalusia internal Mediterranean
+  and Atlantic basins, Basque internal basins, the Balearic Islands, and the
+  Canary Islands are absent from the CEDEX *Anuario de Aforos* demarcation
+  downloads.
+- **Excluded products:** Real-time SAIH telemetry, reservoir and canal tables
+  (`afres`, `afcan`), and monthly or annual summary tables are excluded.
+
+CEDEX publishes the *Anuario de Aforos* by hydrological-year edition (October
+through September, such as `2021-2022`) without a formal release timestamp or
+fixed publication schedule.
+
+## Downloading the archive
+
+`rr.download(&#34;es_cedex&#34;)` discovers the active *Anuario de Aforos* edition from
+`demarcaciones.asp`, downloads all 20 per-basin CSV files (ten `estaf.csv` and
+ten `afliq.csv`) over HTTPS with no credentials, and compiles them into one
+local observation store. `ceh.cedex.es` negotiates a legacy TLSv1.2 static-RSA
+cipher (`AES256-GCM-SHA384`); RivRetrieve configures host-scoped TLS
+compatibility automatically for that host. During December 2026 checks,
+`ceh.cedex.es` also returned upstream DNSSEC validation failures (`SERVFAIL`)
+on some validating DNS resolvers. On networks using affected resolvers,
+`rr.download(&#34;es_cedex&#34;)` can fail with a DNS resolution error until CEDEX
+resolves its DNSSEC configuration. RivRetrieve never starts this
+download during `rr.fetch`. Without a compiled store, retrieval returns an
+empty result with a `bulk.store_missing` warning and an instruction to run
+`download`.
+
+In the verified 2021-2022 edition snapshot (checked 2026-12-20), the 20 raw
+CSV files totalled about 460.7 MB across 17,481,590 daily lines. The compiled
+local store occupied about 153.5 MB (34,963,180 daily rows across discharge
+and stage), peak temporary disk usage during compilation reached about 1.1 GB,
+and compilation took three to four minutes on the verification machine.
+RivRetrieve checks for at least 2.5 GB of free working space before preparing
+and compiling the store. Size and duration vary with edition, network, and
+hardware.
+
+Choose a cache location with `RIVRETRIEVE_CACHE_DIR` before preparing the
+archive; see [cache configuration](../usage.md#cache-and-bulk-downloads).
+After preparation, inspect the local store without downloading it again:
+
+```python
+status = rr.cache_status(&#34;es_cedex&#34;)
+
+print(status.presence.value)
+print(status.source_vintage)
+```
+
+Output for the verified copy:
+
+```text
+present
+None
+```
+
+`status.source_vintage` remains `None` because CEDEX publishes an annual
+hydrological-year edition label (such as `&#34;2021-2022&#34;`) rather than a release
+date. RivRetrieve does not substitute HTTP headers, download dates, or the
+latest observation date for an unestablished source vintage; the verbatim
+edition label is exposed through series annotations instead (see below).
+
+The same compiled copy serves later requests for all stations and periods.
+Both `cache=&#34;bypass&#34;` and `cache=&#34;reuse&#34;` read it locally. `cache=&#34;refresh&#34;`
+is refused: run `rr.download(&#34;es_cedex&#34;)` explicitly to replace the local
+store with a fresh download. Retrieval does not check for newer editions. A
+successful download replaces the store atomically, while a failed download or
+malformed CSV preserves any existing committed store.
+
+## What you can retrieve
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `caudal` in `afliq.csv` | Daily | Mean | m³/s | m³/s |
+| `stage` | `altura` in `afliq.csv` | Daily | Mean | m | m |
+
+Both products use SI units natively (`m3/s` for discharge and `m` for stage)
+and require no unit conversion. CEDEX&#39;s table schema (*Descripción_Tablas_Mto*)
+defines both fields as daily means (*Caudal medio diario* and *Altura media
+diaria*), so filtering with `frequency=&#34;P1D&#34;` and `statistic=&#34;mean&#34;` selects
+both discharge and stage.
+
+A station being listed in the catalogue does not guarantee data for every
+quantity or requested period. In the verified 2021-2022 snapshot, the packaged
+catalogue retains 1,508 river station identities (953 in service and 555
+historical): 1,479 have at least one selectable daily series (1,428 discharge,
+1,404 stage; 1,353 both, 51 stage-only, and 75 discharge-only), while 29
+listed stations have no daily rows in `afliq.csv`. Records in that snapshot
+span from `1912-01-01` through `2022-09-30` (the close of hydrological year
+2021-2022). Start and end dates vary widely across stations. Treat these
+counts and dates as observations from the verified snapshot rather than
+permanent availability guarantees.
+
+Station coordinates in the packaged catalogue are projected from CEDEX&#39;s
+ETRS89 UTM Zone 30 coordinates (`xetrs89`, `yetrs89`, `EPSG:25830`) to
+`EPSG:4326`, avoiding upstream coordinate errors in the source `longwgs84`
+and `latwgs84` columns. Packaged station metadata exposes `lugar` as station
+name, `corriente` as water-body name, `suprest` as station drainage area in
+square kilometres (`km²`), and `alti` as station elevation in metres (`m`,
+vertical datum unknown; source `0.0 m` values, such as station `1299`, are
+preserved verbatim without interpreting them as missing or coastal). Passing `extra=True` to `rr.metadata` additionally exposes `gr_cuenca`,
+`munombre`, `prov_nombre`, `serv`, `cod_saih`, `suprcnc` (`km²`), `altimax`
+(`m`), `comentario`, and `observ1`. Inspect field definitions offline with
+`rr.metadata_fields(&#34;es_cedex&#34;)`, or see [Station metadata](../station-metadata.md)
+and [Fields by provider](../station-metadata.md#fields-by-provider).
+
+## Time, values, and series annotations
+
+Daily observations carry naive dates at midnight
+(`YYYY-MM-DDT00:00:00.000000`) with `time_zone=&#34;unknown&#34;`. Read `time` and
+`time_zone` together. CEDEX documentation does not establish a provider-wide
+time zone, timestamp anchor, or daily accumulation boundary, and `rr.to_utc`
+refuses to convert these timestamps. In addition, 31 stations in the verified
+snapshot explicitly carry `OBTENCION DE DATOS DIARIOS SEGUN DIA HIDROLOGICO (8 A 8)`
+in `comentario`, confirming mixed daily accumulation windows across the
+network. Stage (`altura`) has no documented vertical reference or datum.
+
+Keep four value states distinct when reading retrieved series:
+
+- **Zero measurements:** Exact `0.0` discharge and stage rows are genuine
+  measurements (dry or ephemeral channels and zero-gauge readings), preserved
+  as numeric `0.0`.
+- **Negative stage:** Negative `altura` values (down to `-10.0 m` in the
+  verified snapshot) are legitimate below-zero-gauge readings, preserved
+  verbatim. Discharge has no negative values in the verified snapshot.
+- **Published blanks:** When a daily `afliq.csv` row exists for a station and
+  date but leaves either `altura` or `caudal` empty (or both empty),
+  RivRetrieve preserves the row with `value = None` (`null` in `result.data`)
+  and records `value_state = &#34;published_blank&#34;` in optional `receipts=True`
+  Parquet store excerpts.
+- **Absent dates:** Calendar dates with no row in `afliq.csv` emit no row in
+  `result.data`. RivRetrieve never fills missing calendar dates.
+
+CEDEX publishes station-level revision and day-definition remarks in
+`estaf.csv` (`observ1` and `comentario`) together with the hydrological-year
+edition label. RivRetrieve exposes these fields as series-level annotations
+under schema `es_cedex.series`. Inspect them alongside retrieved series with
+`rr.series(result, annotations=True)` (continuing from the Castejón example
+above):
+
+```python
+series_notes = (
+    rr.series(result, annotations=True)
+    .sort(&#34;quantity&#34;)
+    .select(&#34;quantity&#34;, &#34;unit&#34;, &#34;anuario_edition&#34;, &#34;observ1&#34;, &#34;comentario&#34;)
+)
+print(series_notes.write_csv(), end=&#34;&#34;)
+```
+
+Output:
+
+```text
+quantity,unit,anuario_edition,observ1,comentario
+discharge,m3/s,2021-2022,DATOS MODIFICADOS DE 1996-97 A 2006-07 (ANUARIO 15-16),
+stage,m,2021-2022,DATOS MODIFICADOS DE 1996-97 A 2006-07 (ANUARIO 15-16),
+```
+
+Calling `rr.annotations(result)` lists these three `scope=&#34;series&#34;` fields
+(`anuario_edition`, `observ1`, and `comentario`), and
+`rr.annotations(result, schema=&#34;es_cedex.series&#34;)` returns the series
+annotation table directly. Daily `afliq.csv` rows carry no per-day quality or
+approval flag, so observation-scope annotations are absent
+(`result.to_polars(annotations=True)` adds no observation columns) and
+RivRetrieve makes no quality judgements. Optional `receipts=True` returns
+Parquet store excerpts (`store_excerpt`) retaining raw `afliq.fecha`,
+`afliq.altura`, and `afliq.caudal` text columns; see
+[receipts](../usage.md#receipts-optional).
+
+## Terms and citation
+
+MITECO&#39;s [IDE Anuario de Aforos download page](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/anuario-de-aforos.html)
+states the reuse and attribution clause for the dataset:
+
+&gt; Esta información se puede usar de modo libre y gratuito siempre que se
+&gt; mencione al Ministerio para la Transición Ecológica y el Reto Demográfico
+&gt; como autor y propietario de la información de la siguiente manera:
+&gt; Fuente: «© Ministerio para la Transición Ecológica y el Reto Demográfico».
+
+Unofficial English translation: this information may be used freely and at no
+cost provided that the Ministry for the Ecological Transition and the
+Demographic Challenge is credited as author and owner of the information as
+follows: `Fuente: «© Ministerio para la Transición Ecológica y el Reto Demográfico»`.
+
+Check these conditions and caveats before reusing or redistributing data:
+
+- **Mandatory attribution:** Every use must credit MITECO with the verbatim
+  attribution line `Fuente: «© Ministerio para la Transición Ecológica y el Reto Demográfico»`,
+  which RivRetrieve populates in `result.provenance.citation` and
+  `rr.describe(&#34;es_cedex&#34;)[&#34;citation&#34;]`.
+- **No SPDX licence identifier:** MITECO authorizes free reuse under Spain&#39;s
+  public-sector reuse framework (Ley 37/2007 RISP, linked from MITECO&#39;s
+  [Aviso Legal](https://www.miteco.gob.es/es/atencion-al-ciudadano/aviso-legal.html))
+  without naming a standard SPDX licence identifier. RivRetrieve therefore
+  leaves `result.provenance.license` as `None` (emitting the informational
+  issue `provenance.license_not_established`). RivRetrieve&#39;s MIT licence
+  covers RivRetrieve&#39;s software only, never MITECO or CEDEX data or packaged
+  station metadata.
+- **Informative and provisional data disclaimers:** MITECO and CEDEX portal
+  pages note that published values are for informational purposes only
+  (*&#34;datos sólamente informativos&#34;*) and that individual series or years may
+  remain provisional or subject to revision (frequently noted per station in
+  `observ1`). CEH-CEDEX&#39;s site-wide
+  [Aviso Legal](https://ceh.cedex.es/web/aviso_legal.htm) also carries general
+  website restrictions; review both MITECO&#39;s dataset terms and CEH-CEDEX&#39;s
+  notices before third-party redistribution.
+
+**Suggested citation** (composed by RivRetrieve for traceability alongside
+MITECO&#39;s mandatory attribution line):
+
+&gt; Fuente: «© Ministerio para la Transición Ecológica y el Reto Demográfico».
+&gt; Centro de Estudios Hidrográficos del CEDEX, *Anuario de Aforos* (edition
+&gt; `&lt;anuario_edition&gt;`, e.g., `2021-2022`), station `&lt;station_id&gt;`, retrieved
+&gt; via `https://ceh.cedex.es/anuarioaforos/demarcaciones.asp` on `&lt;date&gt;`.
+
+## Sources
+
+Publisher pages and documents checked for the `es_cedex` port on 2026-12-20
+and 2026-12-21:
+
+- [CEDEX Anuario de Aforos portal](https://ceh.cedex.es/anuarioaforos/default.asp) and [per-basin CSV downloads (`demarcaciones.asp`)](https://ceh.cedex.es/anuarioaforos/demarcaciones.asp): ten-demarcation `estaf.csv` and `afliq.csv` archives.
+- [MITECO Sistema de Información del Anuario de Aforos](https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos.html) and [MITECO IDE Anuario de Aforos](https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/anuario-de-aforos.html): scope, reuse conditions, and mandatory attribution.
+- [MITECO Aviso Legal](https://www.miteco.gob.es/es/atencion-al-ciudadano/aviso-legal.html) and [CEH-CEDEX Aviso Legal](https://ceh.cedex.es/web/aviso_legal.htm): legal notices and reuse terms.
+- CEDEX *Descripción_Tablas_Mto.pdf* and *AnuarioMemoria_2021_2022.pdf*: daily mean field definitions (`caudal`, `altura`) and ETRS89 UTM30 coordinate reference documentation.
+
+The station counts and worked examples describe the verified 2026-12-20
+snapshot of edition `2021-2022`. The worked example checks one station and
+one week rather than continuous history or national coverage. The
+[private verification archive](https://github.com/RivRetrieve/verification-evidence#readme)
+retains the source recordings, ten-basin witness checks, ten-basin E-STREAMS
+comparison, and verification limits.
+</textarea>
+
+<h1 id="spain-miteco-and-cedex-anuario-de-aforos">Spain: MITECO and CEDEX Anuario de Aforos</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>es_cedex</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Spain</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>Ministerio para la Transición Ecológica y el Reto Demográfico (MITECO) and Centro de Estudios Hidrográficos (CEH) del CEDEX</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Historical daily mean discharge and daily mean stage</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>1,508 (1,479 with selectable daily series). Availability depends on period</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name, water-body name, drainage area, and elevation (plus extra attributes). See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>No published numeric rate limit (bulk per-basin CSV archive; <code>ceh.cedex.es</code> uses legacy static-RSA TLS handled automatically). Inspect with <code>rr.policy("es_cedex")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
+<td>Access</td>
+<td>Explicit 10-basin CEDEX archive download, then local retrieval</td>
+</tr>
+<tr>
+<td>Terms</td>
+<td>Free reuse with mandatory attribution to MITECO under Ley 37/2007 (RISP); no SPDX licence identifier; informative/provisional data disclaimers and CEH-CEDEX site-wide <em>Aviso Legal</em> apply. See <a href="#terms-and-citation">Terms and citation</a></td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://ceh.cedex.es/anuarioaforos/default.asp">CEDEX Anuario de Aforos</a>, <a href="https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos.html">MITECO Sistema de Información del Anuario de Aforos</a></td>
+</tr>
+</tbody>
+</table>
+<p>First prepare the national archive. This transfers and compiles all twenty
+per-basin CSV files across the ten published hydrographic demarcations. Allow
+time and disk space for that operation; see
+<a href="#downloading-the-archive">Downloading the archive</a>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">rr</span><span class="o">.</span><span class="n">download</span><span class="p">(</span><span class="s2">&quot;es_cedex&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Then retrieve one week of published daily mean discharge and daily mean stage
+at station <code>9002</code>, Castejón on the Ebro:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;es_cedex&quot;</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;9002&quot;</span><span class="p">,</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>    <span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2021-10-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2021-10-07&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">)</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">preview</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">)</span>
+</span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>    <span class="o">.</span><span class="n">group_by</span><span class="p">(</span><span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="n">maintain_order</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>    <span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-1-16"><a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>    <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">)</span>
+</span><span id="__span-1-17"><a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a><span class="p">)</span>
+</span><span id="__span-1-18"><a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(</span><span class="n">float_precision</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>
+</span><span id="__span-1-20"><a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span><span id="__span-1-21"><a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a><span class="nb">print</span><span class="p">([(</span><span class="n">issue</span><span class="o">.</span><span class="n">severity</span><span class="p">,</span> <span class="n">issue</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>time,time_zone,value,unit
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>2021-10-01T00:00:00.000000,unknown,1.49,m
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>2021-10-02T00:00:00.000000,unknown,1.49,m
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>2021-10-01T00:00:00.000000,unknown,36.00,m3/s
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>2021-10-02T00:00:00.000000,unknown,36.00,m3/s
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>14
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>[(&#39;info&#39;, &#39;provenance.license_not_established&#39;)]
+</span></code></pre></div>
+<p>The request returned 14 rows for 1 to 7 October 2021 (both endpoint dates
+included): seven daily mean stage values in metres (<code>m</code>) and seven daily mean
+discharge values in cubic metres per second (<code>m3/s</code>). The preview shows the
+first two rows for each unit rounded to two decimal places. RivRetrieve sets
+<code>time_zone="unknown"</code> because the archive publishes calendar dates without a
+time zone or uniform daily clock boundary.</p>
+<p>No warning or error issues occurred. The single informational issue reports
+that MITECO does not assign an SPDX licence identifier
+(<code>result.provenance.license</code> is <code>None</code>). <code>result.provenance.citation</code> is
+populated verbatim with MITECO's mandatory attribution line. Follow the
+conditions in <a href="#terms-and-citation">Terms and citation</a>.</p>
+<p>For this bulk provider, <code>cache="bypass"</code> reads the compiled local store. This
+example was verified against the retained 2026-12-20 snapshot of the 2021-2022
+<em>Anuario de Aforos</em>. A successful example at one station and week does not
+establish continuous records at that gauge or national coverage. Run the
+snippets in order in the same Python session, and see <a href="../../usage/">Usage</a> for
+general selection and result handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p>Spain's <em>Ministerio para la Transición Ecológica y el Reto Demográfico</em>
+(MITECO) and the <em>Centro de Estudios Hidrográficos</em> (CEH) of CEDEX compile and
+publish the national <em>Anuario de Aforos</em>
+(<a href="https://ceh.cedex.es/anuarioaforos/default.asp"><code>ceh.cedex.es/anuarioaforos/</code></a>).
+The archive aggregates river gauging records from nine inter-community basin
+authorities (<em>Confederaciones Hidrográficas</em>: Cantábrico, Duero, Ebro,
+Guadalquivir, Guadiana, Júcar, Miño-Sil, Segura, and Tajo) plus Galicia Costa
+(<em>Augas de Galicia</em>).</p>
+<p><code>es_cedex</code> reads the river gauging station tables (<code>estaf.csv</code>) and daily
+discharge and stage tables (<code>afliq.csv</code>) for those ten demarcations. Several
+Spanish regional networks and other CEDEX tables fall outside this scope:</p>
+<ul>
+<li><strong>Excluded regional basins:</strong> Catalonia internal basins (<em>Agència Catalana de
+  l'Aigua</em>, tracked separately for <code>es_aca</code>), Andalusia internal Mediterranean
+  and Atlantic basins, Basque internal basins, the Balearic Islands, and the
+  Canary Islands are absent from the CEDEX <em>Anuario de Aforos</em> demarcation
+  downloads.</li>
+<li><strong>Excluded products:</strong> Real-time SAIH telemetry, reservoir and canal tables
+  (<code>afres</code>, <code>afcan</code>), and monthly or annual summary tables are excluded.</li>
+</ul>
+<p>CEDEX publishes the <em>Anuario de Aforos</em> by hydrological-year edition (October
+through September, such as <code>2021-2022</code>) without a formal release timestamp or
+fixed publication schedule.</p>
+<h2 id="downloading-the-archive">Downloading the archive</h2>
+<p><code>rr.download("es_cedex")</code> discovers the active <em>Anuario de Aforos</em> edition from
+<code>demarcaciones.asp</code>, downloads all 20 per-basin CSV files (ten <code>estaf.csv</code> and
+ten <code>afliq.csv</code>) over HTTPS with no credentials, and compiles them into one
+local observation store. <code>ceh.cedex.es</code> negotiates a legacy TLSv1.2 static-RSA
+cipher (<code>AES256-GCM-SHA384</code>); RivRetrieve configures host-scoped TLS
+compatibility automatically for that host. During December 2026 checks,
+<code>ceh.cedex.es</code> also returned upstream DNSSEC validation failures (<code>SERVFAIL</code>)
+on some validating DNS resolvers. On networks using affected resolvers,
+<code>rr.download("es_cedex")</code> can fail with a DNS resolution error until CEDEX
+resolves its DNSSEC configuration. RivRetrieve never starts this
+download during <code>rr.fetch</code>. Without a compiled store, retrieval returns an
+empty result with a <code>bulk.store_missing</code> warning and an instruction to run
+<code>download</code>.</p>
+<p>In the verified 2021-2022 edition snapshot (checked 2026-12-20), the 20 raw
+CSV files totalled about 460.7 MB across 17,481,590 daily lines. The compiled
+local store occupied about 153.5 MB (34,963,180 daily rows across discharge
+and stage), peak temporary disk usage during compilation reached about 1.1 GB,
+and compilation took three to four minutes on the verification machine.
+RivRetrieve checks for at least 2.5 GB of free working space before preparing
+and compiling the store. Size and duration vary with edition, network, and
+hardware.</p>
+<p>Choose a cache location with <code>RIVRETRIEVE_CACHE_DIR</code> before preparing the
+archive; see <a href="../../usage/#cache-and-bulk-downloads">cache configuration</a>.
+After preparation, inspect the local store without downloading it again:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">status</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">cache_status</span><span class="p">(</span><span class="s2">&quot;es_cedex&quot;</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">status</span><span class="o">.</span><span class="n">presence</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">status</span><span class="o">.</span><span class="n">source_vintage</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output for the verified copy:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>present
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>None
+</span></code></pre></div>
+<p><code>status.source_vintage</code> remains <code>None</code> because CEDEX publishes an annual
+hydrological-year edition label (such as <code>"2021-2022"</code>) rather than a release
+date. RivRetrieve does not substitute HTTP headers, download dates, or the
+latest observation date for an unestablished source vintage; the verbatim
+edition label is exposed through series annotations instead (see below).</p>
+<p>The same compiled copy serves later requests for all stations and periods.
+Both <code>cache="bypass"</code> and <code>cache="reuse"</code> read it locally. <code>cache="refresh"</code>
+is refused: run <code>rr.download("es_cedex")</code> explicitly to replace the local
+store with a fresh download. Retrieval does not check for newer editions. A
+successful download replaces the store atomically, while a failed download or
+malformed CSV preserves any existing committed store.</p>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>caudal</code> in <code>afliq.csv</code></td>
+<td>Daily</td>
+<td>Mean</td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>altura</code> in <code>afliq.csv</code></td>
+<td>Daily</td>
+<td>Mean</td>
+<td>m</td>
+<td>m</td>
+</tr>
+</tbody>
+</table>
+<p>Both products use SI units natively (<code>m3/s</code> for discharge and <code>m</code> for stage)
+and require no unit conversion. CEDEX's table schema (<em>Descripción_Tablas_Mto</em>)
+defines both fields as daily means (<em>Caudal medio diario</em> and <em>Altura media
+diaria</em>), so filtering with <code>frequency="P1D"</code> and <code>statistic="mean"</code> selects
+both discharge and stage.</p>
+<p>A station being listed in the catalogue does not guarantee data for every
+quantity or requested period. In the verified 2021-2022 snapshot, the packaged
+catalogue retains 1,508 river station identities (953 in service and 555
+historical): 1,479 have at least one selectable daily series (1,428 discharge,
+1,404 stage; 1,353 both, 51 stage-only, and 75 discharge-only), while 29
+listed stations have no daily rows in <code>afliq.csv</code>. Records in that snapshot
+span from <code>1912-01-01</code> through <code>2022-09-30</code> (the close of hydrological year
+2021-2022). Start and end dates vary widely across stations. Treat these
+counts and dates as observations from the verified snapshot rather than
+permanent availability guarantees.</p>
+<p>Station coordinates in the packaged catalogue are projected from CEDEX's
+ETRS89 UTM Zone 30 coordinates (<code>xetrs89</code>, <code>yetrs89</code>, <code>EPSG:25830</code>) to
+<code>EPSG:4326</code>, avoiding upstream coordinate errors in the source <code>longwgs84</code>
+and <code>latwgs84</code> columns. Packaged station metadata exposes <code>lugar</code> as station
+name, <code>corriente</code> as water-body name, <code>suprest</code> as station drainage area in
+square kilometres (<code>km²</code>), and <code>alti</code> as station elevation in metres (<code>m</code>,
+vertical datum unknown; source <code>0.0 m</code> values, such as station <code>1299</code>, are
+preserved verbatim without interpreting them as missing or coastal). Passing <code>extra=True</code> to <code>rr.metadata</code> additionally exposes <code>gr_cuenca</code>,
+<code>munombre</code>, <code>prov_nombre</code>, <code>serv</code>, <code>cod_saih</code>, <code>suprcnc</code> (<code>km²</code>), <code>altimax</code>
+(<code>m</code>), <code>comentario</code>, and <code>observ1</code>. Inspect field definitions offline with
+<code>rr.metadata_fields("es_cedex")</code>, or see <a href="../../station-metadata/">Station metadata</a>
+and <a href="../../station-metadata/#fields-by-provider">Fields by provider</a>.</p>
+<h2 id="time-values-and-series-annotations">Time, values, and series annotations</h2>
+<p>Daily observations carry naive dates at midnight
+(<code>YYYY-MM-DDT00:00:00.000000</code>) with <code>time_zone="unknown"</code>. Read <code>time</code> and
+<code>time_zone</code> together. CEDEX documentation does not establish a provider-wide
+time zone, timestamp anchor, or daily accumulation boundary, and <code>rr.to_utc</code>
+refuses to convert these timestamps. In addition, 31 stations in the verified
+snapshot explicitly carry <code>OBTENCION DE DATOS DIARIOS SEGUN DIA HIDROLOGICO (8 A 8)</code>
+in <code>comentario</code>, confirming mixed daily accumulation windows across the
+network. Stage (<code>altura</code>) has no documented vertical reference or datum.</p>
+<p>Keep four value states distinct when reading retrieved series:</p>
+<ul>
+<li><strong>Zero measurements:</strong> Exact <code>0.0</code> discharge and stage rows are genuine
+  measurements (dry or ephemeral channels and zero-gauge readings), preserved
+  as numeric <code>0.0</code>.</li>
+<li><strong>Negative stage:</strong> Negative <code>altura</code> values (down to <code>-10.0 m</code> in the
+  verified snapshot) are legitimate below-zero-gauge readings, preserved
+  verbatim. Discharge has no negative values in the verified snapshot.</li>
+<li><strong>Published blanks:</strong> When a daily <code>afliq.csv</code> row exists for a station and
+  date but leaves either <code>altura</code> or <code>caudal</code> empty (or both empty),
+  RivRetrieve preserves the row with <code>value = None</code> (<code>null</code> in <code>result.data</code>)
+  and records <code>value_state = "published_blank"</code> in optional <code>receipts=True</code>
+  Parquet store excerpts.</li>
+<li><strong>Absent dates:</strong> Calendar dates with no row in <code>afliq.csv</code> emit no row in
+  <code>result.data</code>. RivRetrieve never fills missing calendar dates.</li>
+</ul>
+<p>CEDEX publishes station-level revision and day-definition remarks in
+<code>estaf.csv</code> (<code>observ1</code> and <code>comentario</code>) together with the hydrological-year
+edition label. RivRetrieve exposes these fields as series-level annotations
+under schema <code>es_cedex.series</code>. Inspect them alongside retrieved series with
+<code>rr.series(result, annotations=True)</code> (continuing from the Castejón example
+above):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">series_notes</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>    <span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;quantity&quot;</span><span class="p">)</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;quantity&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="s2">&quot;anuario_edition&quot;</span><span class="p">,</span> <span class="s2">&quot;observ1&quot;</span><span class="p">,</span> <span class="s2">&quot;comentario&quot;</span><span class="p">)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="p">)</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">series_notes</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>quantity,unit,anuario_edition,observ1,comentario
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>discharge,m3/s,2021-2022,DATOS MODIFICADOS DE 1996-97 A 2006-07 (ANUARIO 15-16),
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>stage,m,2021-2022,DATOS MODIFICADOS DE 1996-97 A 2006-07 (ANUARIO 15-16),
+</span></code></pre></div>
+<p>Calling <code>rr.annotations(result)</code> lists these three <code>scope="series"</code> fields
+(<code>anuario_edition</code>, <code>observ1</code>, and <code>comentario</code>), and
+<code>rr.annotations(result, schema="es_cedex.series")</code> returns the series
+annotation table directly. Daily <code>afliq.csv</code> rows carry no per-day quality or
+approval flag, so observation-scope annotations are absent
+(<code>result.to_polars(annotations=True)</code> adds no observation columns) and
+RivRetrieve makes no quality judgements. Optional <code>receipts=True</code> returns
+Parquet store excerpts (<code>store_excerpt</code>) retaining raw <code>afliq.fecha</code>,
+<code>afliq.altura</code>, and <code>afliq.caudal</code> text columns; see
+<a href="../../usage/#receipts-optional">receipts</a>.</p>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>MITECO's <a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/anuario-de-aforos.html">IDE Anuario de Aforos download page</a>
+states the reuse and attribution clause for the dataset:</p>
+<blockquote>
+<p>Esta información se puede usar de modo libre y gratuito siempre que se
+mencione al Ministerio para la Transición Ecológica y el Reto Demográfico
+como autor y propietario de la información de la siguiente manera:
+Fuente: «© Ministerio para la Transición Ecológica y el Reto Demográfico».</p>
+</blockquote>
+<p>Unofficial English translation: this information may be used freely and at no
+cost provided that the Ministry for the Ecological Transition and the
+Demographic Challenge is credited as author and owner of the information as
+follows: <code>Fuente: «© Ministerio para la Transición Ecológica y el Reto Demográfico»</code>.</p>
+<p>Check these conditions and caveats before reusing or redistributing data:</p>
+<ul>
+<li><strong>Mandatory attribution:</strong> Every use must credit MITECO with the verbatim
+  attribution line <code>Fuente: «© Ministerio para la Transición Ecológica y el Reto Demográfico»</code>,
+  which RivRetrieve populates in <code>result.provenance.citation</code> and
+  <code>rr.describe("es_cedex")["citation"]</code>.</li>
+<li><strong>No SPDX licence identifier:</strong> MITECO authorizes free reuse under Spain's
+  public-sector reuse framework (Ley 37/2007 RISP, linked from MITECO's
+  <a href="https://www.miteco.gob.es/es/atencion-al-ciudadano/aviso-legal.html">Aviso Legal</a>)
+  without naming a standard SPDX licence identifier. RivRetrieve therefore
+  leaves <code>result.provenance.license</code> as <code>None</code> (emitting the informational
+  issue <code>provenance.license_not_established</code>). RivRetrieve's MIT licence
+  covers RivRetrieve's software only, never MITECO or CEDEX data or packaged
+  station metadata.</li>
+<li><strong>Informative and provisional data disclaimers:</strong> MITECO and CEDEX portal
+  pages note that published values are for informational purposes only
+  (<em>"datos sólamente informativos"</em>) and that individual series or years may
+  remain provisional or subject to revision (frequently noted per station in
+  <code>observ1</code>). CEH-CEDEX's site-wide
+  <a href="https://ceh.cedex.es/web/aviso_legal.htm">Aviso Legal</a> also carries general
+  website restrictions; review both MITECO's dataset terms and CEH-CEDEX's
+  notices before third-party redistribution.</li>
+</ul>
+<p><strong>Suggested citation</strong> (composed by RivRetrieve for traceability alongside
+MITECO's mandatory attribution line):</p>
+<blockquote>
+<p>Fuente: «© Ministerio para la Transición Ecológica y el Reto Demográfico».
+Centro de Estudios Hidrográficos del CEDEX, <em>Anuario de Aforos</em> (edition
+<code>&lt;anuario_edition&gt;</code>, e.g., <code>2021-2022</code>), station <code>&lt;station_id&gt;</code>, retrieved
+via <code>https://ceh.cedex.es/anuarioaforos/demarcaciones.asp</code> on <code>&lt;date&gt;</code>.</p>
+</blockquote>
+<h2 id="sources">Sources</h2>
+<p>Publisher pages and documents checked for the <code>es_cedex</code> port on 2026-12-20
+and 2026-12-21:</p>
+<ul>
+<li><a href="https://ceh.cedex.es/anuarioaforos/default.asp">CEDEX Anuario de Aforos portal</a> and <a href="https://ceh.cedex.es/anuarioaforos/demarcaciones.asp">per-basin CSV downloads (<code>demarcaciones.asp</code>)</a>: ten-demarcation <code>estaf.csv</code> and <code>afliq.csv</code> archives.</li>
+<li><a href="https://www.miteco.gob.es/es/agua/temas/evaluacion-de-los-recursos-hidricos/sistema-informacion-anuario-aforos.html">MITECO Sistema de Información del Anuario de Aforos</a> and <a href="https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/anuario-de-aforos.html">MITECO IDE Anuario de Aforos</a>: scope, reuse conditions, and mandatory attribution.</li>
+<li><a href="https://www.miteco.gob.es/es/atencion-al-ciudadano/aviso-legal.html">MITECO Aviso Legal</a> and <a href="https://ceh.cedex.es/web/aviso_legal.htm">CEH-CEDEX Aviso Legal</a>: legal notices and reuse terms.</li>
+<li>CEDEX <em>Descripción_Tablas_Mto.pdf</em> and <em>AnuarioMemoria_2021_2022.pdf</em>: daily mean field definitions (<code>caudal</code>, <code>altura</code>) and ETRS89 UTM30 coordinate reference documentation.</li>
+</ul>
+<p>The station counts and worked examples describe the verified 2026-12-20
+snapshot of edition <code>2021-2022</code>. The worked example checks one station and
+one week rather than continuous history or national coverage. The
+<a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>
+retains the source recordings, ten-basin witness checks, ten-basin E-STREAMS
+comparison, and verification limits.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

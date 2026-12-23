@@ -1,0 +1,3211 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for downloading global river gauge data">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/il_iwa/">
+      
+      
+        <link rel="prev" href="../ie_opw/">
+      
+      
+        <link rel="next" href="../it_arpae/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Israel (Water Authority) - RivRetrieve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#israel-israel-water-authority" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Israel (Water Authority)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ar_ina/" class="md-tabs__link">
+          
+  
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_snih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (SNIH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_bayern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Bavaria, LfU GKD Bayern)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_niwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_rlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../is_imo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceland (IMO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Israel (Water Authority)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Israel (Water Authority)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-annotations-and-missing-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source annotations and missing values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-far-back-how-recent-time-zone-and-vertical-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How far back, how recent, time zone, and vertical reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How far back, how recent, time zone, and vertical reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#time-zone-and-day-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time zone and day definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vertical-reference-and-datum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertical reference and datum
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_bolzano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (South Tyrol, Bolzano)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_piemonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Piedmont, ARPA Piemonte)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_sir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lv_lvgmc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latvia (LVĢMC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_aca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (Catalonia, ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_cedex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (MITECO & CEDEX)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../se_smhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweden (SMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_ea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (England, Environment Agency)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usgs_nwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-annotations-and-missing-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source annotations and missing values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-far-back-how-recent-time-zone-and-vertical-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How far back, how recent, time zone, and vertical reference
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="How far back, how recent, time zone, and vertical reference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#time-zone-and-day-definition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time zone and day definition
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vertical-reference-and-datum" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vertical reference and datum
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Israel: Israel Water Authority
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `il_iwa` |
+| Country | Israel |
+| Published by | Government Authority for Water and Sewage (Israel Water Authority), Hydrological Service (השירות ההידרולוגי) |
+| Read from | Israel National Open Data Portal CKAN DataStore (`data.gov.il/api/3/action/`) |
+| Quantities | Discharge and stage |
+| Stations in the catalogue | 459 gauges from `hydro_station` (248 with verified non-null observations). Availability depends on quantity and period |
+| Station metadata | Hebrew station name, catchment drainage area (`km2`), plus six Hebrew extra fields (`extra=True`). Inspect with `rr.metadata_fields(&#34;il_iwa&#34;)`; see [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None |
+| Request policy | No published numeric rate limit. Inspect with `rr.policy(&#34;il_iwa&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
+| History available | Multi-period archive from hydrological year 1943/1944 to 2023/2024, plus annual-volume-only rows from 1921/1922; updated periodically rather than real-time |
+| Terms | Data.Gov.il Open Data License with mandatory attribution. See [Terms and citation](#terms-and-citation) |
+| Agency documentation | [Israel National Open Data Portal (Water Authority)](https://data.gov.il/organization/water_authority) |
+
+RivRetrieve reads hydrometric datasets published by the Israel Water Authority on
+Israel&#39;s National Open Data Portal (`data.gov.il`). Retrieve one week of daily
+mean discharge at station `30120` (Senir, Ma&#39;yan Barukh) in the Upper Jordan
+basin:
+
+```python
+import rivretrieve as rr
+
+selection = rr.find(
+    provider=&#34;il_iwa&#34;,
+    station=&#34;30120&#34;,
+    quantity=&#34;discharge&#34;,
+    frequency=&#34;P1D&#34;,
+    statistic=&#34;mean&#34;,
+)
+
+result = rr.fetch(
+    selection,
+    start=&#34;2020-01-01&#34;,
+    end=&#34;2020-01-07&#34;,
+    cache=&#34;bypass&#34;,
+)
+
+preview = result.data.select(&#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;).head(3)
+print(preview.write_csv(), end=&#34;&#34;)
+
+print(result.data.height)
+print([(issue.severity, issue.code) for issue in result.issues])
+```
+
+Output:
+
+```text
+time,time_zone,value,unit
+2020-01-01T00:00:00.000000,unknown,2.32,m3/s
+2020-01-02T00:00:00.000000,unknown,1.98,m3/s
+2020-01-03T00:00:00.000000,unknown,1.79,m3/s
+7
+[(&#39;info&#39;, &#39;provenance.license_not_established&#39;)]
+```
+
+The request returned seven daily mean discharge values in m³/s from January 1 to
+7, 2020, with the first three shown in the preview. Every timestamp carries
+`time_zone=&#34;unknown&#34;` because the publisher does not state a time zone in the
+dataset metadata.
+
+The informational issue `provenance.license_not_established` appears because the
+Data.Gov.il Open Data License is a custom government licence without a short
+identifier, so `rr.describe(&#34;il_iwa&#34;)` and `result.provenance` leave `license`
+unset while recording the verbatim Hebrew attribution clause in `citation` (and
+`rr.provenance(&#34;il_iwa&#34;)` records the verified verbatim Hebrew terms statements).
+This informational issue does not report a failed retrieval. Check
+[issues](../usage.md#issues) before interpreting a result.
+
+`cache=&#34;bypass&#34;` requests `data.gov.il` directly without reading or writing a
+local cache. This output was checked live on 2026-12-19. Published values can
+change if the agency updates its datasets, so a later retrieval need not
+reproduce this output identically. See [Usage](../usage.md) for general selection
+and result handling.
+
+## Who measures, and who publishes
+
+The Hydrological Service (`השירות ההידרולוגי`), part of the Government Authority
+for Water and Sewage (Israel Water Authority), monitors surface water across
+Israel and publishes hydrometric tables under the `water_authority` organisation
+on Israel&#39;s National Open Data Portal (`data.gov.il`).
+
+The packaged catalogue contains 459 gauges from the `hydro_station` registry.
+Verified non-null observations were found at 248 of those gauges across the five
+supported products. The remaining 211 gauges have `unknown` availability and stay
+selectable in offline discovery, though being listed does not guarantee that a
+gauge has data for a given quantity or period.
+
+Station coordinates for 458 gauges are converted from Israel&#39;s statutory national
+grid (Israeli Transverse Mercator, `EPSG:2039`, which is unstated in the CKAN
+field metadata) to `EPSG:4326`. Station `17141` has missing coordinates in
+`hydro_station` and is packaged with `crs=&#34;unknown&#34;`. Station metadata leaves
+core `water_body_name` and `elevation_m` null because `hydro_station` publishes
+a main-stream drainage basin (`תחום התנקזות של נחל ראשי`) instead of an
+individual watercourse and includes no station elevation column. Catchment area
+(`שטח היקוות (קמ&#39;&#39;ר)`) is preserved verbatim in km², including undocumented
+values `99999` at karst headwater gauges `30110` (Banyas) and `30131` (Dan) and
+`0` at gauge `23103` (Haro&#39;a). Pass `extra=True` to `rr.metadata(...)` for the
+six verbatim Hebrew extra columns, including the `שטח משותף` artificial
+disturbance flag (15 stations with at least 20% reservoir or diversion
+influence) and the informational-only operational status (`סטטוס תחנה נוכחי`,
+reflecting the 18 December 2026 snapshot). Call `rr.metadata_fields(&#34;il_iwa&#34;)`
+to inspect exact column names, types, and publisher notes.
+
+Current scope covers river discharge and stage from `level_discharge`,
+`hidrograph`, and `maxdischarge_yearlyvolume`. Springs (`spring_discharge`,
+`spring_monthly_volume`), spot water-quality and water-temperature records
+(`qual_per_hydro_station`, `jordan_hury_water_quality`), and lakes are outside
+the current scope. Direct CSV downloads from `e.data.gov.il` return `HTTP 403` to
+automated clients, so RivRetrieve reads the open CKAN DataStore JSON API
+(`package_show` and `datastore_search`) without credentials.
+
+## What you can retrieve
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `level_discharge`: `ספיקה יומית ממוצעת` (`level_discharge_daily_discharge`) | Daily (`P1D`) | Mean | m³/s | m³/s |
+| `discharge` | `hidrograph`: `ספיקה` (`hidrograph_event_discharge`) | Unknown | Instantaneous | m³/s | m³/s |
+| `stage` | `hidrograph`: `רום המים` (`hidrograph_event_stage`) | Unknown | Instantaneous | m | m |
+| `discharge` | `maxdischarge_yearlyvolume`: `ספיקה מקסימלית` (`maxdischarge_annual_peak_discharge`) | Yearly (`P1Y`) | Maximum | m³/s | m³/s |
+| `stage` | `maxdischarge_yearlyvolume`: `רום המים` (`maxdischarge_annual_peak_stage`) | Yearly (`P1Y`) | Unknown | m | m |
+
+Discharge is returned in m³/s and stage in metres, with no numeric unit
+rescaling. None of the five products uses `variant`. In `level_discharge`, the
+1960 to 1980 period resource uses an alternate Hebrew unit spelling
+(`מטר קוב/שניה` instead of `מ&#39;&#39;ק/שניה`), which produces a second `facts_id` under
+the same `series_id` while normalizing identically to `m3/s`.
+
+`hidrograph` publishes irregular instantaneous event breakpoints rather than a
+fixed-interval time series, so its `frequency` remains unknown. Adjacent
+breakpoint segments can share an identical timestamp where a segment end
+(`סיום קטע`) meets the next segment start (`התחלת קטע`) with different discharge
+or stage values; RivRetrieve preserves both rows verbatim without deduplication.
+
+`maxdischarge_yearlyvolume` publishes one annual record per station and
+hydrological year. RivRetrieve anchors each row&#39;s `time` to the hydrological-year
+start (`YYYY-10-01`) and preserves the verbatim peak measurement date and clock
+time in observation annotations. Because `רום המים` in this dataset records the
+water level concurrent with the annual peak discharge rather than a guaranteed
+annual maximum stage, `maxdischarge_annual_peak_stage` leaves `statistic`
+unknown.
+
+## Source annotations and missing values
+
+Each of the three source packages declares its own observation annotation schema:
+
+- **`il_iwa.level_discharge`**:
+  - `daily_volume_m3`: daily total runoff volume in cubic metres (`נפח יומי`),
+    which preserves non-zero low-flow volume on days where the 2-decimal rounded
+    daily mean discharge is `0.0`.
+  - `hydrological_year`: publisher hydrological year label (`שנה הידרולוגית`,
+    for example `2019/2020`).
+- **`il_iwa.hidrograph`**:
+  - `data_type`: verbatim Hebrew provenance qualifier (`סוג נתון`): `מדודים`
+    (measured) or `משוחזרים` (reconstructed).
+  - `flow_type`: verbatim Hebrew flow-regime qualifier (`סוג זרימה`), including
+    `תקין` (normal), `גאות` (flood), `ביוב` (sewage or wastewater), `אחר`
+    (other), and `תקין+אחר` (normal and other).
+  - `record_type`: verbatim Hebrew breakpoint role (`סוג רשומה`): `התחלת קטע`
+    (segment start), `נקודה פנימית` (interior point), or `סיום קטע` (segment
+    end).
+  - `hydrological_year`: publisher hydrological year label (`שנה הידרולוגית`).
+- **`il_iwa.maxdischarge_yearlyvolume`**:
+  - `hydrological_year`: publisher hydrological year label (`שנה הידרולוגית`).
+  - `peak_date`: verbatim peak measurement date (`תאריך המדידה`, `DD/MM/YYYY`),
+    or null on undated rows.
+  - `peak_time`: verbatim peak clock time (`שעת המדידה`, `HH:MM:SS`), or null on
+    undated rows.
+  - `annual_volume_mcm`: annual total runoff volume in million cubic metres
+    (`נפח שנתי (מלמ&#39;&#39;ק)`), including historical annual-volume-only rows whose
+    peak discharge and stage are null.
+  - `notes`: verbatim Hebrew remark (`הערות`), or null when blank.
+
+Pass `annotations=True` to `result.to_polars(...)` or `result.to_pandas(...)` to
+attach observation annotations to measured rows (reusing `result` from the
+opening example above):
+
+```python
+annotated = result.to_polars(annotations=True)
+cols = [&#34;time&#34;, &#34;value&#34;, &#34;daily_volume_m3&#34;, &#34;hydrological_year&#34;]
+print(annotated.select(cols).head(3).write_csv(), end=&#34;&#34;)
+```
+
+Output:
+
+```text
+time,value,daily_volume_m3,hydrological_year
+2020-01-01T00:00:00.000000,2.32,200206.08,2019/2020
+2020-01-02T00:00:00.000000,1.98,171093.33,2019/2020
+2020-01-03T00:00:00.000000,1.79,154955.09,2019/2020
+```
+
+Call `rr.annotations(result)` to inspect the declared schema summary and
+`unmeasured_count`, or `rr.annotations(result, schema=&#34;il_iwa.level_discharge&#34;)`
+to read the full slot table including unmeasured null rows. See
+[Source annotations](../usage.md#source-annotations) for general options.
+
+Dry zero-flow days (`value=0.0`, common in ephemeral desert wadis) remain
+measured rows. Source rows whose observation value is null are kept out of
+`result.data` and preserved as unmeasured annotation slots. Periods with no
+published rows return no records, and failed requests are reported in
+`result.issues` alongside any successful data.
+
+## How far back, how recent, time zone, and vertical reference
+
+All three datasets organise records by hydrological year running from 1 October
+through 30 September (`YYYY/YYYY+1`). As checked on 2026-12-19:
+
+- `level_discharge` spans hydrological years `1943/1944` to `2023/2024` across
+  eight period resources.
+- `hidrograph` spans `1943/1944` to `2023/2024` across four period resources.
+- `maxdischarge_yearlyvolume` publishes peak discharge records from `1943/1944`
+  to `2023/2024` in a single resource, plus earlier annual-volume-only rows
+  starting `1921/1922` at Jordan, Deganya (`31198`) that are preserved as
+  unmeasured annotation slots carrying `annual_volume_mcm`.
+
+These CKAN datasets are periodically updated historical archives rather than a
+real-time telemetry feed. Coverage at individual stations can be much shorter and
+can contain multi-year gaps.
+
+### Time zone and day definition
+
+Publisher metadata does not specify a time zone or daily aggregation window, so
+RivRetrieve returns `time_zone=&#34;unknown&#34;` and leaves `day_definition` unknown.
+Calling `rr.to_utc(result)` refuses conversion rather than guessing an offset.
+Empirical cross-checks between `hidrograph` and `level_discharge` daily volumes
+align with `00:00` to `24:00` calendar days rather than `08:00` to `08:00`, but
+`day_definition` remains unknown because the publisher does not state it.
+
+### Vertical reference and datum
+
+Neither `vertical_reference` nor `vertical_datum` is stated in the CKAN
+datasets. Jordan Valley gauges such as Jordan, Deganya (`31198`) report negative
+stage values around `-212 m` (elevation below sea level), whereas coastal and
+arid wadi gauges report positive values (for example `2.78` to `5.11 m` at
+`2105` and `99.36` to `99.68 m` at `60190`). Do not compare stage magnitudes
+across stations without confirming local datum information from the agency.
+
+## Terms and citation
+
+In the CKAN metadata, `hydro_station` declares Creative Commons Attribution
+(`cc-by`), and the three observation packages (`level_discharge`, `hidrograph`,
+`maxdischarge_yearlyvolume`) declare `other-open`, governed by the
+[Data.Gov.il Open Data License](https://data.gov.il/he/terms-of-use) (updated
+30/08/2025).
+
+The publisher&#39;s verbatim Hebrew attribution clause states:
+
+&gt; בשימוש במידע, עליך לציין את מקור המידע.
+
+In English, unofficially: when using the information, you must cite the source of
+the information. Unofficially, the Data.Gov.il Open Data License grants a
+worldwide, royalty-free, perpetual, non-exclusive licence for commercial and
+non-commercial reuse, distribution, and derivatives, subject to mandatory source
+attribution and prohibitions on misleading presentation or implying state
+endorsement. **The original Hebrew Data.Gov.il Open Data License is the only
+authoritative terms text; follow it directly when reusing or redistributing data.**
+
+Because the Data.Gov.il licence has no short standard identifier,
+`rr.describe(&#34;il_iwa&#34;)` and `result.provenance` carry the verbatim Hebrew
+attribution clause in `citation` and leave `license` unset (`None`), which
+triggers the informational `provenance.license_not_established` issue. Call
+`rr.provenance(&#34;il_iwa&#34;)` to inspect the verified verbatim Hebrew `terms`
+statements alongside `citation`.
+
+Suggested citation (RivRetrieve suggestion, not publisher wording; follow the
+original Hebrew Data.Gov.il licence terms above):
+
+&gt; Israel Water Authority, Hydrological Service, published on Israel&#39;s National Open Data Portal (Data.Gov.il, dataset `&lt;dataset&gt;`, accessed `YYYY-MM-DD`).
+
+See `rr.policy(&#34;il_iwa&#34;)` or [Request policies](../request-policies.md) for
+request pacing details.
+
+## Sources
+
+Publisher portal pages, datasets, and terms checked on 2026-12-17 through
+2026-12-19:
+
+- [Israel National Open Data Portal (Water Authority)](https://data.gov.il/organization/water_authority): agency organisation page and dataset list.
+- CKAN dataset pages: [`hydro_station`](https://data.gov.il/dataset/hydro_station), [`level_discharge`](https://data.gov.il/dataset/level_discharge), [`hidrograph`](https://data.gov.il/dataset/hidrograph), and [`maxdischarge_yearlyvolume`](https://data.gov.il/dataset/maxdischarge_yearlyvolume).
+- [Data.Gov.il Terms of Use and Open Data License](https://data.gov.il/he/terms-of-use): Data.Gov.il Open Data License updated 30/08/2025.
+
+The station counts describe the packaged catalogue. The examples were retrieved
+live on 2026-12-19. The [private verification archive](https://github.com/RivRetrieve/verification-evidence#readme)
+retains the captured inputs, the Caravan-IL hydrological cross-check (Caravan
+extension Israel, Version 4, DOI `10.5281/zenodo.7758516`), exact output,
+commands, and limitations.
+</textarea>
+
+<h1 id="israel-israel-water-authority">Israel: Israel Water Authority</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>il_iwa</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Israel</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>Government Authority for Water and Sewage (Israel Water Authority), Hydrological Service (השירות ההידרולוגי)</td>
+</tr>
+<tr>
+<td>Read from</td>
+<td>Israel National Open Data Portal CKAN DataStore (<code>data.gov.il/api/3/action/</code>)</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Discharge and stage</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>459 gauges from <code>hydro_station</code> (248 with verified non-null observations). Availability depends on quantity and period</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Hebrew station name, catchment drainage area (<code>km2</code>), plus six Hebrew extra fields (<code>extra=True</code>). Inspect with <code>rr.metadata_fields("il_iwa")</code>; see <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>No published numeric rate limit. Inspect with <code>rr.policy("il_iwa")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
+<td>History available</td>
+<td>Multi-period archive from hydrological year 1943/1944 to 2023/2024, plus annual-volume-only rows from 1921/1922; updated periodically rather than real-time</td>
+</tr>
+<tr>
+<td>Terms</td>
+<td>Data.Gov.il Open Data License with mandatory attribution. See <a href="#terms-and-citation">Terms and citation</a></td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://data.gov.il/organization/water_authority">Israel National Open Data Portal (Water Authority)</a></td>
+</tr>
+</tbody>
+</table>
+<p>RivRetrieve reads hydrometric datasets published by the Israel Water Authority on
+Israel's National Open Data Portal (<code>data.gov.il</code>). Retrieve one week of daily
+mean discharge at station <code>30120</code> (Senir, Ma'yan Barukh) in the Upper Jordan
+basin:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;il_iwa&quot;</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;30120&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">selection</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2020-01-01&quot;</span><span class="p">,</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2020-01-07&quot;</span><span class="p">,</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">,</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="nb">print</span><span class="p">([(</span><span class="n">issue</span><span class="o">.</span><span class="n">severity</span><span class="p">,</span> <span class="n">issue</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>time,time_zone,value,unit
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2020-01-01T00:00:00.000000,unknown,2.32,m3/s
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2020-01-02T00:00:00.000000,unknown,1.98,m3/s
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2020-01-03T00:00:00.000000,unknown,1.79,m3/s
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>7
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>[(&#39;info&#39;, &#39;provenance.license_not_established&#39;)]
+</span></code></pre></div>
+<p>The request returned seven daily mean discharge values in m³/s from January 1 to
+7, 2020, with the first three shown in the preview. Every timestamp carries
+<code>time_zone="unknown"</code> because the publisher does not state a time zone in the
+dataset metadata.</p>
+<p>The informational issue <code>provenance.license_not_established</code> appears because the
+Data.Gov.il Open Data License is a custom government licence without a short
+identifier, so <code>rr.describe("il_iwa")</code> and <code>result.provenance</code> leave <code>license</code>
+unset while recording the verbatim Hebrew attribution clause in <code>citation</code> (and
+<code>rr.provenance("il_iwa")</code> records the verified verbatim Hebrew terms statements).
+This informational issue does not report a failed retrieval. Check
+<a href="../../usage/#issues">issues</a> before interpreting a result.</p>
+<p><code>cache="bypass"</code> requests <code>data.gov.il</code> directly without reading or writing a
+local cache. This output was checked live on 2026-12-19. Published values can
+change if the agency updates its datasets, so a later retrieval need not
+reproduce this output identically. See <a href="../../usage/">Usage</a> for general selection
+and result handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p>The Hydrological Service (<code>השירות ההידרולוגי</code>), part of the Government Authority
+for Water and Sewage (Israel Water Authority), monitors surface water across
+Israel and publishes hydrometric tables under the <code>water_authority</code> organisation
+on Israel's National Open Data Portal (<code>data.gov.il</code>).</p>
+<p>The packaged catalogue contains 459 gauges from the <code>hydro_station</code> registry.
+Verified non-null observations were found at 248 of those gauges across the five
+supported products. The remaining 211 gauges have <code>unknown</code> availability and stay
+selectable in offline discovery, though being listed does not guarantee that a
+gauge has data for a given quantity or period.</p>
+<p>Station coordinates for 458 gauges are converted from Israel's statutory national
+grid (Israeli Transverse Mercator, <code>EPSG:2039</code>, which is unstated in the CKAN
+field metadata) to <code>EPSG:4326</code>. Station <code>17141</code> has missing coordinates in
+<code>hydro_station</code> and is packaged with <code>crs="unknown"</code>. Station metadata leaves
+core <code>water_body_name</code> and <code>elevation_m</code> null because <code>hydro_station</code> publishes
+a main-stream drainage basin (<code>תחום התנקזות של נחל ראשי</code>) instead of an
+individual watercourse and includes no station elevation column. Catchment area
+(<code>שטח היקוות (קמ''ר)</code>) is preserved verbatim in km², including undocumented
+values <code>99999</code> at karst headwater gauges <code>30110</code> (Banyas) and <code>30131</code> (Dan) and
+<code>0</code> at gauge <code>23103</code> (Haro'a). Pass <code>extra=True</code> to <code>rr.metadata(...)</code> for the
+six verbatim Hebrew extra columns, including the <code>שטח משותף</code> artificial
+disturbance flag (15 stations with at least 20% reservoir or diversion
+influence) and the informational-only operational status (<code>סטטוס תחנה נוכחי</code>,
+reflecting the 18 December 2026 snapshot). Call <code>rr.metadata_fields("il_iwa")</code>
+to inspect exact column names, types, and publisher notes.</p>
+<p>Current scope covers river discharge and stage from <code>level_discharge</code>,
+<code>hidrograph</code>, and <code>maxdischarge_yearlyvolume</code>. Springs (<code>spring_discharge</code>,
+<code>spring_monthly_volume</code>), spot water-quality and water-temperature records
+(<code>qual_per_hydro_station</code>, <code>jordan_hury_water_quality</code>), and lakes are outside
+the current scope. Direct CSV downloads from <code>e.data.gov.il</code> return <code>HTTP 403</code> to
+automated clients, so RivRetrieve reads the open CKAN DataStore JSON API
+(<code>package_show</code> and <code>datastore_search</code>) without credentials.</p>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>level_discharge</code>: <code>ספיקה יומית ממוצעת</code> (<code>level_discharge_daily_discharge</code>)</td>
+<td>Daily (<code>P1D</code>)</td>
+<td>Mean</td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>hidrograph</code>: <code>ספיקה</code> (<code>hidrograph_event_discharge</code>)</td>
+<td>Unknown</td>
+<td>Instantaneous</td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>hidrograph</code>: <code>רום המים</code> (<code>hidrograph_event_stage</code>)</td>
+<td>Unknown</td>
+<td>Instantaneous</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>maxdischarge_yearlyvolume</code>: <code>ספיקה מקסימלית</code> (<code>maxdischarge_annual_peak_discharge</code>)</td>
+<td>Yearly (<code>P1Y</code>)</td>
+<td>Maximum</td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>maxdischarge_yearlyvolume</code>: <code>רום המים</code> (<code>maxdischarge_annual_peak_stage</code>)</td>
+<td>Yearly (<code>P1Y</code>)</td>
+<td>Unknown</td>
+<td>m</td>
+<td>m</td>
+</tr>
+</tbody>
+</table>
+<p>Discharge is returned in m³/s and stage in metres, with no numeric unit
+rescaling. None of the five products uses <code>variant</code>. In <code>level_discharge</code>, the
+1960 to 1980 period resource uses an alternate Hebrew unit spelling
+(<code>מטר קוב/שניה</code> instead of <code>מ''ק/שניה</code>), which produces a second <code>facts_id</code> under
+the same <code>series_id</code> while normalizing identically to <code>m3/s</code>.</p>
+<p><code>hidrograph</code> publishes irregular instantaneous event breakpoints rather than a
+fixed-interval time series, so its <code>frequency</code> remains unknown. Adjacent
+breakpoint segments can share an identical timestamp where a segment end
+(<code>סיום קטע</code>) meets the next segment start (<code>התחלת קטע</code>) with different discharge
+or stage values; RivRetrieve preserves both rows verbatim without deduplication.</p>
+<p><code>maxdischarge_yearlyvolume</code> publishes one annual record per station and
+hydrological year. RivRetrieve anchors each row's <code>time</code> to the hydrological-year
+start (<code>YYYY-10-01</code>) and preserves the verbatim peak measurement date and clock
+time in observation annotations. Because <code>רום המים</code> in this dataset records the
+water level concurrent with the annual peak discharge rather than a guaranteed
+annual maximum stage, <code>maxdischarge_annual_peak_stage</code> leaves <code>statistic</code>
+unknown.</p>
+<h2 id="source-annotations-and-missing-values">Source annotations and missing values</h2>
+<p>Each of the three source packages declares its own observation annotation schema:</p>
+<ul>
+<li><strong><code>il_iwa.level_discharge</code></strong>:</li>
+<li><code>daily_volume_m3</code>: daily total runoff volume in cubic metres (<code>נפח יומי</code>),
+    which preserves non-zero low-flow volume on days where the 2-decimal rounded
+    daily mean discharge is <code>0.0</code>.</li>
+<li><code>hydrological_year</code>: publisher hydrological year label (<code>שנה הידרולוגית</code>,
+    for example <code>2019/2020</code>).</li>
+<li><strong><code>il_iwa.hidrograph</code></strong>:</li>
+<li><code>data_type</code>: verbatim Hebrew provenance qualifier (<code>סוג נתון</code>): <code>מדודים</code>
+    (measured) or <code>משוחזרים</code> (reconstructed).</li>
+<li><code>flow_type</code>: verbatim Hebrew flow-regime qualifier (<code>סוג זרימה</code>), including
+    <code>תקין</code> (normal), <code>גאות</code> (flood), <code>ביוב</code> (sewage or wastewater), <code>אחר</code>
+    (other), and <code>תקין+אחר</code> (normal and other).</li>
+<li><code>record_type</code>: verbatim Hebrew breakpoint role (<code>סוג רשומה</code>): <code>התחלת קטע</code>
+    (segment start), <code>נקודה פנימית</code> (interior point), or <code>סיום קטע</code> (segment
+    end).</li>
+<li><code>hydrological_year</code>: publisher hydrological year label (<code>שנה הידרולוגית</code>).</li>
+<li><strong><code>il_iwa.maxdischarge_yearlyvolume</code></strong>:</li>
+<li><code>hydrological_year</code>: publisher hydrological year label (<code>שנה הידרולוגית</code>).</li>
+<li><code>peak_date</code>: verbatim peak measurement date (<code>תאריך המדידה</code>, <code>DD/MM/YYYY</code>),
+    or null on undated rows.</li>
+<li><code>peak_time</code>: verbatim peak clock time (<code>שעת המדידה</code>, <code>HH:MM:SS</code>), or null on
+    undated rows.</li>
+<li><code>annual_volume_mcm</code>: annual total runoff volume in million cubic metres
+    (<code>נפח שנתי (מלמ''ק)</code>), including historical annual-volume-only rows whose
+    peak discharge and stage are null.</li>
+<li><code>notes</code>: verbatim Hebrew remark (<code>הערות</code>), or null when blank.</li>
+</ul>
+<p>Pass <code>annotations=True</code> to <code>result.to_polars(...)</code> or <code>result.to_pandas(...)</code> to
+attach observation annotations to measured rows (reusing <code>result</code> from the
+opening example above):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">annotated</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">to_polars</span><span class="p">(</span><span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;daily_volume_m3&quot;</span><span class="p">,</span> <span class="s2">&quot;hydrological_year&quot;</span><span class="p">]</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">annotated</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">cols</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>time,value,daily_volume_m3,hydrological_year
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>2020-01-01T00:00:00.000000,2.32,200206.08,2019/2020
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>2020-01-02T00:00:00.000000,1.98,171093.33,2019/2020
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>2020-01-03T00:00:00.000000,1.79,154955.09,2019/2020
+</span></code></pre></div>
+<p>Call <code>rr.annotations(result)</code> to inspect the declared schema summary and
+<code>unmeasured_count</code>, or <code>rr.annotations(result, schema="il_iwa.level_discharge")</code>
+to read the full slot table including unmeasured null rows. See
+<a href="../../usage/#source-annotations">Source annotations</a> for general options.</p>
+<p>Dry zero-flow days (<code>value=0.0</code>, common in ephemeral desert wadis) remain
+measured rows. Source rows whose observation value is null are kept out of
+<code>result.data</code> and preserved as unmeasured annotation slots. Periods with no
+published rows return no records, and failed requests are reported in
+<code>result.issues</code> alongside any successful data.</p>
+<h2 id="how-far-back-how-recent-time-zone-and-vertical-reference">How far back, how recent, time zone, and vertical reference</h2>
+<p>All three datasets organise records by hydrological year running from 1 October
+through 30 September (<code>YYYY/YYYY+1</code>). As checked on 2026-12-19:</p>
+<ul>
+<li><code>level_discharge</code> spans hydrological years <code>1943/1944</code> to <code>2023/2024</code> across
+  eight period resources.</li>
+<li><code>hidrograph</code> spans <code>1943/1944</code> to <code>2023/2024</code> across four period resources.</li>
+<li><code>maxdischarge_yearlyvolume</code> publishes peak discharge records from <code>1943/1944</code>
+  to <code>2023/2024</code> in a single resource, plus earlier annual-volume-only rows
+  starting <code>1921/1922</code> at Jordan, Deganya (<code>31198</code>) that are preserved as
+  unmeasured annotation slots carrying <code>annual_volume_mcm</code>.</li>
+</ul>
+<p>These CKAN datasets are periodically updated historical archives rather than a
+real-time telemetry feed. Coverage at individual stations can be much shorter and
+can contain multi-year gaps.</p>
+<h3 id="time-zone-and-day-definition">Time zone and day definition</h3>
+<p>Publisher metadata does not specify a time zone or daily aggregation window, so
+RivRetrieve returns <code>time_zone="unknown"</code> and leaves <code>day_definition</code> unknown.
+Calling <code>rr.to_utc(result)</code> refuses conversion rather than guessing an offset.
+Empirical cross-checks between <code>hidrograph</code> and <code>level_discharge</code> daily volumes
+align with <code>00:00</code> to <code>24:00</code> calendar days rather than <code>08:00</code> to <code>08:00</code>, but
+<code>day_definition</code> remains unknown because the publisher does not state it.</p>
+<h3 id="vertical-reference-and-datum">Vertical reference and datum</h3>
+<p>Neither <code>vertical_reference</code> nor <code>vertical_datum</code> is stated in the CKAN
+datasets. Jordan Valley gauges such as Jordan, Deganya (<code>31198</code>) report negative
+stage values around <code>-212 m</code> (elevation below sea level), whereas coastal and
+arid wadi gauges report positive values (for example <code>2.78</code> to <code>5.11 m</code> at
+<code>2105</code> and <code>99.36</code> to <code>99.68 m</code> at <code>60190</code>). Do not compare stage magnitudes
+across stations without confirming local datum information from the agency.</p>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>In the CKAN metadata, <code>hydro_station</code> declares Creative Commons Attribution
+(<code>cc-by</code>), and the three observation packages (<code>level_discharge</code>, <code>hidrograph</code>,
+<code>maxdischarge_yearlyvolume</code>) declare <code>other-open</code>, governed by the
+<a href="https://data.gov.il/he/terms-of-use">Data.Gov.il Open Data License</a> (updated
+30/08/2025).</p>
+<p>The publisher's verbatim Hebrew attribution clause states:</p>
+<blockquote>
+<p>בשימוש במידע, עליך לציין את מקור המידע.</p>
+</blockquote>
+<p>In English, unofficially: when using the information, you must cite the source of
+the information. Unofficially, the Data.Gov.il Open Data License grants a
+worldwide, royalty-free, perpetual, non-exclusive licence for commercial and
+non-commercial reuse, distribution, and derivatives, subject to mandatory source
+attribution and prohibitions on misleading presentation or implying state
+endorsement. <strong>The original Hebrew Data.Gov.il Open Data License is the only
+authoritative terms text; follow it directly when reusing or redistributing data.</strong></p>
+<p>Because the Data.Gov.il licence has no short standard identifier,
+<code>rr.describe("il_iwa")</code> and <code>result.provenance</code> carry the verbatim Hebrew
+attribution clause in <code>citation</code> and leave <code>license</code> unset (<code>None</code>), which
+triggers the informational <code>provenance.license_not_established</code> issue. Call
+<code>rr.provenance("il_iwa")</code> to inspect the verified verbatim Hebrew <code>terms</code>
+statements alongside <code>citation</code>.</p>
+<p>Suggested citation (RivRetrieve suggestion, not publisher wording; follow the
+original Hebrew Data.Gov.il licence terms above):</p>
+<blockquote>
+<p>Israel Water Authority, Hydrological Service, published on Israel's National Open Data Portal (Data.Gov.il, dataset <code>&lt;dataset&gt;</code>, accessed <code>YYYY-MM-DD</code>).</p>
+</blockquote>
+<p>See <code>rr.policy("il_iwa")</code> or <a href="../../request-policies/">Request policies</a> for
+request pacing details.</p>
+<h2 id="sources">Sources</h2>
+<p>Publisher portal pages, datasets, and terms checked on 2026-12-17 through
+2026-12-19:</p>
+<ul>
+<li><a href="https://data.gov.il/organization/water_authority">Israel National Open Data Portal (Water Authority)</a>: agency organisation page and dataset list.</li>
+<li>CKAN dataset pages: <a href="https://data.gov.il/dataset/hydro_station"><code>hydro_station</code></a>, <a href="https://data.gov.il/dataset/level_discharge"><code>level_discharge</code></a>, <a href="https://data.gov.il/dataset/hidrograph"><code>hidrograph</code></a>, and <a href="https://data.gov.il/dataset/maxdischarge_yearlyvolume"><code>maxdischarge_yearlyvolume</code></a>.</li>
+<li><a href="https://data.gov.il/he/terms-of-use">Data.Gov.il Terms of Use and Open Data License</a>: Data.Gov.il Open Data License updated 30/08/2025.</li>
+</ul>
+<p>The station counts describe the packaged catalogue. The examples were retrieved
+live on 2026-12-19. The <a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>
+retains the captured inputs, the Caravan-IL hydrological cross-check (Caravan
+extension Israel, Version 4, DOI <code>10.5281/zenodo.7758516</code>), exact output,
+commands, and limitations.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

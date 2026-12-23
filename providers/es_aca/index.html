@@ -1,0 +1,3254 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for downloading global river gauge data">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/es_aca/">
+      
+      
+        <link rel="prev" href="../si_arso/">
+      
+      
+        <link rel="next" href="../es_cedex/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Spain (Catalonia, ACA) - RivRetrieve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#spain-catalonia-agencia-catalana-de-laigua" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Spain (Catalonia, ACA)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ar_ina/" class="md-tabs__link">
+          
+  
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_snih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (SNIH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_bayern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Bavaria, LfU GKD Bayern)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_niwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_rlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../is_imo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceland (IMO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../il_iwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Israel (Water Authority)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_bolzano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (South Tyrol, Bolzano)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_piemonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Piedmont, ARPA Piemonte)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_sir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lv_lvgmc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latvia (LVĢMC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (Catalonia, ACA)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (Catalonia, ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What you can retrieve">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#series-variants-and-continuous-5-minute-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Series variants and continuous 5-minute identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preserved-duplicates-negative-stages-and-raw-outliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preserved duplicates, negative stages, and raw outliers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#excluded-upstream-views-and-quantities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Excluded upstream views and quantities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#station-metadata-caveats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Station metadata caveats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-time-zones-and-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, time zones and availability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_cedex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (MITECO & CEDEX)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../se_smhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweden (SMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_ea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (England, Environment Agency)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usgs_nwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What you can retrieve">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#series-variants-and-continuous-5-minute-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Series variants and continuous 5-minute identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preserved-duplicates-negative-stages-and-raw-outliers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preserved duplicates, negative stages, and raw outliers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#excluded-upstream-views-and-quantities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Excluded upstream views and quantities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#station-metadata-caveats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Station metadata caveats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-time-zones-and-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, time zones and availability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Spain (Catalonia): Agència Catalana de l&#39;Aigua
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `es_aca` |
+| Country | Spain (Catalonia) |
+| Published by | Agència Catalana de l&#39;Aigua (ACA), Generalitat de Catalunya |
+| Read from | Generalitat de Catalunya Socrata Open Data portal (`analisi.transparenciacatalunya.cat` views `hprm-xuw7`, `mmzz-keb8`, `9evs-b5nk`) and ACA OGC WFS (`sig.gencat.cat/ows/AIGUA/wfs` layer `AIGUA:AIGUA_XARXES_CONTROL_AUTO`) |
+| Quantities | Discharge, stage |
+| Stations in the catalogue | 91 `EA*` river gauging stations (310 station-product pairs). Availability depends on station, quantity, and period |
+| Station metadata | Station name (`DESC_ESTACION`), plus extra WFS fields `DESC_CUENCA`, `DESC_SUBCUENCA`, `DESC_TERMINO_MUNICIPAL`, `DESC_TIPO_ESTACION`, and `Superfície de conca drenada` (unstated unit). Core `water_body_name`, `elevation_m`, and `drainage_area_km2` are null. See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None |
+| Request policy | `analisi.transparenciacatalunya.cat/robots.txt` declares `Crawl-delay: 1`. Inspect with `rr.policy(&#34;es_aca&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
+| Licence stated by publisher | Socrata views set `licenseId: &#34;SEE_TERMS_OF_USE&#34;` (no short licence identifier; `result.provenance.license` is `None`). Reuse is governed by Generalitat de Catalunya *Avís legal* and *Llicència oberta d&#39;ús d&#39;informació - Catalunya* (Law 37/2007) with mandatory source attribution, last update date, and no sublicensing |
+| Agency documentation | [ACA](https://aca.gencat.cat/ca/inici), [Daily Socrata view (`hprm-xuw7`)](https://analisi.transparenciacatalunya.cat/d/hprm-xuw7), [5-minute Socrata view 1996-2009 (`mmzz-keb8`)](https://analisi.transparenciacatalunya.cat/d/mmzz-keb8), [5-minute Socrata view 2010-2019 (`9evs-b5nk`)](https://analisi.transparenciacatalunya.cat/d/9evs-b5nk), [Dades Obertes Llicències](https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies), [Avís legal](https://web.gencat.cat/ca/avis-legal), [ACA WFS DescribeFeatureType](https://sig.gencat.cat/ows/AIGUA/wfs?SERVICE=WFS&amp;REQUEST=DescribeFeatureType&amp;VERSION=2.0.0&amp;TYPENAMES=AIGUA:AIGUA_XARXES_CONTROL_AUTO) |
+
+Retrieve six days of daily mean discharge at station `EA089`,
+*Aforament - Qualitat - Fogars de la Selva (Can Simó)* on La Tordera, together
+with ACA&#39;s validation-level annotation:
+
+```python
+import rivretrieve as rr
+
+selection = rr.find(
+    provider=&#34;es_aca&#34;,
+    station=&#34;EA089&#34;,
+    quantity=&#34;discharge&#34;,
+    frequency=&#34;P1D&#34;,
+)
+
+result = rr.fetch(selection, start=&#34;2018-05-15&#34;, end=&#34;2018-05-20&#34;, cache=&#34;bypass&#34;)
+
+preview = result.to_polars(annotations=True).select(
+    &#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;, &#34;nivell_qualitat&#34;
+)
+print(preview.write_csv(), end=&#34;&#34;)
+
+print(result.data.height)
+print([(issue.severity, issue.code) for issue in result.issues])
+```
+
+Output:
+
+```text
+time,time_zone,value,unit,nivell_qualitat
+2018-05-15T00:00:00.000000,unknown,8.846,m3/s,NQ_REV1
+2018-05-16T00:00:00.000000,unknown,6.653,m3/s,NQ_REV1
+2018-05-17T00:00:00.000000,unknown,5.593,m3/s,NQ_REV1
+2018-05-18T00:00:00.000000,unknown,4.876,m3/s,NQ_REV1
+2018-05-19T00:00:00.000000,unknown,4.808,m3/s,NQ_REV1
+2018-05-20T00:00:00.000000,unknown,4.672,m3/s,NQ_REV1
+6
+[(&#39;info&#39;, &#39;provenance.license_not_established&#39;)]
+```
+
+The request returned six validated daily mean discharge values (`NQ_REV1`) in
+`m3/s` with `time_zone=&#34;unknown&#34;` because ACA does not state the UTC offset or
+daily aggregation boundary of these records. The informational issue
+`provenance.license_not_established` means Socrata sets
+`licenseId: &#34;SEE_TERMS_OF_USE&#34;` without a short licence identifier; retrieval
+succeeded, and reuse remains subject to Generalitat de Catalunya&#39;s attribution
+terms (see [Terms and citation](#terms-and-citation)). `cache=&#34;bypass&#34;`
+queries ACA directly without reading or writing a local cache. This output was
+checked live on 2026-12-23. A successful example does not guarantee continuous
+coverage across other stations, series, or periods. See [Usage](../usage.md)
+for selection, caching, and result handling.
+
+## Who measures, and who publishes
+
+The **Agència Catalana de l&#39;Aigua (ACA)**, part of the Generalitat de
+Catalunya, operates the hydrometric network for Catalonia&#39;s internal river
+basins (*Conques Internes de Catalunya*, including the Muga, Fluvià, Ter,
+Tordera, Besòs, Llobregat, Foix, Gaià, and Francolí basins). ACA publishes
+river observations on the Generalitat de Catalunya Socrata Open Data portal
+(`analisi.transparenciacatalunya.cat`) and station geometry through its OGC
+WFS service (`sig.gencat.cat/ows/AIGUA/wfs`). No API key or registration is
+required.
+
+`es_aca` covers Catalonia&#39;s internal river basins plus three non-overlapping
+ACA-operated gauges on the Riu de Siurana (`EA041`, `EA111`, `EA112`, listed
+under `L&#39;EBRE` / `Riu de Siurana` in ACA&#39;s network). Spain&#39;s inter-community
+river basins (such as the main Ebro basin managed by MITECO and CEDEX) are
+outside ACA&#39;s internal network and tracked separately under [`es_cedex`](es_cedex.md).
+
+Station identifiers (`station_id`) use ACA&#39;s `EA*` river-gauge codes (for
+example `EA089` or composite codes such as `EA066_C4066`). The packaged
+catalogue holds **91 river gauging stations** matched one-to-one with ACA WFS
+layer `AIGUA:AIGUA_XARXES_CONTROL_AUTO`, with coordinates transformed from
+`EPSG:25831` (ETRS89 / UTM zone 31N) to `EPSG:4326`:
+
+- Retains all 20 composite `EA*_*` river-gauge codes verbatim, the 3
+  ACA-operated Riu de Siurana gauges (`EA041`, `EA111`, `EA112`), 2
+  `Qualitat Superficials` stations that publish river discharge and stage
+  (`EA074`, `EA125`), and retired station `EA072a`.
+- Excludes reservoir stations (`E01` through `E18`).
+
+## What you can retrieve
+
+RivRetrieve reads three clean ACA Socrata views: `hprm-xuw7` for daily mean
+river discharge and stage (`2000-01-01` to present), and the paired historical
+5-minute views `mmzz-keb8` (`1996-01-01` to `2009-12-31`) and `9evs-b5nk`
+(`2010-01-01` to `2019-12-31`). Across the 91 stations, the catalogue contains
+310 station-product pairs: 88 `daily_discharge`, 89 `daily_stage`, 67
+`5min_discharge`, and 66 `5min_stage`. A station being listed does not
+guarantee that it has observations for every requested period.
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `Cabal riu` (`daily_discharge`, `variant=&lt;codi_variable&gt;`, `hprm-xuw7`) | `P1D` | Mean | `m³/s` | `m3/s` |
+| `stage` | `Nivell riu` (`daily_stage`, `variant=&lt;codi_variable&gt;`, `hprm-xuw7`) | `P1D` | Mean | `m` | `m` |
+| `discharge` | `Cabal riu` (`5min_discharge`, `variant=&lt;codi_variable&gt;`, `mmzz-keb8` + `9evs-b5nk`) | `PT5M` | Unknown | `m³/s` | `m3/s` |
+| `stage` | `Nivell riu` (`5min_stage`, `variant=&lt;codi_variable&gt;`, `mmzz-keb8` + `9evs-b5nk`) | `PT5M` | Unknown | `m` | `m` |
+
+RivRetrieve keeps ACA&#39;s numeric values unchanged without unit rescaling
+(`m³/s` maps to `m3/s` and `m` stays `m`). ACA does not state the aggregation
+statistic of the 5-minute feeds or the vertical reference and datum of stage
+readings, so those fields remain `Unknown`.
+
+### Series variants and continuous 5-minute identity
+
+ACA identifies individual measurement streams with `codi_variable`. Because
+some stations monitor parallel channels or derivations under the same
+`station_id` and quantity, RivRetrieve exposes every published `codi_variable`
+as a distinct series (`variant=&lt;codi_variable&gt;`) instead of merging them:
+
+- At `EA012` (*Riu Muga*), `daily_stage` separates main-channel stage
+  (`4140593`, *Nivell riu Muga*) from the fish-ladder channel (`4140594`).
+- At `EA066_C4066` and `EA078_C4078` (*Riu Llobregat*), `daily_discharge`
+  separates in-channel river discharge (`4168261`, `4290751`) from combined
+  river-plus-canal totals (`4369160`, `4429176`).
+
+Across the `2009-12-31` / `2010-01-01` split between `mmzz-keb8` and
+`9evs-b5nk`, continuous `_BDX` 5-minute series share one series identity so
+multi-year queries across 2009 and 2010 stitch into a single series per
+`codi_variable`.
+
+### Preserved duplicates, negative stages, and raw outliers
+
+RivRetrieve preserves every published finite row verbatim in source order
+without deduplicating, filtering, or ranking `nivell_qualitat`:
+
+- `hprm-xuw7` contains occasional exact duplicate rows.
+- `9evs-b5nk` contains co-published multi-revision rows at the same timestamp
+  with differing values (for example `EA026` on `2018-10-28` publishes both
+  `0.181 m` under `NQ_REV1` and `1.810 m` under `NQ_REV0` at `10:45`).
+- Raw archives also include negative local stages and extreme outliers. Inspect
+  `nivell_qualitat` and apply study-appropriate quality control before
+  analysis.
+
+### Excluded upstream views and quantities
+
+- **2020-present 5-minute view (`3yr3-vq6y`):** Excluded from RivRetrieve
+  because clean values and 1000x inflated values coexist under identical
+  `m³/s` and `m` unit labels across stations, variables, and dates with no
+  flag distinguishing them (for example on `2024-05-15`, `EA004` publishes
+  clean discharge alongside 1000x inflated stage, while `EA110` switches
+  between clean and 1000x inflated values from day to day). Silent rescaling
+  is unsafe. Use `daily_discharge` and `daily_stage` (`hprm-xuw7`) for
+  post-2019 ACA observations.
+- **Other exclusions:** Deprecated view `2bwe-vgpr`, reservoir stations (`E01`
+  to `E18`), groundwater and piezometer records, meteorological variables,
+  river water temperature (absent from these Socrata views and held in ACA&#39;s
+  separate analytical quality network in SDIM), and ACA&#39;s SDIM portal
+  (pre-2000 daily archive) are excluded.
+
+### Station metadata caveats
+
+Inspect available station-metadata columns with `rr.metadata_fields(&#34;es_aca&#34;)`
+and [Fields by provider](../station-metadata.md#fields-by-provider). Neither
+Socrata nor ACA WFS publishes a standalone river-name or station-elevation
+field, so core `water_body_name` and `elevation_m` are null. Catchment
+drainage area (`Superfície de conca drenada`, populated on 90 of 91 stations
+and null on retired `EA072a`) stays as an extra column with `source_unit=None`
+rather than core `drainage_area_km2` because ACA&#39;s WFS leaves
+`COD_UNIDAD_MEDIDA` null and no official ACA schema declares `km²`.
+
+## Source annotations
+
+ACA&#39;s observation validation level (`nivell_qualitat`) is preserved under the
+declared observation annotation schema `es_aca.quality`:
+
+- `NQ_REV1`: Validated data (*dades validades*).
+- `NQ_CEDEX`: Manual data validated in hydrological yearbooks (*dades manuals
+  procedents de l&#39;anuari d&#39;aforaments*).
+- `NQ_MAN`: Manual or direct field measurement (*dades manuals / mesura
+  directa*).
+- `NQ_REV0`: Unreviewed automatic data (*dades automàtiques sense validar*).
+- `null`: Validation level omitted by ACA on that row.
+
+RivRetrieve keeps `nivell_qualitat` verbatim without ranking or dropping rows.
+Use `rr.annotations(result)` to inspect attached schemas and
+`result.to_polars(annotations=True)` or `result.to_pandas(annotations=True)`
+to join `nivell_qualitat` onto observation rows; see
+[Usage](../usage.md#source-annotations).
+
+## Time, time zones and availability
+
+- **Time zones and day boundaries:** Both daily and 5-minute observations carry
+  `time_zone=&#34;unknown&#34;` because ACA does not publish whether timestamps use UTC
+  or `Europe/Madrid` local time, nor the daily aggregation cut-off (leaving
+  `day_definition` unset in `rr.series(...)`).
+- **Clock-jittered 5-minute timestamps:** Some historical 5-minute records
+  carry off-grid minute labels (for example `00:01` at `EA101` on `2008-05-15`);
+  RivRetrieve preserves published timestamps verbatim without rounding.
+- **Archive reach:** Daily records (`hprm-xuw7`) run from `2000-01-01` to the
+  present (updated daily). Historical 5-minute records run from `1996-01-01`
+  through `2019-12-31` (`mmzz-keb8` and `9evs-b5nk`). 5-minute requests wholly
+  before `1996-01-01` or after `2019-12-31` return empty results (`&#34;no_match&#34;`
+  on fresh queries, or `&#34;empty&#34;` for previously cached concrete series).
+- **Missing observations, empty windows, and failures:** ACA encodes missing
+  observations by omitting rows across all three views (zero rows
+  carry `valor = null`). If ACA ever returns an unexpected `null`, blank, or
+  non-finite `valor`, RivRetrieve fails closed with
+  `source.unsupported_structure` instead of emitting a `null` float in
+  `result.data` (whereas `nivell_qualitat` annotations may be `null`). Absent
+  rows, empty windows (`&#34;no_match&#34;` / `&#34;empty&#34;`), and failed HTTP requests
+  remain distinct in `result.issues` and series outcomes.
+- **Caching:** `cache=&#34;bypass&#34;` (the default) queries ACA directly;
+  `cache=&#34;reuse&#34;` stores and serves completed windows locally; `cache=&#34;refresh&#34;`
+  re-downloads cached intervals. See [Usage](../usage.md).
+
+## Terms and citation
+
+Generalitat de Catalunya governs reuse of these datasets through its *Avís
+legal* and *Llicència oberta d&#39;ús d&#39;informació - Catalunya* under Spanish Law
+37/2007 on public-sector information reuse. Excerpts from the official Catalan
+terms:
+
+&gt; Es permet la reutilització de documents i dades d’acord amb la Llei 37/2007,
+&gt; de 16 de novembre, sobre reutilització de la informació del sector públic.
+&gt; L’autorització comporta la cessió gratuïta i no exclusiva dels drets de
+&gt; propietat intel·lectual necessaris per dur a terme activitats de reproducció,
+&gt; distribució, comunicació pública o transformació, segons la Llicència oberta
+&gt; d’ús d’informació – Catalunya o la llicència CC0 de Creative Commons, sempre
+&gt; que no contradiguin la llicència específica d’una obra, que prevaldrà.
+
+&gt; Cal citar la font de la informació de la manera següent: Generalitat de
+&gt; Catalunya. Departament de [nom departament]. [organisme autònom, empresa
+&gt; pública], llevat dels casos en què hi hagi una llicència específica, on caldrà
+&gt; reconèixer-ne l&#39;autoria i la titularitat dels drets d&#39;explotació.
+&gt; S’ha d’informar de la darrera data d’actualització de la informació.
+&gt; No es pot alterar el contingut de la informació.
+&gt; No es pot desnaturalitzar el sentit de la informació.
+&gt; No s’autoritza el subllicenciament de les dades.
+
+In English (RivRetrieve summary): free, non-exclusive worldwide reuse,
+distribution, and creation of derivative works are permitted, provided you cite
+the source, state the last update date of the information, avoid altering the
+content or distorting its meaning, and do not sublicense the data. Because the
+Socrata view metadata sets `licenseId: &#34;SEE_TERMS_OF_USE&#34;` without a short
+licence identifier, `result.provenance.license` is `None` (and
+`rr.describe(&#34;es_aca&#34;)` omits a top-level `license` key), while
+`result.provenance.citation` and `rr.describe(&#34;es_aca&#34;)[&#34;citation&#34;]` carry the
+verbatim Catalan attribution instruction.
+
+**Suggested citation** (composed by RivRetrieve to follow Generalitat de
+Catalunya&#39;s attribution format, rather than a verbatim template issued by ACA):
+
+&gt; Generalitat de Catalunya. Departament de Territori, Habitatge i Transició
+&gt; Ecològica. Agència Catalana de l&#39;Aigua (ACA). *Cabal i nivell dels rius*
+&gt; (Dades Obertes de Catalunya, `analisi.transparenciacatalunya.cat`). Last
+&gt; updated [date]; retrieved via RivRetrieve on [date], station [station_id].
+
+## Sources
+
+Official publisher pages and endpoints checked on 2026-12-23:
+
+- [Agència Catalana de l&#39;Aigua (ACA)](https://aca.gencat.cat/ca/inici): agency
+  overview and legal footer.
+- [Daily river discharge and stage (`hprm-xuw7`)](https://analisi.transparenciacatalunya.cat/d/hprm-xuw7):
+  daily Socrata dataset (`2000-01-01` to present).
+- [5-minute river discharge and stage 1996-2009 (`mmzz-keb8`)](https://analisi.transparenciacatalunya.cat/d/mmzz-keb8)
+  and [2010-2019 (`9evs-b5nk`)](https://analisi.transparenciacatalunya.cat/d/9evs-b5nk):
+  historical 5-minute Socrata datasets.
+- [ACA OGC WFS DescribeFeatureType (`AIGUA:AIGUA_XARXES_CONTROL_AUTO`)](https://sig.gencat.cat/ows/AIGUA/wfs?SERVICE=WFS&amp;REQUEST=DescribeFeatureType&amp;VERSION=2.0.0&amp;TYPENAMES=AIGUA:AIGUA_XARXES_CONTROL_AUTO):
+  station registry schema and `EPSG:25831` coordinates.
+- [Dades Obertes Llicències](https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies)
+  and [Avís legal](https://web.gencat.cat/ca/avis-legal): reuse conditions and
+  attribution format.
+
+Station (`91`) and station-product (`310`) counts describe the packaged
+catalogue snapshot (`2026-12-22`). The opening example was checked live on
+2026-12-23 and does not establish continuous coverage across other dates or
+stations. The [private verification archive](https://github.com/RivRetrieve/verification-evidence#readme)
+and [provider port record](https://github.com/RivRetrieve/RivRetrieve/issues/542)
+retain source checks, verification evidence, and scope limits.
+</textarea>
+
+<h1 id="spain-catalonia-agencia-catalana-de-laigua">Spain (Catalonia): Agència Catalana de l'Aigua</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>es_aca</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Spain (Catalonia)</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>Agència Catalana de l'Aigua (ACA), Generalitat de Catalunya</td>
+</tr>
+<tr>
+<td>Read from</td>
+<td>Generalitat de Catalunya Socrata Open Data portal (<code>analisi.transparenciacatalunya.cat</code> views <code>hprm-xuw7</code>, <code>mmzz-keb8</code>, <code>9evs-b5nk</code>) and ACA OGC WFS (<code>sig.gencat.cat/ows/AIGUA/wfs</code> layer <code>AIGUA:AIGUA_XARXES_CONTROL_AUTO</code>)</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Discharge, stage</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>91 <code>EA*</code> river gauging stations (310 station-product pairs). Availability depends on station, quantity, and period</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name (<code>DESC_ESTACION</code>), plus extra WFS fields <code>DESC_CUENCA</code>, <code>DESC_SUBCUENCA</code>, <code>DESC_TERMINO_MUNICIPAL</code>, <code>DESC_TIPO_ESTACION</code>, and <code>Superfície de conca drenada</code> (unstated unit). Core <code>water_body_name</code>, <code>elevation_m</code>, and <code>drainage_area_km2</code> are null. See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td><code>analisi.transparenciacatalunya.cat/robots.txt</code> declares <code>Crawl-delay: 1</code>. Inspect with <code>rr.policy("es_aca")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
+<td>Licence stated by publisher</td>
+<td>Socrata views set <code>licenseId: "SEE_TERMS_OF_USE"</code> (no short licence identifier; <code>result.provenance.license</code> is <code>None</code>). Reuse is governed by Generalitat de Catalunya <em>Avís legal</em> and <em>Llicència oberta d'ús d'informació - Catalunya</em> (Law 37/2007) with mandatory source attribution, last update date, and no sublicensing</td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://aca.gencat.cat/ca/inici">ACA</a>, <a href="https://analisi.transparenciacatalunya.cat/d/hprm-xuw7">Daily Socrata view (<code>hprm-xuw7</code>)</a>, <a href="https://analisi.transparenciacatalunya.cat/d/mmzz-keb8">5-minute Socrata view 1996-2009 (<code>mmzz-keb8</code>)</a>, <a href="https://analisi.transparenciacatalunya.cat/d/9evs-b5nk">5-minute Socrata view 2010-2019 (<code>9evs-b5nk</code>)</a>, <a href="https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies">Dades Obertes Llicències</a>, <a href="https://web.gencat.cat/ca/avis-legal">Avís legal</a>, <a href="https://sig.gencat.cat/ows/AIGUA/wfs?SERVICE=WFS&amp;REQUEST=DescribeFeatureType&amp;VERSION=2.0.0&amp;TYPENAMES=AIGUA:AIGUA_XARXES_CONTROL_AUTO">ACA WFS DescribeFeatureType</a></td>
+</tr>
+</tbody>
+</table>
+<p>Retrieve six days of daily mean discharge at station <code>EA089</code>,
+<em>Aforament - Qualitat - Fogars de la Selva (Can Simó)</em> on La Tordera, together
+with ACA's validation-level annotation:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;es_aca&quot;</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;EA089&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2018-05-15&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2018-05-20&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">to_polars</span><span class="p">(</span><span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="s2">&quot;nivell_qualitat&quot;</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nb">print</span><span class="p">([(</span><span class="n">issue</span><span class="o">.</span><span class="n">severity</span><span class="p">,</span> <span class="n">issue</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>time,time_zone,value,unit,nivell_qualitat
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2018-05-15T00:00:00.000000,unknown,8.846,m3/s,NQ_REV1
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2018-05-16T00:00:00.000000,unknown,6.653,m3/s,NQ_REV1
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2018-05-17T00:00:00.000000,unknown,5.593,m3/s,NQ_REV1
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>2018-05-18T00:00:00.000000,unknown,4.876,m3/s,NQ_REV1
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>2018-05-19T00:00:00.000000,unknown,4.808,m3/s,NQ_REV1
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>2018-05-20T00:00:00.000000,unknown,4.672,m3/s,NQ_REV1
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>6
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>[(&#39;info&#39;, &#39;provenance.license_not_established&#39;)]
+</span></code></pre></div>
+<p>The request returned six validated daily mean discharge values (<code>NQ_REV1</code>) in
+<code>m3/s</code> with <code>time_zone="unknown"</code> because ACA does not state the UTC offset or
+daily aggregation boundary of these records. The informational issue
+<code>provenance.license_not_established</code> means Socrata sets
+<code>licenseId: "SEE_TERMS_OF_USE"</code> without a short licence identifier; retrieval
+succeeded, and reuse remains subject to Generalitat de Catalunya's attribution
+terms (see <a href="#terms-and-citation">Terms and citation</a>). <code>cache="bypass"</code>
+queries ACA directly without reading or writing a local cache. This output was
+checked live on 2026-12-23. A successful example does not guarantee continuous
+coverage across other stations, series, or periods. See <a href="../../usage/">Usage</a>
+for selection, caching, and result handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p>The <strong>Agència Catalana de l'Aigua (ACA)</strong>, part of the Generalitat de
+Catalunya, operates the hydrometric network for Catalonia's internal river
+basins (<em>Conques Internes de Catalunya</em>, including the Muga, Fluvià, Ter,
+Tordera, Besòs, Llobregat, Foix, Gaià, and Francolí basins). ACA publishes
+river observations on the Generalitat de Catalunya Socrata Open Data portal
+(<code>analisi.transparenciacatalunya.cat</code>) and station geometry through its OGC
+WFS service (<code>sig.gencat.cat/ows/AIGUA/wfs</code>). No API key or registration is
+required.</p>
+<p><code>es_aca</code> covers Catalonia's internal river basins plus three non-overlapping
+ACA-operated gauges on the Riu de Siurana (<code>EA041</code>, <code>EA111</code>, <code>EA112</code>, listed
+under <code>L'EBRE</code> / <code>Riu de Siurana</code> in ACA's network). Spain's inter-community
+river basins (such as the main Ebro basin managed by MITECO and CEDEX) are
+outside ACA's internal network and tracked separately under <a href="../es_cedex/"><code>es_cedex</code></a>.</p>
+<p>Station identifiers (<code>station_id</code>) use ACA's <code>EA*</code> river-gauge codes (for
+example <code>EA089</code> or composite codes such as <code>EA066_C4066</code>). The packaged
+catalogue holds <strong>91 river gauging stations</strong> matched one-to-one with ACA WFS
+layer <code>AIGUA:AIGUA_XARXES_CONTROL_AUTO</code>, with coordinates transformed from
+<code>EPSG:25831</code> (ETRS89 / UTM zone 31N) to <code>EPSG:4326</code>:</p>
+<ul>
+<li>Retains all 20 composite <code>EA*_*</code> river-gauge codes verbatim, the 3
+  ACA-operated Riu de Siurana gauges (<code>EA041</code>, <code>EA111</code>, <code>EA112</code>), 2
+  <code>Qualitat Superficials</code> stations that publish river discharge and stage
+  (<code>EA074</code>, <code>EA125</code>), and retired station <code>EA072a</code>.</li>
+<li>Excludes reservoir stations (<code>E01</code> through <code>E18</code>).</li>
+</ul>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<p>RivRetrieve reads three clean ACA Socrata views: <code>hprm-xuw7</code> for daily mean
+river discharge and stage (<code>2000-01-01</code> to present), and the paired historical
+5-minute views <code>mmzz-keb8</code> (<code>1996-01-01</code> to <code>2009-12-31</code>) and <code>9evs-b5nk</code>
+(<code>2010-01-01</code> to <code>2019-12-31</code>). Across the 91 stations, the catalogue contains
+310 station-product pairs: 88 <code>daily_discharge</code>, 89 <code>daily_stage</code>, 67
+<code>5min_discharge</code>, and 66 <code>5min_stage</code>. A station being listed does not
+guarantee that it has observations for every requested period.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Cabal riu</code> (<code>daily_discharge</code>, <code>variant=&lt;codi_variable&gt;</code>, <code>hprm-xuw7</code>)</td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td><code>m³/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>Nivell riu</code> (<code>daily_stage</code>, <code>variant=&lt;codi_variable&gt;</code>, <code>hprm-xuw7</code>)</td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td><code>m</code></td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Cabal riu</code> (<code>5min_discharge</code>, <code>variant=&lt;codi_variable&gt;</code>, <code>mmzz-keb8</code> + <code>9evs-b5nk</code>)</td>
+<td><code>PT5M</code></td>
+<td>Unknown</td>
+<td><code>m³/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>Nivell riu</code> (<code>5min_stage</code>, <code>variant=&lt;codi_variable&gt;</code>, <code>mmzz-keb8</code> + <code>9evs-b5nk</code>)</td>
+<td><code>PT5M</code></td>
+<td>Unknown</td>
+<td><code>m</code></td>
+<td><code>m</code></td>
+</tr>
+</tbody>
+</table>
+<p>RivRetrieve keeps ACA's numeric values unchanged without unit rescaling
+(<code>m³/s</code> maps to <code>m3/s</code> and <code>m</code> stays <code>m</code>). ACA does not state the aggregation
+statistic of the 5-minute feeds or the vertical reference and datum of stage
+readings, so those fields remain <code>Unknown</code>.</p>
+<h3 id="series-variants-and-continuous-5-minute-identity">Series variants and continuous 5-minute identity</h3>
+<p>ACA identifies individual measurement streams with <code>codi_variable</code>. Because
+some stations monitor parallel channels or derivations under the same
+<code>station_id</code> and quantity, RivRetrieve exposes every published <code>codi_variable</code>
+as a distinct series (<code>variant=&lt;codi_variable&gt;</code>) instead of merging them:</p>
+<ul>
+<li>At <code>EA012</code> (<em>Riu Muga</em>), <code>daily_stage</code> separates main-channel stage
+  (<code>4140593</code>, <em>Nivell riu Muga</em>) from the fish-ladder channel (<code>4140594</code>).</li>
+<li>At <code>EA066_C4066</code> and <code>EA078_C4078</code> (<em>Riu Llobregat</em>), <code>daily_discharge</code>
+  separates in-channel river discharge (<code>4168261</code>, <code>4290751</code>) from combined
+  river-plus-canal totals (<code>4369160</code>, <code>4429176</code>).</li>
+</ul>
+<p>Across the <code>2009-12-31</code> / <code>2010-01-01</code> split between <code>mmzz-keb8</code> and
+<code>9evs-b5nk</code>, continuous <code>_BDX</code> 5-minute series share one series identity so
+multi-year queries across 2009 and 2010 stitch into a single series per
+<code>codi_variable</code>.</p>
+<h3 id="preserved-duplicates-negative-stages-and-raw-outliers">Preserved duplicates, negative stages, and raw outliers</h3>
+<p>RivRetrieve preserves every published finite row verbatim in source order
+without deduplicating, filtering, or ranking <code>nivell_qualitat</code>:</p>
+<ul>
+<li><code>hprm-xuw7</code> contains occasional exact duplicate rows.</li>
+<li><code>9evs-b5nk</code> contains co-published multi-revision rows at the same timestamp
+  with differing values (for example <code>EA026</code> on <code>2018-10-28</code> publishes both
+  <code>0.181 m</code> under <code>NQ_REV1</code> and <code>1.810 m</code> under <code>NQ_REV0</code> at <code>10:45</code>).</li>
+<li>Raw archives also include negative local stages and extreme outliers. Inspect
+  <code>nivell_qualitat</code> and apply study-appropriate quality control before
+  analysis.</li>
+</ul>
+<h3 id="excluded-upstream-views-and-quantities">Excluded upstream views and quantities</h3>
+<ul>
+<li><strong>2020-present 5-minute view (<code>3yr3-vq6y</code>):</strong> Excluded from RivRetrieve
+  because clean values and 1000x inflated values coexist under identical
+  <code>m³/s</code> and <code>m</code> unit labels across stations, variables, and dates with no
+  flag distinguishing them (for example on <code>2024-05-15</code>, <code>EA004</code> publishes
+  clean discharge alongside 1000x inflated stage, while <code>EA110</code> switches
+  between clean and 1000x inflated values from day to day). Silent rescaling
+  is unsafe. Use <code>daily_discharge</code> and <code>daily_stage</code> (<code>hprm-xuw7</code>) for
+  post-2019 ACA observations.</li>
+<li><strong>Other exclusions:</strong> Deprecated view <code>2bwe-vgpr</code>, reservoir stations (<code>E01</code>
+  to <code>E18</code>), groundwater and piezometer records, meteorological variables,
+  river water temperature (absent from these Socrata views and held in ACA's
+  separate analytical quality network in SDIM), and ACA's SDIM portal
+  (pre-2000 daily archive) are excluded.</li>
+</ul>
+<h3 id="station-metadata-caveats">Station metadata caveats</h3>
+<p>Inspect available station-metadata columns with <code>rr.metadata_fields("es_aca")</code>
+and <a href="../../station-metadata/#fields-by-provider">Fields by provider</a>. Neither
+Socrata nor ACA WFS publishes a standalone river-name or station-elevation
+field, so core <code>water_body_name</code> and <code>elevation_m</code> are null. Catchment
+drainage area (<code>Superfície de conca drenada</code>, populated on 90 of 91 stations
+and null on retired <code>EA072a</code>) stays as an extra column with <code>source_unit=None</code>
+rather than core <code>drainage_area_km2</code> because ACA's WFS leaves
+<code>COD_UNIDAD_MEDIDA</code> null and no official ACA schema declares <code>km²</code>.</p>
+<h2 id="source-annotations">Source annotations</h2>
+<p>ACA's observation validation level (<code>nivell_qualitat</code>) is preserved under the
+declared observation annotation schema <code>es_aca.quality</code>:</p>
+<ul>
+<li><code>NQ_REV1</code>: Validated data (<em>dades validades</em>).</li>
+<li><code>NQ_CEDEX</code>: Manual data validated in hydrological yearbooks (<em>dades manuals
+  procedents de l'anuari d'aforaments</em>).</li>
+<li><code>NQ_MAN</code>: Manual or direct field measurement (<em>dades manuals / mesura
+  directa</em>).</li>
+<li><code>NQ_REV0</code>: Unreviewed automatic data (<em>dades automàtiques sense validar</em>).</li>
+<li><code>null</code>: Validation level omitted by ACA on that row.</li>
+</ul>
+<p>RivRetrieve keeps <code>nivell_qualitat</code> verbatim without ranking or dropping rows.
+Use <code>rr.annotations(result)</code> to inspect attached schemas and
+<code>result.to_polars(annotations=True)</code> or <code>result.to_pandas(annotations=True)</code>
+to join <code>nivell_qualitat</code> onto observation rows; see
+<a href="../../usage/#source-annotations">Usage</a>.</p>
+<h2 id="time-time-zones-and-availability">Time, time zones and availability</h2>
+<ul>
+<li><strong>Time zones and day boundaries:</strong> Both daily and 5-minute observations carry
+  <code>time_zone="unknown"</code> because ACA does not publish whether timestamps use UTC
+  or <code>Europe/Madrid</code> local time, nor the daily aggregation cut-off (leaving
+  <code>day_definition</code> unset in <code>rr.series(...)</code>).</li>
+<li><strong>Clock-jittered 5-minute timestamps:</strong> Some historical 5-minute records
+  carry off-grid minute labels (for example <code>00:01</code> at <code>EA101</code> on <code>2008-05-15</code>);
+  RivRetrieve preserves published timestamps verbatim without rounding.</li>
+<li><strong>Archive reach:</strong> Daily records (<code>hprm-xuw7</code>) run from <code>2000-01-01</code> to the
+  present (updated daily). Historical 5-minute records run from <code>1996-01-01</code>
+  through <code>2019-12-31</code> (<code>mmzz-keb8</code> and <code>9evs-b5nk</code>). 5-minute requests wholly
+  before <code>1996-01-01</code> or after <code>2019-12-31</code> return empty results (<code>"no_match"</code>
+  on fresh queries, or <code>"empty"</code> for previously cached concrete series).</li>
+<li><strong>Missing observations, empty windows, and failures:</strong> ACA encodes missing
+  observations by omitting rows across all three views (zero rows
+  carry <code>valor = null</code>). If ACA ever returns an unexpected <code>null</code>, blank, or
+  non-finite <code>valor</code>, RivRetrieve fails closed with
+  <code>source.unsupported_structure</code> instead of emitting a <code>null</code> float in
+  <code>result.data</code> (whereas <code>nivell_qualitat</code> annotations may be <code>null</code>). Absent
+  rows, empty windows (<code>"no_match"</code> / <code>"empty"</code>), and failed HTTP requests
+  remain distinct in <code>result.issues</code> and series outcomes.</li>
+<li><strong>Caching:</strong> <code>cache="bypass"</code> (the default) queries ACA directly;
+  <code>cache="reuse"</code> stores and serves completed windows locally; <code>cache="refresh"</code>
+  re-downloads cached intervals. See <a href="../../usage/">Usage</a>.</li>
+</ul>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>Generalitat de Catalunya governs reuse of these datasets through its <em>Avís
+legal</em> and <em>Llicència oberta d'ús d'informació - Catalunya</em> under Spanish Law
+37/2007 on public-sector information reuse. Excerpts from the official Catalan
+terms:</p>
+<blockquote>
+<p>Es permet la reutilització de documents i dades d’acord amb la Llei 37/2007,
+de 16 de novembre, sobre reutilització de la informació del sector públic.
+L’autorització comporta la cessió gratuïta i no exclusiva dels drets de
+propietat intel·lectual necessaris per dur a terme activitats de reproducció,
+distribució, comunicació pública o transformació, segons la Llicència oberta
+d’ús d’informació – Catalunya o la llicència CC0 de Creative Commons, sempre
+que no contradiguin la llicència específica d’una obra, que prevaldrà.</p>
+<p>Cal citar la font de la informació de la manera següent: Generalitat de
+Catalunya. Departament de [nom departament]. [organisme autònom, empresa
+pública], llevat dels casos en què hi hagi una llicència específica, on caldrà
+reconèixer-ne l'autoria i la titularitat dels drets d'explotació.
+S’ha d’informar de la darrera data d’actualització de la informació.
+No es pot alterar el contingut de la informació.
+No es pot desnaturalitzar el sentit de la informació.
+No s’autoritza el subllicenciament de les dades.</p>
+</blockquote>
+<p>In English (RivRetrieve summary): free, non-exclusive worldwide reuse,
+distribution, and creation of derivative works are permitted, provided you cite
+the source, state the last update date of the information, avoid altering the
+content or distorting its meaning, and do not sublicense the data. Because the
+Socrata view metadata sets <code>licenseId: "SEE_TERMS_OF_USE"</code> without a short
+licence identifier, <code>result.provenance.license</code> is <code>None</code> (and
+<code>rr.describe("es_aca")</code> omits a top-level <code>license</code> key), while
+<code>result.provenance.citation</code> and <code>rr.describe("es_aca")["citation"]</code> carry the
+verbatim Catalan attribution instruction.</p>
+<p><strong>Suggested citation</strong> (composed by RivRetrieve to follow Generalitat de
+Catalunya's attribution format, rather than a verbatim template issued by ACA):</p>
+<blockquote>
+<p>Generalitat de Catalunya. Departament de Territori, Habitatge i Transició
+Ecològica. Agència Catalana de l'Aigua (ACA). <em>Cabal i nivell dels rius</em>
+(Dades Obertes de Catalunya, <code>analisi.transparenciacatalunya.cat</code>). Last
+updated [date]; retrieved via RivRetrieve on [date], station [station_id].</p>
+</blockquote>
+<h2 id="sources">Sources</h2>
+<p>Official publisher pages and endpoints checked on 2026-12-23:</p>
+<ul>
+<li><a href="https://aca.gencat.cat/ca/inici">Agència Catalana de l'Aigua (ACA)</a>: agency
+  overview and legal footer.</li>
+<li><a href="https://analisi.transparenciacatalunya.cat/d/hprm-xuw7">Daily river discharge and stage (<code>hprm-xuw7</code>)</a>:
+  daily Socrata dataset (<code>2000-01-01</code> to present).</li>
+<li><a href="https://analisi.transparenciacatalunya.cat/d/mmzz-keb8">5-minute river discharge and stage 1996-2009 (<code>mmzz-keb8</code>)</a>
+  and <a href="https://analisi.transparenciacatalunya.cat/d/9evs-b5nk">2010-2019 (<code>9evs-b5nk</code>)</a>:
+  historical 5-minute Socrata datasets.</li>
+<li><a href="https://sig.gencat.cat/ows/AIGUA/wfs?SERVICE=WFS&amp;REQUEST=DescribeFeatureType&amp;VERSION=2.0.0&amp;TYPENAMES=AIGUA:AIGUA_XARXES_CONTROL_AUTO">ACA OGC WFS DescribeFeatureType (<code>AIGUA:AIGUA_XARXES_CONTROL_AUTO</code>)</a>:
+  station registry schema and <code>EPSG:25831</code> coordinates.</li>
+<li><a href="https://web.gencat.cat/ca/generalitat/dades-indicadors/dades-obertes/llicencies">Dades Obertes Llicències</a>
+  and <a href="https://web.gencat.cat/ca/avis-legal">Avís legal</a>: reuse conditions and
+  attribution format.</li>
+</ul>
+<p>Station (<code>91</code>) and station-product (<code>310</code>) counts describe the packaged
+catalogue snapshot (<code>2026-12-22</code>). The opening example was checked live on
+2026-12-23 and does not establish continuous coverage across other dates or
+stations. The <a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>
+and <a href="https://github.com/RivRetrieve/RivRetrieve/issues/542">provider port record</a>
+retain source checks, verification evidence, and scope limits.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

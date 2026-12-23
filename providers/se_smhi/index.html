@@ -1,0 +1,3181 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for downloading global river gauge data">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/se_smhi/">
+      
+      
+        <link rel="prev" href="../es_cedex/">
+      
+      
+        <link rel="next" href="../ch_foen/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Sweden (SMHI) - RivRetrieve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#sweden-smhi-hydroobs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Sweden (SMHI)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ar_ina/" class="md-tabs__link">
+          
+  
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_snih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (SNIH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_bayern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Bavaria, LfU GKD Bayern)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_niwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_rlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../is_imo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceland (IMO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../il_iwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Israel (Water Authority)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_bolzano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (South Tyrol, Bolzano)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_piemonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Piedmont, ARPA Piemonte)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_sir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lv_lvgmc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latvia (LVĢMC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_aca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (Catalonia, ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_cedex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (MITECO & CEDEX)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweden (SMHI)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweden (SMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selecting-and-inspecting-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selecting and inspecting series
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#station-metadata-and-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Station metadata and coordinates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-annotations-rolling-updates-and-missing-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, annotations, rolling updates, and missing data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_ea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (England, Environment Agency)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usgs_nwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selecting-and-inspecting-series" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Selecting and inspecting series
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#station-metadata-and-coordinates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Station metadata and coordinates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-annotations-rolling-updates-and-missing-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, annotations, rolling updates, and missing data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Sweden: SMHI (HydroObs)
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `se_smhi` |
+| Country | Sweden |
+| Published by | Swedish Meteorological and Hydrological Institute (SMHI) |
+| Read from | Official SMHI Hydrological Observations Open Data REST API (`opendata-download-hydroobs.smhi.se/api/version/1.0/`) |
+| Quantities | Discharge (daily, 15-minute, monthly), river water temperature (historical 1946 to 2003) |
+| Stations in the catalogue | 878 river stations across 2,012 station-product pairs (297 active, 581 inactive in the 2026-12-21 snapshot). Availability depends on station, product, and period |
+| Station metadata | Station name, drainage area (`catchmentSize`, km²), plus `catchmentName`, `catchmentNumber`, `owner`, `measuringStations`, and `active`. See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None |
+| Request policy | No published numeric rate limit. Inspect with `rr.policy(&#34;se_smhi&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
+| Licence stated by SMHI | `Creative commons Erkännande 4.0 SE` (CC BY 4.0 SE); attribute SMHI and indicate changes |
+| Agency documentation | [SMHI HydroObs Open Data](https://opendata.smhi.se/hydroobs/), [SMHI station resource docs](https://opendata.smhi.se/hydroobs/resources/station), [SMHI data resource docs](https://opendata.smhi.se/hydroobs/resources/data), [SMHI data terms](https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning), [SMHI data policy](https://www.smhi.se/data/om-smhis-data/smhis-datapolicy) |
+
+Retrieve five days of daily discharge at station `2357`, Abisko in northern
+Sweden:
+
+```python
+import rivretrieve as rr
+
+selection = rr.find(
+    provider=&#34;se_smhi&#34;,
+    station=&#34;2357&#34;,
+    quantity=&#34;discharge&#34;,
+    frequency=&#34;P1D&#34;,
+)
+
+result = rr.fetch(selection, start=&#34;2024-01-01&#34;, end=&#34;2024-01-05&#34;, cache=&#34;bypass&#34;)
+
+preview = (
+    result.to_polars(annotations=True)
+    .select(&#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;, &#34;quality&#34;)
+    .head(3)
+)
+print(preview.write_csv(), end=&#34;&#34;)
+
+print(result.data.height)
+print([(issue.severity, issue.code) for issue in result.issues])
+```
+
+Output:
+
+```text
+time,time_zone,value,unit,quality
+2024-01-01T00:00:00.000000,+02:00,21.7,m3/s,G
+2024-01-02T00:00:00.000000,+02:00,21.6,m3/s,G
+2024-01-03T00:00:00.000000,+02:00,21.2,m3/s,G
+5
+[(&#39;info&#39;, &#39;provenance.citation_not_established&#39;)]
+```
+
+The request returned five daily discharges in `m3/s` with fixed Swedish summer
+time (`+02:00`) timestamps and SMHI&#39;s observation quality code (`G`, controlled
+and approved) projected through `result.to_polars(annotations=True)`. The
+preview shows the first three days.
+
+The informational issue `provenance.citation_not_established` means the packaged
+provider catalogue has no single prescribed verbatim citation string configured
+because SMHI states CC BY 4.0 SE attribution guidance without a fixed citation
+template. It does not indicate a transport, parsing, or data error, and
+attribution remains required; see [Terms and citation](#terms-and-citation).
+
+`cache=&#34;bypass&#34;`, the default for live `rr.fetch` calls, requests SMHI directly
+without reading or writing a local cache. Passing `cache=&#34;reuse&#34;` stores
+downloaded archive observations locally so later queries inside that covered
+span reuse cached data without contacting SMHI again. This output was checked
+live on 2026-12-22. Source records can be revised over time, and five days of
+data do not establish continuous coverage. See [Usage](../usage.md) for general
+selection options and result handling.
+
+## Who measures, and who publishes
+
+The Swedish Meteorological and Hydrological Institute (*Sveriges meteorologiska
+och hydrologiska institut*, SMHI) operates Sweden&#39;s national hydrological
+monitoring network and publishes open surface-water observations through the
+[SMHI HydroObs Open Data API](https://opendata.smhi.se/hydroobs/). The network
+includes SMHI-operated gauges as well as stations operated by external owners
+(such as hydropower companies, marked `owner=&#34;Extern&#34;` in station metadata).
+
+Access is open and requires no API key or registration. RivRetrieve filters the
+packaged station and series catalogue offline and downloads CSV observation
+files on demand from SMHI&#39;s API. Station identifiers are SMHI integer station
+keys stored as strings without leading zeros, such as `&#34;2357&#34;` (Abisko) or
+`&#34;364&#34;` (Hillared).
+
+The packaged `se_smhi` catalogue (snapshot `2026-12-21`) covers `878` river
+stations (`297` active and `581` inactive) across `2,012` station-product pairs.
+Long-running daily and monthly discharge records reach back to `1851` (for
+example station `20039`, Fäggeby E Norslund, starting `1851-11-08`), populated
+15-minute discharge archives reach back to `1967` (station `364`, Hillared,
+starting `1967-03-27`), and historical river water-temperature records span
+`1946` to `2003` (starting `1946-04-01` at station `80025`, Junsterforsen
+Temp). Lake water level (parameter `3`, *Vattenstånd*, covering ten large
+Swedish lakes) and snow or ice parameters (`5` through `9`) are excluded from
+RivRetrieve&#39;s river scope.
+
+## What you can retrieve
+
+RivRetrieve exposes SMHI&#39;s four in-scope river parameters as separate series
+under namespace `se_smhi.hydroobs.v1`. The `Source field / variant` column lists
+SMHI&#39;s numeric parameter identifier (`published_id` in `rr.series(...)`) and
+Swedish parameter title:
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `1` (*Vattenföring (Dygn)*) | `P1D` | Unknown | m³/s | m3/s |
+| `discharge` | `2` (*Vattenföring (15 min)*) | `PT15M` | Unknown | m³/s | m3/s |
+| `discharge` | `10` (*Vattenföring (Månad)*) | `P1M` | Unknown | m³/s | m3/s |
+| `temperature` | `4` (*Vattendragstemperatur*) | `P1D` | Unknown | °C | degC |
+
+All four products have `variant` set to `null`. Select them with `quantity` and
+`frequency` (`&#34;P1D&#34;`, `&#34;PT15M&#34;`, or `&#34;P1M&#34;`). Discharge is published in `m³/s`
+and water temperature in `°C`, so RivRetrieve returns numeric values without
+unit conversion (`m3/s` and `degC`).
+
+Availability varies across gauges in the `2026-12-21` catalogue snapshot: `697`
+stations list daily discharge (parameter `1`), `458` list 15-minute discharge
+(parameter `2`), `681` list monthly discharge (parameter `10`), and `176` list
+historical river water temperature (parameter `4`, all inactive, `1946` to
+`2003`).
+
+`statistic` remains unknown across all four products because SMHI&#39;s parameter
+documentation, ISO 19139 metadata records, and CSV headers do not establish a
+uniform aggregation statistic across the full historical record, which spans
+19th-century manual readings and modern continuous loggers. Do not pass
+`statistic=&#34;mean&#34;` when searching `se_smhi`.
+
+## Selecting and inspecting series
+
+Use `rr.find`, `rr.pick`, `rr.series`, `rr.metadata`, and `rr.metadata_fields`
+offline before fetching observations:
+
+```python
+import rivretrieve as rr
+
+candidates = rr.series(rr.find(provider=&#34;se_smhi&#34;, station=&#34;2357&#34;))
+all_discharge = rr.find(provider=&#34;se_smhi&#34;, station=&#34;2357&#34;, quantity=&#34;discharge&#34;)
+
+daily = rr.pick(all_discharge, frequency=&#34;P1D&#34;)
+monthly = rr.pick(all_discharge, frequency=&#34;P1M&#34;)
+
+metadata = rr.metadata(daily, extra=True)
+fields = rr.metadata_fields(&#34;se_smhi&#34;)
+```
+
+Passing `frequency` to `rr.find` or `rr.pick` ensures `rr.fetch` downloads only
+the time step needed. Station identifiers absent from the packaged catalogue
+raise `UnknownStationError` offline during `rr.find(...)`.
+
+## Station metadata and coordinates
+
+Station coordinates in `rr.find(...)` use `EPSG:4326` across all `878` stations,
+matching SMHI&#39;s INSPIRE/ISO 19139 metadata records. Six inactive stations
+(`3`, `8`, `10325`, `10334`, `10434`, and `20008`) report `(0.0, 0.0)`
+placeholders in SMHI&#39;s parameter JSON where SMHI&#39;s CSV headers leave coordinates
+blank; RivRetrieve masks their `latitude` and `longitude` to `null` (while
+retaining `crs=&#34;EPSG:4326&#34;`) so those stations remain discoverable without false
+locations.
+
+Core and extra station metadata (`rr.metadata(selection)` and `extra=True`)
+carry the following material caveats:
+
+- **Drainage area (`drainage_area_km2`):** Mapped from `catchmentSize` (`km2`).
+  RivRetrieve preserves SMHI&#39;s published numeric values verbatim, including
+  `203` stations with `-9999.0` (SMHI&#39;s missing-area sentinel) and `1` station
+  (`90050`) with `0.0`. Filter out `-9999.0` (and check `0.0`) before using
+  `drainage_area_km2` in numerical analysis.
+- **Basin vs. river name:** `catchmentName` identifies Sweden&#39;s main river basin
+  (*huvudavrinningsområde*), which can differ from the local river at a
+  tributary gauge. `water_body_name` therefore stays unmapped (`null`), and
+  empty `catchmentName` strings are normalized to `null`.
+- **Elevation:** SMHI&#39;s HydroObs station listings do not publish gauge
+  elevation, so `elevation_m` and `elevation_datum` stay unmapped (`null`).
+- **Owner labels:** The `176` historical water-temperature stations publish
+  `owner=&#34;-&#34;` where SMHI records no owner name; RivRetrieve preserves `&#34;-&#34;`
+  verbatim.
+
+Inspect `rr.metadata_fields(&#34;se_smhi&#34;)` or
+[Fields by provider](../station-metadata.md#fields-by-provider) for the full
+column list and field descriptions.
+
+## Time, annotations, rolling updates, and missing data
+
+Time-zone handling follows each SMHI parameter&#39;s published convention:
+
+- **Daily discharge (parameter `1`) and river water temperature (parameter `4`):**
+  SMHI publishes dates under `Datum (svensk sommartid)` in fixed Swedish summer
+  time (`UTC+02:00`) year-round, meaning each calendar day begins at `22:00 UTC`
+  the previous day without daylight-saving shifts. RivRetrieve labels each day
+  at `YYYY-MM-DDT00:00:00` with `time_zone=&#34;+02:00&#34;`, and `rr.to_utc(result)`
+  shifts those timestamps `-2 hours` to UTC (`+00:00`).
+- **15-minute discharge (parameter `2`):** SMHI publishes start-of-step UTC
+  timestamps under `Datum Tid (UTC)`. RivRetrieve stamps rows with
+  `time_zone=&#34;+00:00&#34;`, preserving `96` 15-minute steps per day across Swedish
+  spring and autumn daylight-saving transitions with no duplicated or skipped
+  slots.
+- **Monthly discharge (parameter `10`):** SMHI&#39;s CSV exports publish bare
+  `YYYY-MM` labels (`Månad`), while station period metadata mixes `22:00:00Z`
+  and `00:00:00Z` boundaries across stations. RivRetrieve places each month at
+  `YYYY-MM-01T00:00:00` with `time_zone=&#34;unknown&#34;` and selects whole calendar
+  months overlapping the requested window; `rr.to_utc(result)` refuses
+  `time_zone=&#34;unknown&#34;` rather than guessing an offset.
+
+Every retrieved observation row carries SMHI&#39;s verbatim quality code in the
+`se_smhi.quality` observation annotation (`quality`, `String`), projected via
+`result.to_polars(annotations=True)` or `result.to_pandas(annotations=True)`:
+
+- `G` (*Grön* / Green): controlled and approved values.
+- `Y` (*Gul* / Yellow): roughly controlled values (SMHI&#39;s ISO 19139 metadata
+  also includes suspect or aggregated values).
+- `O` (*Orange*): uncontrolled values (including rolling recent observations and
+  all historical river water-temperature records).
+
+RivRetrieve preserves `G`, `Y`, and `O` verbatim without filtering or ranking
+observations.
+
+SMHI serves full-history archives (`corrected-archive`) separately from rolling
+recent feeds (`latest-day` and `latest-hour`). RivRetrieve reconciles these
+periods automatically by product:
+
+- **Historical windows:** Fetch `corrected-archive` only.
+- **Recent 15-minute discharge windows:** Reconcile `corrected-archive`,
+  `latest-day`, and `latest-hour`, deduplicating overlaps with deterministic
+  precedence (`corrected-archive` over `latest-day` over `latest-hour`).
+- **Recent daily discharge windows:** Reconcile `corrected-archive` and
+  `latest-day` (preferring `corrected-archive` on overlap).
+- **Monthly discharge and water temperature:** Read `corrected-archive` only,
+  even for recent windows.
+
+Missing data and empty archives remain explicit:
+
+- SMHI omits missing timestamps rather than publishing placeholder rows, and
+  RivRetrieve never fabricates missing rows.
+- On inactive stations where rolling feeds return HTTP 404, RivRetrieve retains
+  all observations from `corrected-archive` without failing the request.
+- Some catalogued 15-minute stations (for example `1702`, `1969`, and `90038`)
+  currently serve valid HTTP 200 header-only archive CSVs containing zero
+  observation rows; RivRetrieve returns zero rows with an unresolved series
+  outcome rather than claiming confirmed absence.
+- SMHI&#39;s `corrected-archive` endpoint always returns a station&#39;s complete
+  archive file regardless of the requested dates (up to ~59 MB uncompressed for
+  multi-decade 15-minute stations such as `364`, transferred gzip-compressed).
+  Pass `cache=&#34;reuse&#34;` for repeated queries inside an already-fetched window so
+  RivRetrieve reuses cached observations locally without re-downloading,
+  honoring SMHI&#39;s fair-use guidance to avoid unnecessary repeated transfers. See
+  [Request policies](../request-policies.md) and `rr.policy(&#34;se_smhi&#34;)` for
+  transport policy inspection.
+
+## Terms and citation
+
+SMHI publishes HydroObs open data under the Swedish Creative Commons Attribution
+4.0 licence (`Creative commons Erkännande 4.0 SE`, CC BY 4.0 SE). Users may reuse
+and redistribute the data provided they attribute SMHI as the source and
+indicate whether changes were made.
+
+Both `rr.describe(&#34;se_smhi&#34;)` and `result.provenance` carry SMHI&#39;s verbatim
+licence string:
+
+- `license`: `Creative commons Erkännande 4.0 SE`
+- `citation`: `null` (SMHI&#39;s terms specify attribution without a fixed verbatim
+  citation string, which causes `rr.fetch` to emit the informational
+  `provenance.citation_not_established` issue.)
+
+**Suggested citation** (composed by RivRetrieve, not SMHI&#39;s own wording):
+
+&gt; Swedish Meteorological and Hydrological Institute (SMHI), Hydrological Observations Open Data (`https://opendata.smhi.se/hydroobs/`), station `&lt;station_id&gt;`, parameter `&lt;parameter_id&gt;`, period `&lt;start&gt;` to `&lt;end&gt;`, accessed `&lt;YYYY-MM-DD&gt;`.
+
+## Sources
+
+Official SMHI portals, documentation, and terms checked on 2026-12-21 and
+2026-12-22:
+
+- [SMHI HydroObs Open Data](https://opendata.smhi.se/hydroobs/): API overview,
+  version `1.0` parameter structure, and period definitions (`corrected-archive`,
+  `latest-day`, `latest-hour`).
+- [SMHI station resource documentation](https://opendata.smhi.se/hydroobs/resources/station):
+  station listing fields, active/inactive status, and archive CSV download paths.
+- [SMHI data resource documentation](https://opendata.smhi.se/hydroobs/resources/data#quality-codes):
+  CSV structure, timestamp headers, and `G`/`Y`/`O` quality-code definitions.
+- [SMHI data usage terms](https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning)
+  and [SMHI data policy](https://www.smhi.se/data/om-smhis-data/smhis-datapolicy):
+  CC BY 4.0 SE licence, attribution requirements, and fair-use guidance against
+  unnecessary repeated downloads.
+
+Station (`878`) and series (`2,012`) counts describe the packaged catalogue
+snapshot (`2026-12-21`). The opening example was verified live on `2026-12-22`
+and does not establish continuous coverage. Retained source captures,
+earliest-available reach checks, and observational cross-check reports are kept
+in the
+[private verification archive](https://github.com/RivRetrieve/verification-evidence#readme).
+</textarea>
+
+<h1 id="sweden-smhi-hydroobs">Sweden: SMHI (HydroObs)</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>se_smhi</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Sweden</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>Swedish Meteorological and Hydrological Institute (SMHI)</td>
+</tr>
+<tr>
+<td>Read from</td>
+<td>Official SMHI Hydrological Observations Open Data REST API (<code>opendata-download-hydroobs.smhi.se/api/version/1.0/</code>)</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Discharge (daily, 15-minute, monthly), river water temperature (historical 1946 to 2003)</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>878 river stations across 2,012 station-product pairs (297 active, 581 inactive in the 2026-12-21 snapshot). Availability depends on station, product, and period</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name, drainage area (<code>catchmentSize</code>, km²), plus <code>catchmentName</code>, <code>catchmentNumber</code>, <code>owner</code>, <code>measuringStations</code>, and <code>active</code>. See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>No published numeric rate limit. Inspect with <code>rr.policy("se_smhi")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
+<td>Licence stated by SMHI</td>
+<td><code>Creative commons Erkännande 4.0 SE</code> (CC BY 4.0 SE); attribute SMHI and indicate changes</td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://opendata.smhi.se/hydroobs/">SMHI HydroObs Open Data</a>, <a href="https://opendata.smhi.se/hydroobs/resources/station">SMHI station resource docs</a>, <a href="https://opendata.smhi.se/hydroobs/resources/data">SMHI data resource docs</a>, <a href="https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning">SMHI data terms</a>, <a href="https://www.smhi.se/data/om-smhis-data/smhis-datapolicy">SMHI data policy</a></td>
+</tr>
+</tbody>
+</table>
+<p>Retrieve five days of daily discharge at station <code>2357</code>, Abisko in northern
+Sweden:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;se_smhi&quot;</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;2357&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2024-01-05&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">preview</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">result</span><span class="o">.</span><span class="n">to_polars</span><span class="p">(</span><span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="s2">&quot;quality&quot;</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="nb">print</span><span class="p">([(</span><span class="n">issue</span><span class="o">.</span><span class="n">severity</span><span class="p">,</span> <span class="n">issue</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>time,time_zone,value,unit,quality
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2024-01-01T00:00:00.000000,+02:00,21.7,m3/s,G
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2024-01-02T00:00:00.000000,+02:00,21.6,m3/s,G
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2024-01-03T00:00:00.000000,+02:00,21.2,m3/s,G
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>5
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>[(&#39;info&#39;, &#39;provenance.citation_not_established&#39;)]
+</span></code></pre></div>
+<p>The request returned five daily discharges in <code>m3/s</code> with fixed Swedish summer
+time (<code>+02:00</code>) timestamps and SMHI's observation quality code (<code>G</code>, controlled
+and approved) projected through <code>result.to_polars(annotations=True)</code>. The
+preview shows the first three days.</p>
+<p>The informational issue <code>provenance.citation_not_established</code> means the packaged
+provider catalogue has no single prescribed verbatim citation string configured
+because SMHI states CC BY 4.0 SE attribution guidance without a fixed citation
+template. It does not indicate a transport, parsing, or data error, and
+attribution remains required; see <a href="#terms-and-citation">Terms and citation</a>.</p>
+<p><code>cache="bypass"</code>, the default for live <code>rr.fetch</code> calls, requests SMHI directly
+without reading or writing a local cache. Passing <code>cache="reuse"</code> stores
+downloaded archive observations locally so later queries inside that covered
+span reuse cached data without contacting SMHI again. This output was checked
+live on 2026-12-22. Source records can be revised over time, and five days of
+data do not establish continuous coverage. See <a href="../../usage/">Usage</a> for general
+selection options and result handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p>The Swedish Meteorological and Hydrological Institute (<em>Sveriges meteorologiska
+och hydrologiska institut</em>, SMHI) operates Sweden's national hydrological
+monitoring network and publishes open surface-water observations through the
+<a href="https://opendata.smhi.se/hydroobs/">SMHI HydroObs Open Data API</a>. The network
+includes SMHI-operated gauges as well as stations operated by external owners
+(such as hydropower companies, marked <code>owner="Extern"</code> in station metadata).</p>
+<p>Access is open and requires no API key or registration. RivRetrieve filters the
+packaged station and series catalogue offline and downloads CSV observation
+files on demand from SMHI's API. Station identifiers are SMHI integer station
+keys stored as strings without leading zeros, such as <code>"2357"</code> (Abisko) or
+<code>"364"</code> (Hillared).</p>
+<p>The packaged <code>se_smhi</code> catalogue (snapshot <code>2026-12-21</code>) covers <code>878</code> river
+stations (<code>297</code> active and <code>581</code> inactive) across <code>2,012</code> station-product pairs.
+Long-running daily and monthly discharge records reach back to <code>1851</code> (for
+example station <code>20039</code>, Fäggeby E Norslund, starting <code>1851-11-08</code>), populated
+15-minute discharge archives reach back to <code>1967</code> (station <code>364</code>, Hillared,
+starting <code>1967-03-27</code>), and historical river water-temperature records span
+<code>1946</code> to <code>2003</code> (starting <code>1946-04-01</code> at station <code>80025</code>, Junsterforsen
+Temp). Lake water level (parameter <code>3</code>, <em>Vattenstånd</em>, covering ten large
+Swedish lakes) and snow or ice parameters (<code>5</code> through <code>9</code>) are excluded from
+RivRetrieve's river scope.</p>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<p>RivRetrieve exposes SMHI's four in-scope river parameters as separate series
+under namespace <code>se_smhi.hydroobs.v1</code>. The <code>Source field / variant</code> column lists
+SMHI's numeric parameter identifier (<code>published_id</code> in <code>rr.series(...)</code>) and
+Swedish parameter title:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>1</code> (<em>Vattenföring (Dygn)</em>)</td>
+<td><code>P1D</code></td>
+<td>Unknown</td>
+<td>m³/s</td>
+<td>m3/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>2</code> (<em>Vattenföring (15 min)</em>)</td>
+<td><code>PT15M</code></td>
+<td>Unknown</td>
+<td>m³/s</td>
+<td>m3/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>10</code> (<em>Vattenföring (Månad)</em>)</td>
+<td><code>P1M</code></td>
+<td>Unknown</td>
+<td>m³/s</td>
+<td>m3/s</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>4</code> (<em>Vattendragstemperatur</em>)</td>
+<td><code>P1D</code></td>
+<td>Unknown</td>
+<td>°C</td>
+<td>degC</td>
+</tr>
+</tbody>
+</table>
+<p>All four products have <code>variant</code> set to <code>null</code>. Select them with <code>quantity</code> and
+<code>frequency</code> (<code>"P1D"</code>, <code>"PT15M"</code>, or <code>"P1M"</code>). Discharge is published in <code>m³/s</code>
+and water temperature in <code>°C</code>, so RivRetrieve returns numeric values without
+unit conversion (<code>m3/s</code> and <code>degC</code>).</p>
+<p>Availability varies across gauges in the <code>2026-12-21</code> catalogue snapshot: <code>697</code>
+stations list daily discharge (parameter <code>1</code>), <code>458</code> list 15-minute discharge
+(parameter <code>2</code>), <code>681</code> list monthly discharge (parameter <code>10</code>), and <code>176</code> list
+historical river water temperature (parameter <code>4</code>, all inactive, <code>1946</code> to
+<code>2003</code>).</p>
+<p><code>statistic</code> remains unknown across all four products because SMHI's parameter
+documentation, ISO 19139 metadata records, and CSV headers do not establish a
+uniform aggregation statistic across the full historical record, which spans
+19th-century manual readings and modern continuous loggers. Do not pass
+<code>statistic="mean"</code> when searching <code>se_smhi</code>.</p>
+<h2 id="selecting-and-inspecting-series">Selecting and inspecting series</h2>
+<p>Use <code>rr.find</code>, <code>rr.pick</code>, <code>rr.series</code>, <code>rr.metadata</code>, and <code>rr.metadata_fields</code>
+offline before fetching observations:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">candidates</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">&quot;se_smhi&quot;</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="s2">&quot;2357&quot;</span><span class="p">))</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">all_discharge</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">&quot;se_smhi&quot;</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="s2">&quot;2357&quot;</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">daily</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">all_discharge</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">)</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">monthly</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">all_discharge</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1M&quot;</span><span class="p">)</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">metadata</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">metadata</span><span class="p">(</span><span class="n">daily</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">fields</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">metadata_fields</span><span class="p">(</span><span class="s2">&quot;se_smhi&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Passing <code>frequency</code> to <code>rr.find</code> or <code>rr.pick</code> ensures <code>rr.fetch</code> downloads only
+the time step needed. Station identifiers absent from the packaged catalogue
+raise <code>UnknownStationError</code> offline during <code>rr.find(...)</code>.</p>
+<h2 id="station-metadata-and-coordinates">Station metadata and coordinates</h2>
+<p>Station coordinates in <code>rr.find(...)</code> use <code>EPSG:4326</code> across all <code>878</code> stations,
+matching SMHI's INSPIRE/ISO 19139 metadata records. Six inactive stations
+(<code>3</code>, <code>8</code>, <code>10325</code>, <code>10334</code>, <code>10434</code>, and <code>20008</code>) report <code>(0.0, 0.0)</code>
+placeholders in SMHI's parameter JSON where SMHI's CSV headers leave coordinates
+blank; RivRetrieve masks their <code>latitude</code> and <code>longitude</code> to <code>null</code> (while
+retaining <code>crs="EPSG:4326"</code>) so those stations remain discoverable without false
+locations.</p>
+<p>Core and extra station metadata (<code>rr.metadata(selection)</code> and <code>extra=True</code>)
+carry the following material caveats:</p>
+<ul>
+<li><strong>Drainage area (<code>drainage_area_km2</code>):</strong> Mapped from <code>catchmentSize</code> (<code>km2</code>).
+  RivRetrieve preserves SMHI's published numeric values verbatim, including
+  <code>203</code> stations with <code>-9999.0</code> (SMHI's missing-area sentinel) and <code>1</code> station
+  (<code>90050</code>) with <code>0.0</code>. Filter out <code>-9999.0</code> (and check <code>0.0</code>) before using
+  <code>drainage_area_km2</code> in numerical analysis.</li>
+<li><strong>Basin vs. river name:</strong> <code>catchmentName</code> identifies Sweden's main river basin
+  (<em>huvudavrinningsområde</em>), which can differ from the local river at a
+  tributary gauge. <code>water_body_name</code> therefore stays unmapped (<code>null</code>), and
+  empty <code>catchmentName</code> strings are normalized to <code>null</code>.</li>
+<li><strong>Elevation:</strong> SMHI's HydroObs station listings do not publish gauge
+  elevation, so <code>elevation_m</code> and <code>elevation_datum</code> stay unmapped (<code>null</code>).</li>
+<li><strong>Owner labels:</strong> The <code>176</code> historical water-temperature stations publish
+  <code>owner="-"</code> where SMHI records no owner name; RivRetrieve preserves <code>"-"</code>
+  verbatim.</li>
+</ul>
+<p>Inspect <code>rr.metadata_fields("se_smhi")</code> or
+<a href="../../station-metadata/#fields-by-provider">Fields by provider</a> for the full
+column list and field descriptions.</p>
+<h2 id="time-annotations-rolling-updates-and-missing-data">Time, annotations, rolling updates, and missing data</h2>
+<p>Time-zone handling follows each SMHI parameter's published convention:</p>
+<ul>
+<li><strong>Daily discharge (parameter <code>1</code>) and river water temperature (parameter <code>4</code>):</strong>
+  SMHI publishes dates under <code>Datum (svensk sommartid)</code> in fixed Swedish summer
+  time (<code>UTC+02:00</code>) year-round, meaning each calendar day begins at <code>22:00 UTC</code>
+  the previous day without daylight-saving shifts. RivRetrieve labels each day
+  at <code>YYYY-MM-DDT00:00:00</code> with <code>time_zone="+02:00"</code>, and <code>rr.to_utc(result)</code>
+  shifts those timestamps <code>-2 hours</code> to UTC (<code>+00:00</code>).</li>
+<li><strong>15-minute discharge (parameter <code>2</code>):</strong> SMHI publishes start-of-step UTC
+  timestamps under <code>Datum Tid (UTC)</code>. RivRetrieve stamps rows with
+  <code>time_zone="+00:00"</code>, preserving <code>96</code> 15-minute steps per day across Swedish
+  spring and autumn daylight-saving transitions with no duplicated or skipped
+  slots.</li>
+<li><strong>Monthly discharge (parameter <code>10</code>):</strong> SMHI's CSV exports publish bare
+  <code>YYYY-MM</code> labels (<code>Månad</code>), while station period metadata mixes <code>22:00:00Z</code>
+  and <code>00:00:00Z</code> boundaries across stations. RivRetrieve places each month at
+  <code>YYYY-MM-01T00:00:00</code> with <code>time_zone="unknown"</code> and selects whole calendar
+  months overlapping the requested window; <code>rr.to_utc(result)</code> refuses
+  <code>time_zone="unknown"</code> rather than guessing an offset.</li>
+</ul>
+<p>Every retrieved observation row carries SMHI's verbatim quality code in the
+<code>se_smhi.quality</code> observation annotation (<code>quality</code>, <code>String</code>), projected via
+<code>result.to_polars(annotations=True)</code> or <code>result.to_pandas(annotations=True)</code>:</p>
+<ul>
+<li><code>G</code> (<em>Grön</em> / Green): controlled and approved values.</li>
+<li><code>Y</code> (<em>Gul</em> / Yellow): roughly controlled values (SMHI's ISO 19139 metadata
+  also includes suspect or aggregated values).</li>
+<li><code>O</code> (<em>Orange</em>): uncontrolled values (including rolling recent observations and
+  all historical river water-temperature records).</li>
+</ul>
+<p>RivRetrieve preserves <code>G</code>, <code>Y</code>, and <code>O</code> verbatim without filtering or ranking
+observations.</p>
+<p>SMHI serves full-history archives (<code>corrected-archive</code>) separately from rolling
+recent feeds (<code>latest-day</code> and <code>latest-hour</code>). RivRetrieve reconciles these
+periods automatically by product:</p>
+<ul>
+<li><strong>Historical windows:</strong> Fetch <code>corrected-archive</code> only.</li>
+<li><strong>Recent 15-minute discharge windows:</strong> Reconcile <code>corrected-archive</code>,
+  <code>latest-day</code>, and <code>latest-hour</code>, deduplicating overlaps with deterministic
+  precedence (<code>corrected-archive</code> over <code>latest-day</code> over <code>latest-hour</code>).</li>
+<li><strong>Recent daily discharge windows:</strong> Reconcile <code>corrected-archive</code> and
+  <code>latest-day</code> (preferring <code>corrected-archive</code> on overlap).</li>
+<li><strong>Monthly discharge and water temperature:</strong> Read <code>corrected-archive</code> only,
+  even for recent windows.</li>
+</ul>
+<p>Missing data and empty archives remain explicit:</p>
+<ul>
+<li>SMHI omits missing timestamps rather than publishing placeholder rows, and
+  RivRetrieve never fabricates missing rows.</li>
+<li>On inactive stations where rolling feeds return HTTP 404, RivRetrieve retains
+  all observations from <code>corrected-archive</code> without failing the request.</li>
+<li>Some catalogued 15-minute stations (for example <code>1702</code>, <code>1969</code>, and <code>90038</code>)
+  currently serve valid HTTP 200 header-only archive CSVs containing zero
+  observation rows; RivRetrieve returns zero rows with an unresolved series
+  outcome rather than claiming confirmed absence.</li>
+<li>SMHI's <code>corrected-archive</code> endpoint always returns a station's complete
+  archive file regardless of the requested dates (up to ~59 MB uncompressed for
+  multi-decade 15-minute stations such as <code>364</code>, transferred gzip-compressed).
+  Pass <code>cache="reuse"</code> for repeated queries inside an already-fetched window so
+  RivRetrieve reuses cached observations locally without re-downloading,
+  honoring SMHI's fair-use guidance to avoid unnecessary repeated transfers. See
+  <a href="../../request-policies/">Request policies</a> and <code>rr.policy("se_smhi")</code> for
+  transport policy inspection.</li>
+</ul>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>SMHI publishes HydroObs open data under the Swedish Creative Commons Attribution
+4.0 licence (<code>Creative commons Erkännande 4.0 SE</code>, CC BY 4.0 SE). Users may reuse
+and redistribute the data provided they attribute SMHI as the source and
+indicate whether changes were made.</p>
+<p>Both <code>rr.describe("se_smhi")</code> and <code>result.provenance</code> carry SMHI's verbatim
+licence string:</p>
+<ul>
+<li><code>license</code>: <code>Creative commons Erkännande 4.0 SE</code></li>
+<li><code>citation</code>: <code>null</code> (SMHI's terms specify attribution without a fixed verbatim
+  citation string, which causes <code>rr.fetch</code> to emit the informational
+  <code>provenance.citation_not_established</code> issue.)</li>
+</ul>
+<p><strong>Suggested citation</strong> (composed by RivRetrieve, not SMHI's own wording):</p>
+<blockquote>
+<p>Swedish Meteorological and Hydrological Institute (SMHI), Hydrological Observations Open Data (<code>https://opendata.smhi.se/hydroobs/</code>), station <code>&lt;station_id&gt;</code>, parameter <code>&lt;parameter_id&gt;</code>, period <code>&lt;start&gt;</code> to <code>&lt;end&gt;</code>, accessed <code>&lt;YYYY-MM-DD&gt;</code>.</p>
+</blockquote>
+<h2 id="sources">Sources</h2>
+<p>Official SMHI portals, documentation, and terms checked on 2026-12-21 and
+2026-12-22:</p>
+<ul>
+<li><a href="https://opendata.smhi.se/hydroobs/">SMHI HydroObs Open Data</a>: API overview,
+  version <code>1.0</code> parameter structure, and period definitions (<code>corrected-archive</code>,
+  <code>latest-day</code>, <code>latest-hour</code>).</li>
+<li><a href="https://opendata.smhi.se/hydroobs/resources/station">SMHI station resource documentation</a>:
+  station listing fields, active/inactive status, and archive CSV download paths.</li>
+<li><a href="https://opendata.smhi.se/hydroobs/resources/data#quality-codes">SMHI data resource documentation</a>:
+  CSV structure, timestamp headers, and <code>G</code>/<code>Y</code>/<code>O</code> quality-code definitions.</li>
+<li><a href="https://www.smhi.se/data/om-smhis-data/villkor-for-anvandning">SMHI data usage terms</a>
+  and <a href="https://www.smhi.se/data/om-smhis-data/smhis-datapolicy">SMHI data policy</a>:
+  CC BY 4.0 SE licence, attribution requirements, and fair-use guidance against
+  unnecessary repeated downloads.</li>
+</ul>
+<p>Station (<code>878</code>) and series (<code>2,012</code>) counts describe the packaged catalogue
+snapshot (<code>2026-12-21</code>). The opening example was verified live on <code>2026-12-22</code>
+and does not establish continuous coverage. Retained source captures,
+earliest-available reach checks, and observational cross-check reports are kept
+in the
+<a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

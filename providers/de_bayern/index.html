@@ -1,0 +1,3277 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for downloading global river gauge data">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/de_bayern/">
+      
+      
+        <link rel="prev" href="../fr_hydroportail/">
+      
+      
+        <link rel="next" href="../de_niwis/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Germany (Bavaria, LfU GKD Bayern) - RivRetrieve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#germany-bavaria-lfu-gkd-bayern" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Germany (Bavaria, LfU GKD Bayern)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ar_ina/" class="md-tabs__link">
+          
+  
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_snih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (SNIH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Bavaria, LfU GKD Bayern)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Bavaria, LfU GKD Bayern)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-historical-reach-and-availability-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, historical reach, and availability limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_niwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_rlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../is_imo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceland (IMO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../il_iwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Israel (Water Authority)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_bolzano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (South Tyrol, Bolzano)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_piemonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Piedmont, ARPA Piemonte)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_sir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lv_lvgmc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latvia (LVĢMC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_aca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (Catalonia, ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_cedex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (MITECO & CEDEX)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../se_smhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweden (SMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_ea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (England, Environment Agency)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usgs_nwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-historical-reach-and-availability-limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, historical reach, and availability limits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Germany (Bavaria): LfU GKD Bayern
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `de_bayern` |
+| Country | Germany (Bavaria) |
+| Published by | Bayerisches Landesamt für Umwelt (LfU), Gewässerkundlicher Dienst Bayern (GKD Bayern) |
+| Read from | GKD Bayern public HTML observation tables (`www.gkd.bayern.de/de/fluesse/...`) |
+| Quantities | Discharge, stage, water temperature |
+| Stations in the catalogue | 593 flowing river and stream gauges (4,940 selectable series). Availability depends on station, quantity, and period |
+| Station metadata | Station name, water-body name, catchment drainage area (`km2`), gauge-zero elevation (`m`), and operator, municipality, district, river kilometre, observation start year, ground elevation on water-temperature-only gauges, and verbatim source fields (`extra=True`). See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None |
+| Request policy | No published numeric rate limit (F5 BIG-IP firewall rejects aggressive request bursts; serial pacing). Inspect with `rr.policy(&#34;de_bayern&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
+| Licence stated by LfU / GKD Bayern | [Namensnennung 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de); mandatory attribution (`Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de`) |
+| Agency documentation | [GKD Bayern rivers portal](https://www.gkd.bayern.de/de/fluesse), [Discharge map](https://www.gkd.bayern.de/de/fluesse/abfluss), [Stage map](https://www.gkd.bayern.de/de/fluesse/wasserstand), [Water temperature map](https://www.gkd.bayern.de/de/fluesse/wassertemperatur), [Imprint and terms of use](https://www.gkd.bayern.de/de/impressum) |
+
+Retrieve the 2024 daily mean discharge record at station `11944004`, Achsheim on
+the Schmutter:
+
+```python
+import rivretrieve as rr
+
+selection = rr.find(
+    provider=&#34;de_bayern&#34;,
+    station=&#34;11944004&#34;,
+    quantity=&#34;discharge&#34;,
+    frequency=&#34;P1D&#34;,
+    statistic=&#34;mean&#34;,
+)
+
+result = rr.fetch(selection, start=&#34;2024-01-01&#34;, end=&#34;2024-12-31&#34;, cache=&#34;bypass&#34;)
+
+preview = result.data.select(&#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;).head(3)
+print(preview.write_csv(), end=&#34;&#34;)
+
+print(result.data.height)
+print(result.issues)
+print(rr.series(result, annotations=True).select(&#34;is_virtual_gauge&#34;, &#34;operator&#34;).rows())
+```
+
+Output:
+
+```text
+time,time_zone,value,unit
+2024-01-01T00:00:00.000000,unknown,2.67,m3/s
+2024-01-02T00:00:00.000000,unknown,2.86,m3/s
+2024-01-03T00:00:00.000000,unknown,2.99,m3/s
+366
+()
+[(False, &#39;Wasserwirtschaftsamt Donauwörth&#39;)]
+```
+
+The request returned 366 daily mean discharges in `m3/s` across leap year 2024;
+the preview shows the first three days. `time_zone` is `unknown` because GKD
+Bayern publishes calendar dates without stating a time zone or day boundary (see
+[Time, historical reach, and availability limits](#time-historical-reach-and-availability-limits)).
+The empty tuple `()` in `result.issues` shows that retrieval completed without
+transport, parsing, or structural issues. `rr.series(result, annotations=True)`
+attaches `is_virtual_gauge` and `operator` from `de_bayern.series`. Attribution
+is required whenever reusing GKD Bayern data; see
+[Terms and citation](#terms-and-citation).
+
+`cache=&#34;bypass&#34;`, the default for live `rr.fetch` calls, queries GKD Bayern
+directly without reading or writing a local cache. Pass `cache=&#34;reuse&#34;` to store
+downloaded spans locally and avoid repeated requests during multi-year work, or
+`cache=&#34;refresh&#34;` to re-download cached spans and pick up upstream rating-curve
+revisions. This example was verified against a retained GKD Bayern response
+captured on 2026-12-04 (checked on 2026-12-16). A successful example does not
+guarantee continuous coverage at other dates or stations. See
+[Usage](../usage.md) for general selection and result handling.
+
+## Who measures, and who publishes
+
+**Bayerisches Landesamt für Umwelt (LfU)** publishes Bavaria&#39;s surface-water
+monitoring network through **Gewässerkundlicher Dienst Bayern (GKD Bayern)**
+(`www.gkd.bayern.de`). Most gauges are operated by Bavaria&#39;s regional water
+management offices (*Wasserwirtschaftsämter*, WWA), alongside federal waterways
+offices (*Wasserstraßen- und Schifffahrtsämter*, WSA, such as `10091008` Passau
+on the Danube and `24022003` Schweinfurt Neuer Hafen on the Main) and cross-border
+or third-party operators whose downloadable data LfU publishes under GKD Bayern&#39;s
+CC BY 4.0 *Download-Daten* pool.
+
+No API key or account is required. RivRetrieve searches the packaged catalogue
+offline and fetches observations on demand from GKD Bayern&#39;s public HTML table
+routes (`/jahreswerte/tabelle` and `/messwerte/tabelle`). You can inspect a
+station&#39;s available series, metadata, and pacing policy offline before making
+any network request:
+
+```python
+station = rr.find(provider=&#34;de_bayern&#34;, station=&#34;11944004&#34;)
+series_table = rr.series(station)
+station_info = rr.metadata(station)
+request_policy = rr.policy(&#34;de_bayern&#34;)
+```
+
+The packaged `de_bayern` catalogue retains **593 flowing river and stream
+gauges** identified by GKD Bayern&#39;s 8-digit *Messstellen-Nr.* (such as
+`&#34;11944004&#34;`):
+
+- **Admitted download-enabled gauges:** `529` discharge gauges, `550` stage
+  gauges, and `156` water-temperature gauges (`568` hydrometric stations plus
+  `25` water-temperature-only river stations). Cross-border river gauges
+  published on GKD Bayern (for example `24088001` Frankfurt Osthafen) are
+  retained.
+- **Virtual summation gauges (`(virtuell)`):** `9` download-enabled composite
+  discharge gauges (such as `16005703` *München (virtuell)* on *Isar mit
+  Stadtbächen*) are included and flagged via `is_virtual_gauge=True` in
+  `de_bayern.series`.
+- **Excluded stations and non-river themes:** Standing-water impoundment and
+  lake-stage entries (`11606353` *Balzhausen HRB Becken* and `13134055`
+  *Kissing*), hydrometric map entries without open data download enabled, and
+  non-river GKD themes (lakes, groundwater, karst springs, suspended sediment,
+  chemistry grab samples, precipitation, snow, air temperature, and wind) are
+  excluded.
+- **Partial availability on `24569000` (*Bischbrunn*):** Inactive station
+  `24569000` on *Metzenbach* is admitted through discharge, while its stage
+  series remain marked `unknown` in the catalogue because GKD&#39;s stage map omits
+  the river-vs-lake type marker for that entry.
+
+**Comparison with `de_pegelonline`:** Germany has two built-in providers with
+distinct scopes. `de_bayern` covers Bavaria&#39;s regional river network with
+multi-decade daily and sub-daily archives (reaching back to 1899/1900 on
+long-running gauges) and unknown time zones, whereas
+[`de_pegelonline`](de_pegelonline.md) covers Germany&#39;s federal waterways
+nationwide over a rolling ~31-day window with explicit `Europe/Berlin` UTC
+offsets. A few federal-waterway gauges in Bavaria (such as Passau and
+Schweinfurt) appear in both providers under separate station identifiers and
+separate series.
+
+## What you can retrieve
+
+GKD Bayern exposes daily tables (`jahreswerte/tabelle`, returning daily mean,
+maximum, and minimum columns together) and sub-daily tables
+(`messwerte/tabelle`) across discharge, stage, and water temperature (`4,940`
+available station-series pairs in the packaged catalogue):
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `abfluss/jahreswerte/Mittelwert` | `P1D` | Mean | `m3/s` | `m3/s` |
+| `discharge` | `abfluss/jahreswerte/Maximum` | `P1D` | Maximum | `m3/s` | `m3/s` |
+| `discharge` | `abfluss/jahreswerte/Minimum` | `P1D` | Minimum | `m3/s` | `m3/s` |
+| `discharge` | `abfluss/messwerte/Abfluss` | Unknown | Unknown | `m3/s` | `m3/s` |
+| `stage` | `wasserstand/jahreswerte/Mittelwert` | `P1D` | Mean | `cm` | `m` |
+| `stage` | `wasserstand/jahreswerte/Maximum` | `P1D` | Maximum | `cm` | `m` |
+| `stage` | `wasserstand/jahreswerte/Minimum` | `P1D` | Minimum | `cm` | `m` |
+| `stage` | `wasserstand/messwerte/Wasserstand` | Unknown | Mean | `cm` | `m` |
+| `temperature` | `wassertemperatur/jahreswerte/Wassertemperatur` | `P1D` | Mean | `degC` | `degC` |
+| `temperature` | `wassertemperatur/jahreswerte/Maximum` | `P1D` | Maximum | `degC` | `degC` |
+| `temperature` | `wassertemperatur/jahreswerte/Minimum` | `P1D` | Minimum | `degC` | `degC` |
+| `temperature` | `wassertemperatur/messwerte/Wassertemperatur` | Unknown | Mean | `degC` | `degC` |
+
+- **Selecting series (`variant` vs `published_id`):** `variant` is `null` for
+  all `de_bayern` series. Filter by `quantity`, `frequency` (`&#34;P1D&#34;` for daily),
+  and `statistic` (`&#34;mean&#34;`, `&#34;max&#34;`, `&#34;min&#34;`), or inspect exact native
+  coordinates in `rr.series(selection)[&#34;published_id&#34;]` and pick by `series_id`.
+  When you request daily `mean`, `max`, and `min` for the same station and
+  quantity together, RivRetrieve reads all three columns from one shared HTTP
+  `GET` request.
+- **Stage unit conversion and vertical reference:** GKD Bayern publishes river
+  stage in centimetres (`cm`) above each station&#39;s local gauge zero
+  (*Pegelnullpunkt*, `vertical_reference=&#34;gauge_zero&#34;`). RivRetrieve converts
+  stage to metres (`÷ 100`, `unit=&#34;m&#34;`) while keeping `source_unit=&#34;cm&#34;`.
+  Per-station `vertical_datum` is preserved verbatim across the `550`
+  stage-available gauges: `430` in `m NHN (DHHN2016)`, `110` in
+  `m NN (DHHN12)`, `9` in `m NN (Alt_System)`, and `1` unknown (`24118355`
+  *Großrehmühle*, where GKD publishes `--` for *Pegelnullpunktshöhe* while
+  reporting normal `cm` stage above local gauge zero). Genuine negative stage
+  values below gauge zero (such as `-0.53 m` at `10039802` *Donauwörth*) are
+  preserved without clamping.
+- **Sub-daily statistics:** GKD Bayern describes sub-daily stage as
+  15-minute averages (*15-Minutenmittelwerte*) and sub-daily water temperature
+  as hourly or shorter averages (*Stundenmittelwerte*), so RivRetrieve marks
+  both as `Mean`. For sub-daily discharge, GKD Bayern writes only
+  *15-Minutenwerten* without stating whether readings are instantaneous or
+  averaged, so `Statistic` remains `Unknown`.
+- **Published nulls (`--`) vs absent rows:** GKD Bayern renders unmeasured cells
+  inside populated tables as `--` (for example historical daily maxima/minima in
+  1966 or occasional sub-daily water-temperature gaps). RivRetrieve preserves
+  `--` cells as explicit `null` values in `result.data[&#34;value&#34;]`, distinct from
+  absent timestamps.
+- **Upstream firewall and summer midnight shift:** GKD Bayern serves traffic
+  behind an F5 BIG-IP firewall that rejects burst requests, and its sub-daily
+  tables shift summer `00:00` to `00:45` readings across midnight under
+  MEZ/MESZ date filtering (RivRetrieve widens the sub-daily query start so those
+  timestamps are retained). Inspect the active request policy with
+  `rr.policy(&#34;de_bayern&#34;)` or see
+  [Policies by provider](../request-policies.md#policies-by-provider), and pass
+  `cache=&#34;reuse&#34;` to avoid repeating multi-year sub-daily downloads.
+
+## Source annotations
+
+RivRetrieve attaches station-level operator and virtual-gauge metadata under
+declared series-scope schema `de_bayern.series` while leaving `result.data`
+unmodified:
+
+- **Series annotations (`de_bayern.series`):** Access via
+  `rr.series(result, annotations=True)` or
+  `rr.annotations(result, schema=&#34;de_bayern.series&#34;)`:
+  - `is_virtual_gauge` (`Boolean`): `True` for the `9` composite-summation
+    `(virtuell)` discharge gauges and `False` for physical gauges.
+  - `operator` (`String`): verbatim *Betreiber* name published on GKD Bayern
+    (for example `&#34;Wasserwirtschaftsamt Donauwörth&#34;`,
+    `&#34;Wasserwirtschaftsamt München&#34;`, or
+    `&#34;Wasserstraßen- und Schifffahrtsamt Donau MDK&#34;`).
+- **No per-row quality-status column:** GKD Bayern&#39;s HTML `/tabelle` pages do
+  not include a *Prüfstatus* column, so RivRetrieve declares no observation-level
+  annotation schema for `de_bayern`. Recent data can still change as LfU
+  finalizes provisional readings and updates rating curves.
+
+## Time, historical reach, and availability limits
+
+- **Unknown time zone (`time_zone=&#34;unknown&#34;`):** GKD Bayern states no time zone
+  on its HTML tables. Both daily and sub-daily series therefore keep
+  `time_zone=&#34;unknown&#34;` (`None` in `rr.series(...)`), and `rr.to_utc(result)`
+  refuses `unknown` time zones rather than guessing local CET/CEST offsets.
+  Daily `day_definition`, `timestamp_anchor`, and daily `max`/`min` temporal
+  support also remain unknown because GKD Bayern publishes no day-boundary or
+  extreme-support specification.
+- **Variable sub-daily cadence and DST transition-Sunday anomalies:** Sub-daily
+  `frequency` remains `Unknown` because sampling intervals vary across stations
+  and over time (for example hourly switching to 15-minute, or hourly on many
+  water-temperature gauges). On daylight-saving transition Sundays, GKD Bayern&#39;s
+  HTML renderer exhibits anomalies across regions and quantities:
+  - On spring-forward Sundays (such as `2024-03-31`), timestamps jump directly
+    from `01:45` to `04:00` (omitting `02:00` to `03:45`).
+  - On autumn-fallback Sundays (such as `2024-10-27`), tables publish a single
+    un-disambiguated `02:00` to `02:45` block (`92` 15-minute rows instead of
+    `100`).
+  RivRetrieve returns these timestamps verbatim without shifting, inventing, or
+  dropping rows.
+- **Century-scale historical reach:** Both daily and sub-daily HTML routes serve
+  historical archive data rather than a short rolling window. Long-running daily
+  discharge records reach back to 1899/1900 (verified live across `1900-01-01`
+  to `1904-12-31` at `24022003` *Schweinfurt Neuer Hafen* on the Main, whose
+  published *Datenbestand* begins `01.11.1899`, and `1901-01-01` to `1905-12-31`
+  at `11402001` *Kempten* on the Iller), and sub-daily discharge is verified
+  back to `1980` at `11402001`. Individual station start and end dates are not
+  stored in the packaged catalogue, so a listed series need not cover every
+  requested year.
+- **Coordinates and station metadata:** Station coordinates come from GKD
+  Bayern&#39;s map feeds without a declared coordinate reference system, so `crs` is
+  `unknown`. `rr.metadata(selection)` returns the harmonised core columns:
+  - `station_name` (`593 / 593` gauges) and `water_body_name` (`593 / 593`);
+  - `drainage_area_km2` (parsed from *Einzugsgebiet* in `km2`: `562` populated,
+    `6` source nulls `--`, and `25` absent on water-temperature-only gauges;
+    three canal and small-stream stations report `0,00 km2` verbatim and appear
+    as `0.0`);
+  - `elevation_m` and `elevation_datum` (parsed from *Pegelnullpunktshöhe* in
+    `m` with verbatim vertical datum: `556` populated, `12` source nulls `--`,
+    and `25` absent on water-temperature-only gauges).
+  Pass `extra=True` to `rr.metadata(selection, extra=True)` or inspect
+  `rr.metadata_fields(&#34;de_bayern&#34;)` to access verbatim German *Stammdaten*
+  columns (`Betreiber`, `Gemeinde`, `Landkreis`, `Einzugsgebiet`,
+  `Pegelnullpunktshöhe`, `Flusskilometer`, `Geländehöhe` on
+  water-temperature-only gauges, and `Beobachtet seit`) alongside
+  `source_scopes`, which distinguishes hydrometric (`gkd_stammdaten_hydrometric`)
+  from water-temperature-only (`gkd_stammdaten_wassertemperatur`) stations.
+  `elevation_m` carries stage gauge-zero altitude while `Geländehöhe` on
+  water-temperature-only stations stays separate as an extra column.
+- **Empty windows vs failed or firewall-rejected responses:** Valid historical
+  queries outside a gauge&#39;s record span return an empty observation table with
+  zero rows and no error issues. HTTP error statuses (such as HTTP 404 or 503)
+  are reported as transport failure issues, and HTTP 200 non-table HTML pages
+  (such as an F5 BIG-IP firewall `Request Rejected` page) are reported as
+  structural failure issues (`source.unsupported_structure`). Neither is
+  returned as an empty observation window.
+
+## Terms and citation
+
+GKD Bayern&#39;s [imprint and terms of use](https://www.gkd.bayern.de/de/impressum)
+state verbatim for downloadable data (*Nutzungsbedingungen der Download-Daten*):
+
+&gt; Die Download-Daten im GKD wurden von der Fachseite her mit der &#34;Namensnennung 4.0 International (CC BY 4.0)&#34; lizensiert.
+&gt;
+&gt; Wie auf der Webseite von CreativeCommons (CC) dargestellt, ist auch eine kommerzielle Nutzung der Daten durch diese abgedeckt. Einzige Bedingung ist, dass der Nutzer die Daten entsprechend kennzeichnet.
+&gt;
+&gt; Der nötige Quellenvermerk soll wie folgt gut sichtbar dargestellt werden: &#34;Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de&#34;.
+
+In English, unofficially: downloadable data in GKD Bayern are licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.de),
+which permits both commercial and non-commercial reuse provided that the source
+is clearly attributed as:
+
+&gt; Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de
+
+Both `rr.describe(&#34;de_bayern&#34;)` and `result.provenance` expose this CC BY 4.0
+licence and required German attribution string. RivRetrieve admits only
+download-enabled river gauges covered by GKD Bayern&#39;s CC BY 4.0
+*Download-Daten* licence.
+
+Suggested citation (composed by RivRetrieve, not an LfU template):
+
+&gt; Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de (Gewässerkundlicher Dienst Bayern, https://www.gkd.bayern.de/, licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.de). Stage values converted by RivRetrieve from native centimetres (cm) to metres (m).
+
+## Sources
+
+Publisher portals and legal terms checked on 2026-12-16:
+
+- [GKD Bayern rivers portal (`gkd.bayern.de/de/fluesse`)](https://www.gkd.bayern.de/de/fluesse):
+  network overview, river monitoring themes, and *Pegelnullpunkt* stage
+  reference definition.
+- [GKD Bayern discharge map (`gkd.bayern.de/de/fluesse/abfluss`)](https://www.gkd.bayern.de/de/fluesse/abfluss),
+  [stage map (`gkd.bayern.de/de/fluesse/wasserstand`)](https://www.gkd.bayern.de/de/fluesse/wasserstand),
+  and [water temperature map (`gkd.bayern.de/de/fluesse/wassertemperatur`)](https://www.gkd.bayern.de/de/fluesse/wassertemperatur):
+  station listings, download eligibility, and per-station *Stammdaten* and
+  HTML `/tabelle` routes.
+- [GKD Bayern imprint and terms of use (`gkd.bayern.de/de/impressum`)](https://www.gkd.bayern.de/de/impressum)
+  and [CC BY 4.0 deed (`creativecommons.org/licenses/by/4.0/deed.de`)](https://creativecommons.org/licenses/by/4.0/deed.de):
+  CC BY 4.0 licensing for *Download-Daten* and verbatim attribution wording.
+
+The station count (`593`) and available series count (`4,940`) describe the
+packaged catalogue snapshot (2026-12-04). The example output was verified on
+2026-12-16 against a retained GKD Bayern capture. A successful example retrieval
+does not guarantee continuous coverage across other dates, quantities, or
+stations. The
+[private verification archive](https://github.com/RivRetrieve/verification-evidence#readme)
+retains the captured source responses, independent E-STREAMS (`DE_BY`) benchmark
+comparison, and verification records.
+</textarea>
+
+<h1 id="germany-bavaria-lfu-gkd-bayern">Germany (Bavaria): LfU GKD Bayern</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>de_bayern</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Germany (Bavaria)</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>Bayerisches Landesamt für Umwelt (LfU), Gewässerkundlicher Dienst Bayern (GKD Bayern)</td>
+</tr>
+<tr>
+<td>Read from</td>
+<td>GKD Bayern public HTML observation tables (<code>www.gkd.bayern.de/de/fluesse/...</code>)</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Discharge, stage, water temperature</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>593 flowing river and stream gauges (4,940 selectable series). Availability depends on station, quantity, and period</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name, water-body name, catchment drainage area (<code>km2</code>), gauge-zero elevation (<code>m</code>), and operator, municipality, district, river kilometre, observation start year, ground elevation on water-temperature-only gauges, and verbatim source fields (<code>extra=True</code>). See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>No published numeric rate limit (F5 BIG-IP firewall rejects aggressive request bursts; serial pacing). Inspect with <code>rr.policy("de_bayern")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
+<td>Licence stated by LfU / GKD Bayern</td>
+<td><a href="https://creativecommons.org/licenses/by/4.0/deed.de">Namensnennung 4.0 International (CC BY 4.0)</a>; mandatory attribution (<code>Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de</code>)</td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://www.gkd.bayern.de/de/fluesse">GKD Bayern rivers portal</a>, <a href="https://www.gkd.bayern.de/de/fluesse/abfluss">Discharge map</a>, <a href="https://www.gkd.bayern.de/de/fluesse/wasserstand">Stage map</a>, <a href="https://www.gkd.bayern.de/de/fluesse/wassertemperatur">Water temperature map</a>, <a href="https://www.gkd.bayern.de/de/impressum">Imprint and terms of use</a></td>
+</tr>
+</tbody>
+</table>
+<p>Retrieve the 2024 daily mean discharge record at station <code>11944004</code>, Achsheim on
+the Schmutter:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;de_bayern&quot;</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;11944004&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2024-12-31&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">)</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;is_virtual_gauge&quot;</span><span class="p">,</span> <span class="s2">&quot;operator&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">rows</span><span class="p">())</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>time,time_zone,value,unit
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2024-01-01T00:00:00.000000,unknown,2.67,m3/s
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2024-01-02T00:00:00.000000,unknown,2.86,m3/s
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2024-01-03T00:00:00.000000,unknown,2.99,m3/s
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>366
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>()
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>[(False, &#39;Wasserwirtschaftsamt Donauwörth&#39;)]
+</span></code></pre></div>
+<p>The request returned 366 daily mean discharges in <code>m3/s</code> across leap year 2024;
+the preview shows the first three days. <code>time_zone</code> is <code>unknown</code> because GKD
+Bayern publishes calendar dates without stating a time zone or day boundary (see
+<a href="#time-historical-reach-and-availability-limits">Time, historical reach, and availability limits</a>).
+The empty tuple <code>()</code> in <code>result.issues</code> shows that retrieval completed without
+transport, parsing, or structural issues. <code>rr.series(result, annotations=True)</code>
+attaches <code>is_virtual_gauge</code> and <code>operator</code> from <code>de_bayern.series</code>. Attribution
+is required whenever reusing GKD Bayern data; see
+<a href="#terms-and-citation">Terms and citation</a>.</p>
+<p><code>cache="bypass"</code>, the default for live <code>rr.fetch</code> calls, queries GKD Bayern
+directly without reading or writing a local cache. Pass <code>cache="reuse"</code> to store
+downloaded spans locally and avoid repeated requests during multi-year work, or
+<code>cache="refresh"</code> to re-download cached spans and pick up upstream rating-curve
+revisions. This example was verified against a retained GKD Bayern response
+captured on 2026-12-04 (checked on 2026-12-16). A successful example does not
+guarantee continuous coverage at other dates or stations. See
+<a href="../../usage/">Usage</a> for general selection and result handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p><strong>Bayerisches Landesamt für Umwelt (LfU)</strong> publishes Bavaria's surface-water
+monitoring network through <strong>Gewässerkundlicher Dienst Bayern (GKD Bayern)</strong>
+(<code>www.gkd.bayern.de</code>). Most gauges are operated by Bavaria's regional water
+management offices (<em>Wasserwirtschaftsämter</em>, WWA), alongside federal waterways
+offices (<em>Wasserstraßen- und Schifffahrtsämter</em>, WSA, such as <code>10091008</code> Passau
+on the Danube and <code>24022003</code> Schweinfurt Neuer Hafen on the Main) and cross-border
+or third-party operators whose downloadable data LfU publishes under GKD Bayern's
+CC BY 4.0 <em>Download-Daten</em> pool.</p>
+<p>No API key or account is required. RivRetrieve searches the packaged catalogue
+offline and fetches observations on demand from GKD Bayern's public HTML table
+routes (<code>/jahreswerte/tabelle</code> and <code>/messwerte/tabelle</code>). You can inspect a
+station's available series, metadata, and pacing policy offline before making
+any network request:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">station</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">&quot;de_bayern&quot;</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="s2">&quot;11944004&quot;</span><span class="p">)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">series_table</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">station</span><span class="p">)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">station_info</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">metadata</span><span class="p">(</span><span class="n">station</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">request_policy</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">policy</span><span class="p">(</span><span class="s2">&quot;de_bayern&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>The packaged <code>de_bayern</code> catalogue retains <strong>593 flowing river and stream
+gauges</strong> identified by GKD Bayern's 8-digit <em>Messstellen-Nr.</em> (such as
+<code>"11944004"</code>):</p>
+<ul>
+<li><strong>Admitted download-enabled gauges:</strong> <code>529</code> discharge gauges, <code>550</code> stage
+  gauges, and <code>156</code> water-temperature gauges (<code>568</code> hydrometric stations plus
+  <code>25</code> water-temperature-only river stations). Cross-border river gauges
+  published on GKD Bayern (for example <code>24088001</code> Frankfurt Osthafen) are
+  retained.</li>
+<li><strong>Virtual summation gauges (<code>(virtuell)</code>):</strong> <code>9</code> download-enabled composite
+  discharge gauges (such as <code>16005703</code> <em>München (virtuell)</em> on <em>Isar mit
+  Stadtbächen</em>) are included and flagged via <code>is_virtual_gauge=True</code> in
+  <code>de_bayern.series</code>.</li>
+<li><strong>Excluded stations and non-river themes:</strong> Standing-water impoundment and
+  lake-stage entries (<code>11606353</code> <em>Balzhausen HRB Becken</em> and <code>13134055</code>
+  <em>Kissing</em>), hydrometric map entries without open data download enabled, and
+  non-river GKD themes (lakes, groundwater, karst springs, suspended sediment,
+  chemistry grab samples, precipitation, snow, air temperature, and wind) are
+  excluded.</li>
+<li><strong>Partial availability on <code>24569000</code> (<em>Bischbrunn</em>):</strong> Inactive station
+  <code>24569000</code> on <em>Metzenbach</em> is admitted through discharge, while its stage
+  series remain marked <code>unknown</code> in the catalogue because GKD's stage map omits
+  the river-vs-lake type marker for that entry.</li>
+</ul>
+<p><strong>Comparison with <code>de_pegelonline</code>:</strong> Germany has two built-in providers with
+distinct scopes. <code>de_bayern</code> covers Bavaria's regional river network with
+multi-decade daily and sub-daily archives (reaching back to 1899/1900 on
+long-running gauges) and unknown time zones, whereas
+<a href="../de_pegelonline/"><code>de_pegelonline</code></a> covers Germany's federal waterways
+nationwide over a rolling ~31-day window with explicit <code>Europe/Berlin</code> UTC
+offsets. A few federal-waterway gauges in Bavaria (such as Passau and
+Schweinfurt) appear in both providers under separate station identifiers and
+separate series.</p>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<p>GKD Bayern exposes daily tables (<code>jahreswerte/tabelle</code>, returning daily mean,
+maximum, and minimum columns together) and sub-daily tables
+(<code>messwerte/tabelle</code>) across discharge, stage, and water temperature (<code>4,940</code>
+available station-series pairs in the packaged catalogue):</p>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>abfluss/jahreswerte/Mittelwert</code></td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td><code>m3/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>abfluss/jahreswerte/Maximum</code></td>
+<td><code>P1D</code></td>
+<td>Maximum</td>
+<td><code>m3/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>abfluss/jahreswerte/Minimum</code></td>
+<td><code>P1D</code></td>
+<td>Minimum</td>
+<td><code>m3/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>abfluss/messwerte/Abfluss</code></td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td><code>m3/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>wasserstand/jahreswerte/Mittelwert</code></td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td><code>cm</code></td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>wasserstand/jahreswerte/Maximum</code></td>
+<td><code>P1D</code></td>
+<td>Maximum</td>
+<td><code>cm</code></td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>wasserstand/jahreswerte/Minimum</code></td>
+<td><code>P1D</code></td>
+<td>Minimum</td>
+<td><code>cm</code></td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>wasserstand/messwerte/Wasserstand</code></td>
+<td>Unknown</td>
+<td>Mean</td>
+<td><code>cm</code></td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>wassertemperatur/jahreswerte/Wassertemperatur</code></td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td><code>degC</code></td>
+<td><code>degC</code></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>wassertemperatur/jahreswerte/Maximum</code></td>
+<td><code>P1D</code></td>
+<td>Maximum</td>
+<td><code>degC</code></td>
+<td><code>degC</code></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>wassertemperatur/jahreswerte/Minimum</code></td>
+<td><code>P1D</code></td>
+<td>Minimum</td>
+<td><code>degC</code></td>
+<td><code>degC</code></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>wassertemperatur/messwerte/Wassertemperatur</code></td>
+<td>Unknown</td>
+<td>Mean</td>
+<td><code>degC</code></td>
+<td><code>degC</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Selecting series (<code>variant</code> vs <code>published_id</code>):</strong> <code>variant</code> is <code>null</code> for
+  all <code>de_bayern</code> series. Filter by <code>quantity</code>, <code>frequency</code> (<code>"P1D"</code> for daily),
+  and <code>statistic</code> (<code>"mean"</code>, <code>"max"</code>, <code>"min"</code>), or inspect exact native
+  coordinates in <code>rr.series(selection)["published_id"]</code> and pick by <code>series_id</code>.
+  When you request daily <code>mean</code>, <code>max</code>, and <code>min</code> for the same station and
+  quantity together, RivRetrieve reads all three columns from one shared HTTP
+  <code>GET</code> request.</li>
+<li><strong>Stage unit conversion and vertical reference:</strong> GKD Bayern publishes river
+  stage in centimetres (<code>cm</code>) above each station's local gauge zero
+  (<em>Pegelnullpunkt</em>, <code>vertical_reference="gauge_zero"</code>). RivRetrieve converts
+  stage to metres (<code>÷ 100</code>, <code>unit="m"</code>) while keeping <code>source_unit="cm"</code>.
+  Per-station <code>vertical_datum</code> is preserved verbatim across the <code>550</code>
+  stage-available gauges: <code>430</code> in <code>m NHN (DHHN2016)</code>, <code>110</code> in
+  <code>m NN (DHHN12)</code>, <code>9</code> in <code>m NN (Alt_System)</code>, and <code>1</code> unknown (<code>24118355</code>
+  <em>Großrehmühle</em>, where GKD publishes <code>--</code> for <em>Pegelnullpunktshöhe</em> while
+  reporting normal <code>cm</code> stage above local gauge zero). Genuine negative stage
+  values below gauge zero (such as <code>-0.53 m</code> at <code>10039802</code> <em>Donauwörth</em>) are
+  preserved without clamping.</li>
+<li><strong>Sub-daily statistics:</strong> GKD Bayern describes sub-daily stage as
+  15-minute averages (<em>15-Minutenmittelwerte</em>) and sub-daily water temperature
+  as hourly or shorter averages (<em>Stundenmittelwerte</em>), so RivRetrieve marks
+  both as <code>Mean</code>. For sub-daily discharge, GKD Bayern writes only
+  <em>15-Minutenwerten</em> without stating whether readings are instantaneous or
+  averaged, so <code>Statistic</code> remains <code>Unknown</code>.</li>
+<li><strong>Published nulls (<code>--</code>) vs absent rows:</strong> GKD Bayern renders unmeasured cells
+  inside populated tables as <code>--</code> (for example historical daily maxima/minima in
+  1966 or occasional sub-daily water-temperature gaps). RivRetrieve preserves
+  <code>--</code> cells as explicit <code>null</code> values in <code>result.data["value"]</code>, distinct from
+  absent timestamps.</li>
+<li><strong>Upstream firewall and summer midnight shift:</strong> GKD Bayern serves traffic
+  behind an F5 BIG-IP firewall that rejects burst requests, and its sub-daily
+  tables shift summer <code>00:00</code> to <code>00:45</code> readings across midnight under
+  MEZ/MESZ date filtering (RivRetrieve widens the sub-daily query start so those
+  timestamps are retained). Inspect the active request policy with
+  <code>rr.policy("de_bayern")</code> or see
+  <a href="../../request-policies/#policies-by-provider">Policies by provider</a>, and pass
+  <code>cache="reuse"</code> to avoid repeating multi-year sub-daily downloads.</li>
+</ul>
+<h2 id="source-annotations">Source annotations</h2>
+<p>RivRetrieve attaches station-level operator and virtual-gauge metadata under
+declared series-scope schema <code>de_bayern.series</code> while leaving <code>result.data</code>
+unmodified:</p>
+<ul>
+<li><strong>Series annotations (<code>de_bayern.series</code>):</strong> Access via
+  <code>rr.series(result, annotations=True)</code> or
+  <code>rr.annotations(result, schema="de_bayern.series")</code>:</li>
+<li><code>is_virtual_gauge</code> (<code>Boolean</code>): <code>True</code> for the <code>9</code> composite-summation
+    <code>(virtuell)</code> discharge gauges and <code>False</code> for physical gauges.</li>
+<li><code>operator</code> (<code>String</code>): verbatim <em>Betreiber</em> name published on GKD Bayern
+    (for example <code>"Wasserwirtschaftsamt Donauwörth"</code>,
+    <code>"Wasserwirtschaftsamt München"</code>, or
+    <code>"Wasserstraßen- und Schifffahrtsamt Donau MDK"</code>).</li>
+<li><strong>No per-row quality-status column:</strong> GKD Bayern's HTML <code>/tabelle</code> pages do
+  not include a <em>Prüfstatus</em> column, so RivRetrieve declares no observation-level
+  annotation schema for <code>de_bayern</code>. Recent data can still change as LfU
+  finalizes provisional readings and updates rating curves.</li>
+</ul>
+<h2 id="time-historical-reach-and-availability-limits">Time, historical reach, and availability limits</h2>
+<ul>
+<li><strong>Unknown time zone (<code>time_zone="unknown"</code>):</strong> GKD Bayern states no time zone
+  on its HTML tables. Both daily and sub-daily series therefore keep
+  <code>time_zone="unknown"</code> (<code>None</code> in <code>rr.series(...)</code>), and <code>rr.to_utc(result)</code>
+  refuses <code>unknown</code> time zones rather than guessing local CET/CEST offsets.
+  Daily <code>day_definition</code>, <code>timestamp_anchor</code>, and daily <code>max</code>/<code>min</code> temporal
+  support also remain unknown because GKD Bayern publishes no day-boundary or
+  extreme-support specification.</li>
+<li><strong>Variable sub-daily cadence and DST transition-Sunday anomalies:</strong> Sub-daily
+  <code>frequency</code> remains <code>Unknown</code> because sampling intervals vary across stations
+  and over time (for example hourly switching to 15-minute, or hourly on many
+  water-temperature gauges). On daylight-saving transition Sundays, GKD Bayern's
+  HTML renderer exhibits anomalies across regions and quantities:</li>
+<li>On spring-forward Sundays (such as <code>2024-03-31</code>), timestamps jump directly
+    from <code>01:45</code> to <code>04:00</code> (omitting <code>02:00</code> to <code>03:45</code>).</li>
+<li>On autumn-fallback Sundays (such as <code>2024-10-27</code>), tables publish a single
+    un-disambiguated <code>02:00</code> to <code>02:45</code> block (<code>92</code> 15-minute rows instead of
+    <code>100</code>).
+  RivRetrieve returns these timestamps verbatim without shifting, inventing, or
+  dropping rows.</li>
+<li><strong>Century-scale historical reach:</strong> Both daily and sub-daily HTML routes serve
+  historical archive data rather than a short rolling window. Long-running daily
+  discharge records reach back to 1899/1900 (verified live across <code>1900-01-01</code>
+  to <code>1904-12-31</code> at <code>24022003</code> <em>Schweinfurt Neuer Hafen</em> on the Main, whose
+  published <em>Datenbestand</em> begins <code>01.11.1899</code>, and <code>1901-01-01</code> to <code>1905-12-31</code>
+  at <code>11402001</code> <em>Kempten</em> on the Iller), and sub-daily discharge is verified
+  back to <code>1980</code> at <code>11402001</code>. Individual station start and end dates are not
+  stored in the packaged catalogue, so a listed series need not cover every
+  requested year.</li>
+<li><strong>Coordinates and station metadata:</strong> Station coordinates come from GKD
+  Bayern's map feeds without a declared coordinate reference system, so <code>crs</code> is
+  <code>unknown</code>. <code>rr.metadata(selection)</code> returns the harmonised core columns:</li>
+<li><code>station_name</code> (<code>593 / 593</code> gauges) and <code>water_body_name</code> (<code>593 / 593</code>);</li>
+<li><code>drainage_area_km2</code> (parsed from <em>Einzugsgebiet</em> in <code>km2</code>: <code>562</code> populated,
+    <code>6</code> source nulls <code>--</code>, and <code>25</code> absent on water-temperature-only gauges;
+    three canal and small-stream stations report <code>0,00 km2</code> verbatim and appear
+    as <code>0.0</code>);</li>
+<li><code>elevation_m</code> and <code>elevation_datum</code> (parsed from <em>Pegelnullpunktshöhe</em> in
+    <code>m</code> with verbatim vertical datum: <code>556</code> populated, <code>12</code> source nulls <code>--</code>,
+    and <code>25</code> absent on water-temperature-only gauges).
+  Pass <code>extra=True</code> to <code>rr.metadata(selection, extra=True)</code> or inspect
+  <code>rr.metadata_fields("de_bayern")</code> to access verbatim German <em>Stammdaten</em>
+  columns (<code>Betreiber</code>, <code>Gemeinde</code>, <code>Landkreis</code>, <code>Einzugsgebiet</code>,
+  <code>Pegelnullpunktshöhe</code>, <code>Flusskilometer</code>, <code>Geländehöhe</code> on
+  water-temperature-only gauges, and <code>Beobachtet seit</code>) alongside
+  <code>source_scopes</code>, which distinguishes hydrometric (<code>gkd_stammdaten_hydrometric</code>)
+  from water-temperature-only (<code>gkd_stammdaten_wassertemperatur</code>) stations.
+  <code>elevation_m</code> carries stage gauge-zero altitude while <code>Geländehöhe</code> on
+  water-temperature-only stations stays separate as an extra column.</li>
+<li><strong>Empty windows vs failed or firewall-rejected responses:</strong> Valid historical
+  queries outside a gauge's record span return an empty observation table with
+  zero rows and no error issues. HTTP error statuses (such as HTTP 404 or 503)
+  are reported as transport failure issues, and HTTP 200 non-table HTML pages
+  (such as an F5 BIG-IP firewall <code>Request Rejected</code> page) are reported as
+  structural failure issues (<code>source.unsupported_structure</code>). Neither is
+  returned as an empty observation window.</li>
+</ul>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>GKD Bayern's <a href="https://www.gkd.bayern.de/de/impressum">imprint and terms of use</a>
+state verbatim for downloadable data (<em>Nutzungsbedingungen der Download-Daten</em>):</p>
+<blockquote>
+<p>Die Download-Daten im GKD wurden von der Fachseite her mit der "Namensnennung 4.0 International (CC BY 4.0)" lizensiert.</p>
+<p>Wie auf der Webseite von CreativeCommons (CC) dargestellt, ist auch eine kommerzielle Nutzung der Daten durch diese abgedeckt. Einzige Bedingung ist, dass der Nutzer die Daten entsprechend kennzeichnet.</p>
+<p>Der nötige Quellenvermerk soll wie folgt gut sichtbar dargestellt werden: "Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de".</p>
+</blockquote>
+<p>In English, unofficially: downloadable data in GKD Bayern are licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/deed.de">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>,
+which permits both commercial and non-commercial reuse provided that the source
+is clearly attributed as:</p>
+<blockquote>
+<p>Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de</p>
+</blockquote>
+<p>Both <code>rr.describe("de_bayern")</code> and <code>result.provenance</code> expose this CC BY 4.0
+licence and required German attribution string. RivRetrieve admits only
+download-enabled river gauges covered by GKD Bayern's CC BY 4.0
+<em>Download-Daten</em> licence.</p>
+<p>Suggested citation (composed by RivRetrieve, not an LfU template):</p>
+<blockquote>
+<p>Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de (Gewässerkundlicher Dienst Bayern, https://www.gkd.bayern.de/, licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/deed.de). Stage values converted by RivRetrieve from native centimetres (cm) to metres (m).</p>
+</blockquote>
+<h2 id="sources">Sources</h2>
+<p>Publisher portals and legal terms checked on 2026-12-16:</p>
+<ul>
+<li><a href="https://www.gkd.bayern.de/de/fluesse">GKD Bayern rivers portal (<code>gkd.bayern.de/de/fluesse</code>)</a>:
+  network overview, river monitoring themes, and <em>Pegelnullpunkt</em> stage
+  reference definition.</li>
+<li><a href="https://www.gkd.bayern.de/de/fluesse/abfluss">GKD Bayern discharge map (<code>gkd.bayern.de/de/fluesse/abfluss</code>)</a>,
+  <a href="https://www.gkd.bayern.de/de/fluesse/wasserstand">stage map (<code>gkd.bayern.de/de/fluesse/wasserstand</code>)</a>,
+  and <a href="https://www.gkd.bayern.de/de/fluesse/wassertemperatur">water temperature map (<code>gkd.bayern.de/de/fluesse/wassertemperatur</code>)</a>:
+  station listings, download eligibility, and per-station <em>Stammdaten</em> and
+  HTML <code>/tabelle</code> routes.</li>
+<li><a href="https://www.gkd.bayern.de/de/impressum">GKD Bayern imprint and terms of use (<code>gkd.bayern.de/de/impressum</code>)</a>
+  and <a href="https://creativecommons.org/licenses/by/4.0/deed.de">CC BY 4.0 deed (<code>creativecommons.org/licenses/by/4.0/deed.de</code>)</a>:
+  CC BY 4.0 licensing for <em>Download-Daten</em> and verbatim attribution wording.</li>
+</ul>
+<p>The station count (<code>593</code>) and available series count (<code>4,940</code>) describe the
+packaged catalogue snapshot (2026-12-04). The example output was verified on
+2026-12-16 against a retained GKD Bayern capture. A successful example retrieval
+does not guarantee continuous coverage across other dates, quantities, or
+stations. The
+<a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>
+retains the captured source responses, independent E-STREAMS (<code>DE_BY</code>) benchmark
+comparison, and verification records.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

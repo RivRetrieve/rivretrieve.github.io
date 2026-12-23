@@ -1,0 +1,2989 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A Python package for downloading global river gauge data">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/it_bolzano/">
+      
+      
+        <link rel="prev" href="../it_arpae/">
+      
+      
+        <link rel="next" href="../it_piemonte/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Italy (South Tyrol, Bolzano) - RivRetrieve</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#italy-south-tyrol-provincia-autonoma-di-bolzano" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Italy (South Tyrol, Bolzano)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../ar_ina/" class="md-tabs__link">
+          
+  
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_snih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (SNIH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_bayern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Bavaria, LfU GKD Bayern)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_niwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_rlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../is_imo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceland (IMO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../il_iwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Israel (Water Authority)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (South Tyrol, Bolzano)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (South Tyrol, Bolzano)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-time-zones-and-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, time zones and availability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_piemonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Piedmont, ARPA Piemonte)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_sir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lv_lvgmc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latvia (LVĢMC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_aca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (Catalonia, ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_cedex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (MITECO & CEDEX)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../se_smhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweden (SMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_ea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (England, Environment Agency)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../usgs_nwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-time-zones-and-availability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, time zones and availability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Italy (South Tyrol): Provincia Autonoma di Bolzano
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `it_bolzano` |
+| Country | Italy |
+| Published by | Provincia Autonoma di Bolzano – Alto Adige / Autonome Provinz Bozen – Südtirol, Agenzia per la Protezione civile (Ufficio Idrologia e dighe) |
+| Read from | Open Meteo Data v1 REST API (`geoservices.buergernetz.bz.it/services/meteo/v1/timeseries`) |
+| Quantities | Discharge, stage, water temperature |
+| Stations in the catalogue | 55 (52 active, 3 retired). Availability depends on station and quantity |
+| Station metadata | Station name (Italian verbatim), elevation (`m`, unstated vertical datum), multilingual station names (`NAME_D`/`NAME_DE`, `NAME_L`/`NAME_LD`, `NAME_E`/`NAME_EN`), and `source_scopes` (`extra=True`). See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None |
+| Request policy | No published numeric rate limit. Inspect with `rr.policy(&#34;it_bolzano&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
+| Licence stated by the publisher | [Creative Commons CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) (`CC0 1.0`) |
+| Agency documentation | [Provincial open-data record (`data.civis.bz.it`)](https://data.civis.bz.it/dataset/misure-meteo-e-idrografiche), [Meteo Alto Adige hydrography](https://meteo.provincia.bz.it/idrografia.asp) |
+
+Retrieve three days of discharge at station `89940PG`, ADIGE A SALORNO:
+
+```python
+import rivretrieve as rr
+
+selection = rr.find(
+    provider=&#34;it_bolzano&#34;,
+    station=&#34;89940PG&#34;,
+    quantity=&#34;discharge&#34;,
+)
+
+result = rr.fetch(selection, start=&#34;2026-12-15&#34;, end=&#34;2026-12-17&#34;, cache=&#34;bypass&#34;)
+
+preview = result.data.select(&#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;).head(3)
+print(preview.write_csv(), end=&#34;&#34;)
+
+print(result.data.height)
+print([(issue.severity, issue.code) for issue in result.issues])
+```
+
+Output:
+
+```text
+time,time_zone,value,unit
+2026-12-15T00:00:00.000000,+01:00,71.957,m3/s
+2026-12-15T00:10:00.000000,+01:00,71.957,m3/s
+2026-12-15T00:20:00.000000,+01:00,71.957,m3/s
+432
+[(&#39;info&#39;, &#39;provenance.citation_not_established&#39;)]
+```
+
+The request returned 432 readings in m³/s over the three days; the preview shows
+the first three. The informational issue `provenance.citation_not_established`
+means the packaged provider catalogue has no mandatory citation under CC0 1.0.
+It does not mean retrieval failed. `cache=&#34;bypass&#34;` queries the provincial API
+directly rather than reading from a local cache. This output was checked on
+2026-12-18. Because the API publishes unvalidated raw telemetry, a later run on
+a recent window can return additional or revised rows.
+See [Usage](../usage.md) for general selection and result handling.
+
+## Who measures, and who publishes
+
+The Ufficio Idrologia e dighe (Amt für Hydrologie und Stauanlagen) within the
+Agenzia per la Protezione civile (Agentur für Bevölkerungsschutz) of the
+Autonomous Province of Bolzano – South Tyrol operates the hydrometric network.
+Informatica Alto Adige S.p.A. / Südtiroler Informatik AG (SIAG) hosts the
+public Open Meteo Data v1 service on `geoservices.buergernetz.bz.it` and the
+companion WFS service on `geoservices1.civis.bz.it`. No API key or account is
+required.
+
+Station identifiers (`station_id`) use the province&#39;s five-digit station code
+with the `PG` (*Pegel*, river gauge) suffix, such as `89940PG`. The packaged
+catalogue holds 55 gauging stations and excludes lake stations (`*SE`),
+groundwater piezometers (`*GW`), and weather stations (`*MS`, `*SF`, `*WS`):
+
+- **52 active stations** from `v1/stations` (all with published coordinates
+  matching `EPSG:4326`). These include two valley-floor drainage ditches
+  (`86550PG`, `89357PG`) and one diverted river stretch (`43350PG`).
+- **3 retired stations** from the official CC0 WFS layer
+  `p_bz-Hydrology:GaugingStations` that no longer appear in `v1/stations` but
+  still serve historical observations on `v1/timeseries`. Each is kept under
+  its own distinct `station_id` with coordinates transformed from `EPSG:25832`
+  to `EPSG:4326`:
+  - `22330PG` (*Passirio a Saltusio*): intermittent `Q` from 2014-08 to
+    2017-12, and brief `W` in late December 2017.
+  - `36750PG` (*Rio Ridanna a Vipiteno*, superseded by `36770PG`): `Q` and `W`
+    from 2014-08-01 to 2022-11-15.
+  - `91850PG` (*Drava a Versciaco*, superseded by `91950PG`): `Q` and `W` from
+    2014-08-01 to 2022-09-28, and `WT` from 2018-04-02 to 2022-09-28.
+
+## What you can retrieve
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `Q` | `Unknown` | `Unknown` | m³/s | m³/s |
+| `stage` | `W` | `Unknown` | `Unknown` | cm | m |
+| `temperature` | `WT` | `Unknown` | `Unknown` | °C | °C |
+
+Product identifiers match the exact native sensor codes (`Q`, `W`, `WT`) so you
+can compare RivRetrieve outputs directly against prior downloads from the
+provincial service. Suspended sediment concentration (`SSTF`, mg/l) is excluded
+because RivRetrieve currently covers discharge, stage, and water temperature.
+
+The catalogue includes all 150 verified station-sensor pairs that serve
+observations on `v1/timeseries` across the 55 gauges (46 `Q`, 55 `W`, 49 `WT`).
+In addition to the 127 active pairs listed in `v1/sensors` and 7 retired pairs,
+16 active stations serve `Q` on `v1/timeseries` without appearing in
+`v1/sensors`:
+
+- 3 active stations with ongoing `Q` records (`15570PG`, `43350PG`, `89357PG`).
+- 13 active stations with intermittent historical `Q` records ending on
+  2016-02-15 (`30350PG`, `31950PG`, `35850PG`, `36250PG`, `45750PG`, `48750PG`,
+  `54970PG`, `61750PG`, `63870PG`, `71550PG`, `78970PG`, `87550PG`, `91350PG`).
+
+A station being listed does not guarantee that it has data for every requested
+period. For example, `43350PG` has a gap spanning all of 2025 before resuming
+in 2026.
+
+The API documentation describes the feed as high-resolution unvalidated raw
+data without declaring a fixed sampling interval, aggregation statistic,
+timestamp anchor, or stage vertical reference. `Frequency`, `Statistic`, and
+vertical reference therefore stay `Unknown` in RivRetrieve. In sampled records
+from 2015 through 2026, readings arrive at 10-minute spacing (600 s), and
+paired `Q` and `W` observations at `89940PG` follow a one-to-one stage-discharge
+relation, consistent with rating-curve conversion. No per-observation quality
+flags are published.
+
+RivRetrieve converts stage `W` from centimetres to metres (dividing by 100) and
+retains the native unit string (`cm`) in `source_unit`. Missing timestamps are
+absent rows rather than null placeholders; explicit JSON `null` values, when
+present, are kept as `null` floats. Negative raw readings and zeros are
+preserved unchanged (for example, `89357PG` has negative discharge values down
+to -0.001 m³/s and `91850PG` has negative stage values down to -25.5 cm).
+Unvalidated raw spikes (such as a 1,228.9 m³/s spike in retired `22330PG` `Q`)
+are also preserved unchanged; apply your own quality control before analysis.
+
+For station metadata, `rr.metadata(selection)` populates core `station_name`
+from verbatim Italian station names (`NAME_I` under scope `v1_stations` for the
+52 active gauges, and `NAME_IT` under scope `wfs_gauging_stations` for the 3
+retired gauges; both native columns remain visible in `extra=True`). Passing
+`extra=True` also exposes verbatim German (`NAME_D` / `NAME_DE`), Ladin
+(`NAME_L` / `NAME_LD`), and English (`NAME_E` / `NAME_EN`) station names
+together with `source_scopes` (retired station `22330PG` preserves the
+published literal string `&#34;NULL&#34;` in WFS `NAME_EN`).
+Core `elevation_m` is populated in metres under the same two non-overlapping
+scopes (`ALT` for active gauges, `ELEVATION` for retired gauges). The source
+documentation describes altitude only as metres above sea level without naming a
+vertical datum. Station `14750PG` (*Adige – Stava*) carries `ALT = 0` in the
+source (and `ELEVATION = 0` in WFS), which RivRetrieve keeps verbatim. On 37 of
+the 52 active stations, `v1/stations` `ALT` differs from WFS `ELEVATION` by up
+to 14.0 m. Separate water-body name and gauge-level drainage area fields are not
+published (`water_body_name` and `drainage_area_km2` are `null`).
+
+## Time, time zones and availability
+
+Timestamps from `v1/timeseries` are reported in `Europe/Rome` local legal time
+with explicit `CET` (`+01:00` in winter) and `CEST` (`+02:00` in summer)
+suffixes. Naive `start` and `end` bounds passed to `rr.fetch(...)` are
+interpreted as `Europe/Rome` local dates. RivRetrieve requests complete local
+calendar days (`00:00` to `23:59`) so query boundaries never land inside the
+autumn daylight-saving fallback hour (`02:00` to `02:59`), where the API drops
+the earlier `CEST` fold on sub-hour queries. During autumn fallback, both folds
+stay distinct via their `+02:00` and `+01:00` `time_zone` values. Call
+`rr.to_utc(result)` to convert observations onto a uniform UTC axis.
+
+The online archive begins on **2014-08-01** (`36750PG` starts at
+`2014-08-01T01:10:00+02:00`; many stations start later, such as `89940PG` on
+2018-03-03). Earlier historical records are not exposed on this anonymous API.
+
+The API silently truncates responses at 120,000 rows, keeping the newest rows
+and dropping older ones. If a response ever reaches 120,000 rows, RivRetrieve
+reports an error issue (`source.unsupported_structure`) instead of caching or
+returning silently truncated data.
+
+The API returns an empty JSON array (`[]`) with HTTP 200 for periods with no
+recorded observations. For historical windows ending at least one hour before
+retrieval, RivRetrieve records an empty interval that can be reused from cache.
+For near-realtime or future windows ending within one hour of retrieval or in
+the future, empty responses remain unresolved so they are not cached as
+permanently empty.
+
+## Terms and citation
+
+The provincial open-data catalogue (`data.civis.bz.it`) publishes both the
+measurement service and the gauging-station layer under `Creative Commons
+CCZero` (`cc-zero`), harvested into Italy&#39;s national catalogue (`dati.gov.it`)
+as:
+
+&gt; Creative Commons CC0 1.0 Universale - Public Domain Dedication (CC0 1.0)
+
+The official API documentation states:
+
+&gt; Bei den Messdaten handelt es sich um hochaufgelöste und NICHT validierte
+&gt; Rohdaten.
+
+&gt; I dati di misurazione sono dati grezzi NON validati, ad alta risoluzione.
+
+In English, unofficially: the measurement data are high-resolution, unvalidated
+raw data.
+
+CC0 1.0 imposes no mandatory attribution or citation template. For
+traceability, the following is a **suggested citation** (not a publisher
+requirement):
+
+&gt; Provincia Autonoma di Bolzano – Alto Adige, Agenzia per la Protezione
+&gt; civile, Ufficio Idrologia e dighe. *Misure meteo e idrografiche* (Open Meteo
+&gt; Data v1, `https://geoservices.buergernetz.bz.it/services/meteo/v1/timeseries`).
+&gt; Retrieved via RivRetrieve on [date], station [station_id], sensor [Q/W/WT].
+
+## Sources
+
+Publisher pages checked on 2026-12-18:
+
+- [Provincial open-data catalogue: *Misure meteo e idrografiche*](https://data.civis.bz.it/dataset/misure-meteo-e-idrografiche): service links, API documentation PDFs, and licence metadata.
+- [Provincial open-data catalogue: *Stazioni idrometriche dell&#39;Ufficio Idrologia e dighe*](https://data.civis.bz.it/dataset/stazioni-idrometriche-dell-ufficio-idrologia-e-dighe): WFS `GaugingStations` layer and licence metadata.
+- [National open-data portal (`dati.gov.it`)](https://www.dati.gov.it/): CC0 1.0 Universal licence URIs for all service resources.
+- [Meteo Alto Adige hydrography](https://meteo.provincia.bz.it/idrografia.asp): operator overview and hydrological bulletins.
+
+The station count describes the packaged catalogue. The example was retrieved
+live on 2026-12-18. The [private verification archive](https://github.com/RivRetrieve/verification-evidence#readme)
+and the [provider research record](https://github.com/RivRetrieve/RivRetrieve/issues/1306)
+retain commands, source checks, and limits of these checks.
+</textarea>
+
+<h1 id="italy-south-tyrol-provincia-autonoma-di-bolzano">Italy (South Tyrol): Provincia Autonoma di Bolzano</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>it_bolzano</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Italy</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>Provincia Autonoma di Bolzano – Alto Adige / Autonome Provinz Bozen – Südtirol, Agenzia per la Protezione civile (Ufficio Idrologia e dighe)</td>
+</tr>
+<tr>
+<td>Read from</td>
+<td>Open Meteo Data v1 REST API (<code>geoservices.buergernetz.bz.it/services/meteo/v1/timeseries</code>)</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Discharge, stage, water temperature</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>55 (52 active, 3 retired). Availability depends on station and quantity</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name (Italian verbatim), elevation (<code>m</code>, unstated vertical datum), multilingual station names (<code>NAME_D</code>/<code>NAME_DE</code>, <code>NAME_L</code>/<code>NAME_LD</code>, <code>NAME_E</code>/<code>NAME_EN</code>), and <code>source_scopes</code> (<code>extra=True</code>). See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>No published numeric rate limit. Inspect with <code>rr.policy("it_bolzano")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
+<td>Licence stated by the publisher</td>
+<td><a href="https://creativecommons.org/publicdomain/zero/1.0/">Creative Commons CC0 1.0 Universal</a> (<code>CC0 1.0</code>)</td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://data.civis.bz.it/dataset/misure-meteo-e-idrografiche">Provincial open-data record (<code>data.civis.bz.it</code>)</a>, <a href="https://meteo.provincia.bz.it/idrografia.asp">Meteo Alto Adige hydrography</a></td>
+</tr>
+</tbody>
+</table>
+<p>Retrieve three days of discharge at station <code>89940PG</code>, ADIGE A SALORNO:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;it_bolzano&quot;</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;89940PG&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2026-12-15&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2026-12-17&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">([(</span><span class="n">issue</span><span class="o">.</span><span class="n">severity</span><span class="p">,</span> <span class="n">issue</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>time,time_zone,value,unit
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2026-12-15T00:00:00.000000,+01:00,71.957,m3/s
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2026-12-15T00:10:00.000000,+01:00,71.957,m3/s
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2026-12-15T00:20:00.000000,+01:00,71.957,m3/s
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>432
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>[(&#39;info&#39;, &#39;provenance.citation_not_established&#39;)]
+</span></code></pre></div>
+<p>The request returned 432 readings in m³/s over the three days; the preview shows
+the first three. The informational issue <code>provenance.citation_not_established</code>
+means the packaged provider catalogue has no mandatory citation under CC0 1.0.
+It does not mean retrieval failed. <code>cache="bypass"</code> queries the provincial API
+directly rather than reading from a local cache. This output was checked on
+2026-12-18. Because the API publishes unvalidated raw telemetry, a later run on
+a recent window can return additional or revised rows.
+See <a href="../../usage/">Usage</a> for general selection and result handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p>The Ufficio Idrologia e dighe (Amt für Hydrologie und Stauanlagen) within the
+Agenzia per la Protezione civile (Agentur für Bevölkerungsschutz) of the
+Autonomous Province of Bolzano – South Tyrol operates the hydrometric network.
+Informatica Alto Adige S.p.A. / Südtiroler Informatik AG (SIAG) hosts the
+public Open Meteo Data v1 service on <code>geoservices.buergernetz.bz.it</code> and the
+companion WFS service on <code>geoservices1.civis.bz.it</code>. No API key or account is
+required.</p>
+<p>Station identifiers (<code>station_id</code>) use the province's five-digit station code
+with the <code>PG</code> (<em>Pegel</em>, river gauge) suffix, such as <code>89940PG</code>. The packaged
+catalogue holds 55 gauging stations and excludes lake stations (<code>*SE</code>),
+groundwater piezometers (<code>*GW</code>), and weather stations (<code>*MS</code>, <code>*SF</code>, <code>*WS</code>):</p>
+<ul>
+<li><strong>52 active stations</strong> from <code>v1/stations</code> (all with published coordinates
+  matching <code>EPSG:4326</code>). These include two valley-floor drainage ditches
+  (<code>86550PG</code>, <code>89357PG</code>) and one diverted river stretch (<code>43350PG</code>).</li>
+<li><strong>3 retired stations</strong> from the official CC0 WFS layer
+  <code>p_bz-Hydrology:GaugingStations</code> that no longer appear in <code>v1/stations</code> but
+  still serve historical observations on <code>v1/timeseries</code>. Each is kept under
+  its own distinct <code>station_id</code> with coordinates transformed from <code>EPSG:25832</code>
+  to <code>EPSG:4326</code>:</li>
+<li><code>22330PG</code> (<em>Passirio a Saltusio</em>): intermittent <code>Q</code> from 2014-08 to
+    2017-12, and brief <code>W</code> in late December 2017.</li>
+<li><code>36750PG</code> (<em>Rio Ridanna a Vipiteno</em>, superseded by <code>36770PG</code>): <code>Q</code> and <code>W</code>
+    from 2014-08-01 to 2022-11-15.</li>
+<li><code>91850PG</code> (<em>Drava a Versciaco</em>, superseded by <code>91950PG</code>): <code>Q</code> and <code>W</code> from
+    2014-08-01 to 2022-09-28, and <code>WT</code> from 2018-04-02 to 2022-09-28.</li>
+</ul>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Q</code></td>
+<td><code>Unknown</code></td>
+<td><code>Unknown</code></td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>W</code></td>
+<td><code>Unknown</code></td>
+<td><code>Unknown</code></td>
+<td>cm</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>WT</code></td>
+<td><code>Unknown</code></td>
+<td><code>Unknown</code></td>
+<td>°C</td>
+<td>°C</td>
+</tr>
+</tbody>
+</table>
+<p>Product identifiers match the exact native sensor codes (<code>Q</code>, <code>W</code>, <code>WT</code>) so you
+can compare RivRetrieve outputs directly against prior downloads from the
+provincial service. Suspended sediment concentration (<code>SSTF</code>, mg/l) is excluded
+because RivRetrieve currently covers discharge, stage, and water temperature.</p>
+<p>The catalogue includes all 150 verified station-sensor pairs that serve
+observations on <code>v1/timeseries</code> across the 55 gauges (46 <code>Q</code>, 55 <code>W</code>, 49 <code>WT</code>).
+In addition to the 127 active pairs listed in <code>v1/sensors</code> and 7 retired pairs,
+16 active stations serve <code>Q</code> on <code>v1/timeseries</code> without appearing in
+<code>v1/sensors</code>:</p>
+<ul>
+<li>3 active stations with ongoing <code>Q</code> records (<code>15570PG</code>, <code>43350PG</code>, <code>89357PG</code>).</li>
+<li>13 active stations with intermittent historical <code>Q</code> records ending on
+  2016-02-15 (<code>30350PG</code>, <code>31950PG</code>, <code>35850PG</code>, <code>36250PG</code>, <code>45750PG</code>, <code>48750PG</code>,
+  <code>54970PG</code>, <code>61750PG</code>, <code>63870PG</code>, <code>71550PG</code>, <code>78970PG</code>, <code>87550PG</code>, <code>91350PG</code>).</li>
+</ul>
+<p>A station being listed does not guarantee that it has data for every requested
+period. For example, <code>43350PG</code> has a gap spanning all of 2025 before resuming
+in 2026.</p>
+<p>The API documentation describes the feed as high-resolution unvalidated raw
+data without declaring a fixed sampling interval, aggregation statistic,
+timestamp anchor, or stage vertical reference. <code>Frequency</code>, <code>Statistic</code>, and
+vertical reference therefore stay <code>Unknown</code> in RivRetrieve. In sampled records
+from 2015 through 2026, readings arrive at 10-minute spacing (600 s), and
+paired <code>Q</code> and <code>W</code> observations at <code>89940PG</code> follow a one-to-one stage-discharge
+relation, consistent with rating-curve conversion. No per-observation quality
+flags are published.</p>
+<p>RivRetrieve converts stage <code>W</code> from centimetres to metres (dividing by 100) and
+retains the native unit string (<code>cm</code>) in <code>source_unit</code>. Missing timestamps are
+absent rows rather than null placeholders; explicit JSON <code>null</code> values, when
+present, are kept as <code>null</code> floats. Negative raw readings and zeros are
+preserved unchanged (for example, <code>89357PG</code> has negative discharge values down
+to -0.001 m³/s and <code>91850PG</code> has negative stage values down to -25.5 cm).
+Unvalidated raw spikes (such as a 1,228.9 m³/s spike in retired <code>22330PG</code> <code>Q</code>)
+are also preserved unchanged; apply your own quality control before analysis.</p>
+<p>For station metadata, <code>rr.metadata(selection)</code> populates core <code>station_name</code>
+from verbatim Italian station names (<code>NAME_I</code> under scope <code>v1_stations</code> for the
+52 active gauges, and <code>NAME_IT</code> under scope <code>wfs_gauging_stations</code> for the 3
+retired gauges; both native columns remain visible in <code>extra=True</code>). Passing
+<code>extra=True</code> also exposes verbatim German (<code>NAME_D</code> / <code>NAME_DE</code>), Ladin
+(<code>NAME_L</code> / <code>NAME_LD</code>), and English (<code>NAME_E</code> / <code>NAME_EN</code>) station names
+together with <code>source_scopes</code> (retired station <code>22330PG</code> preserves the
+published literal string <code>"NULL"</code> in WFS <code>NAME_EN</code>).
+Core <code>elevation_m</code> is populated in metres under the same two non-overlapping
+scopes (<code>ALT</code> for active gauges, <code>ELEVATION</code> for retired gauges). The source
+documentation describes altitude only as metres above sea level without naming a
+vertical datum. Station <code>14750PG</code> (<em>Adige – Stava</em>) carries <code>ALT = 0</code> in the
+source (and <code>ELEVATION = 0</code> in WFS), which RivRetrieve keeps verbatim. On 37 of
+the 52 active stations, <code>v1/stations</code> <code>ALT</code> differs from WFS <code>ELEVATION</code> by up
+to 14.0 m. Separate water-body name and gauge-level drainage area fields are not
+published (<code>water_body_name</code> and <code>drainage_area_km2</code> are <code>null</code>).</p>
+<h2 id="time-time-zones-and-availability">Time, time zones and availability</h2>
+<p>Timestamps from <code>v1/timeseries</code> are reported in <code>Europe/Rome</code> local legal time
+with explicit <code>CET</code> (<code>+01:00</code> in winter) and <code>CEST</code> (<code>+02:00</code> in summer)
+suffixes. Naive <code>start</code> and <code>end</code> bounds passed to <code>rr.fetch(...)</code> are
+interpreted as <code>Europe/Rome</code> local dates. RivRetrieve requests complete local
+calendar days (<code>00:00</code> to <code>23:59</code>) so query boundaries never land inside the
+autumn daylight-saving fallback hour (<code>02:00</code> to <code>02:59</code>), where the API drops
+the earlier <code>CEST</code> fold on sub-hour queries. During autumn fallback, both folds
+stay distinct via their <code>+02:00</code> and <code>+01:00</code> <code>time_zone</code> values. Call
+<code>rr.to_utc(result)</code> to convert observations onto a uniform UTC axis.</p>
+<p>The online archive begins on <strong>2014-08-01</strong> (<code>36750PG</code> starts at
+<code>2014-08-01T01:10:00+02:00</code>; many stations start later, such as <code>89940PG</code> on
+2018-03-03). Earlier historical records are not exposed on this anonymous API.</p>
+<p>The API silently truncates responses at 120,000 rows, keeping the newest rows
+and dropping older ones. If a response ever reaches 120,000 rows, RivRetrieve
+reports an error issue (<code>source.unsupported_structure</code>) instead of caching or
+returning silently truncated data.</p>
+<p>The API returns an empty JSON array (<code>[]</code>) with HTTP 200 for periods with no
+recorded observations. For historical windows ending at least one hour before
+retrieval, RivRetrieve records an empty interval that can be reused from cache.
+For near-realtime or future windows ending within one hour of retrieval or in
+the future, empty responses remain unresolved so they are not cached as
+permanently empty.</p>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>The provincial open-data catalogue (<code>data.civis.bz.it</code>) publishes both the
+measurement service and the gauging-station layer under <code>Creative Commons
+CCZero</code> (<code>cc-zero</code>), harvested into Italy's national catalogue (<code>dati.gov.it</code>)
+as:</p>
+<blockquote>
+<p>Creative Commons CC0 1.0 Universale - Public Domain Dedication (CC0 1.0)</p>
+</blockquote>
+<p>The official API documentation states:</p>
+<blockquote>
+<p>Bei den Messdaten handelt es sich um hochaufgelöste und NICHT validierte
+Rohdaten.</p>
+<p>I dati di misurazione sono dati grezzi NON validati, ad alta risoluzione.</p>
+</blockquote>
+<p>In English, unofficially: the measurement data are high-resolution, unvalidated
+raw data.</p>
+<p>CC0 1.0 imposes no mandatory attribution or citation template. For
+traceability, the following is a <strong>suggested citation</strong> (not a publisher
+requirement):</p>
+<blockquote>
+<p>Provincia Autonoma di Bolzano – Alto Adige, Agenzia per la Protezione
+civile, Ufficio Idrologia e dighe. <em>Misure meteo e idrografiche</em> (Open Meteo
+Data v1, <code>https://geoservices.buergernetz.bz.it/services/meteo/v1/timeseries</code>).
+Retrieved via RivRetrieve on [date], station [station_id], sensor [Q/W/WT].</p>
+</blockquote>
+<h2 id="sources">Sources</h2>
+<p>Publisher pages checked on 2026-12-18:</p>
+<ul>
+<li><a href="https://data.civis.bz.it/dataset/misure-meteo-e-idrografiche">Provincial open-data catalogue: <em>Misure meteo e idrografiche</em></a>: service links, API documentation PDFs, and licence metadata.</li>
+<li><a href="https://data.civis.bz.it/dataset/stazioni-idrometriche-dell-ufficio-idrologia-e-dighe">Provincial open-data catalogue: <em>Stazioni idrometriche dell'Ufficio Idrologia e dighe</em></a>: WFS <code>GaugingStations</code> layer and licence metadata.</li>
+<li><a href="https://www.dati.gov.it/">National open-data portal (<code>dati.gov.it</code>)</a>: CC0 1.0 Universal licence URIs for all service resources.</li>
+<li><a href="https://meteo.provincia.bz.it/idrografia.asp">Meteo Alto Adige hydrography</a>: operator overview and hydrological bulletins.</li>
+</ul>
+<p>The station count describes the packaged catalogue. The example was retrieved
+live on 2026-12-18. The <a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>
+and the <a href="https://github.com/RivRetrieve/RivRetrieve/issues/1306">provider research record</a>
+retain commands, source checks, and limits of these checks.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>
