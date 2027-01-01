@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Python package for downloading global river gauge data">
+        <meta name="description" content="Download river discharge, stage, and water temperature observations in Python from 52 providers across 34 countries (108,789 gauges).">
       
       
       
@@ -24,10 +24,10 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
-      
-        <title>RivRetrieve</title>
-      
-    
+  
+    <title>RivRetrieve - Global River Gauge Data in Python</title>
+  
+
     
       <link rel="stylesheet" href="assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -61,6 +61,41 @@
 
     
     
+  
+  
+    
+    
+    
+      
+    
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RivRetrieve">
+    <meta property="og:title" content="RivRetrieve - Global River Gauge Data in Python">
+    
+      <meta property="og:description" content="Download river discharge, stage, and water temperature observations in Python from 52 providers across 34 countries (108,789 gauges).">
+    
+    
+      <meta property="og:url" content="https://rivretrieve.github.io/">
+    
+    <meta property="og:image" content="https://rivretrieve.github.io/assets/social-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="RivRetrieve world coverage map of supported river gauging providers">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RivRetrieve - Global River Gauge Data in Python">
+    
+      <meta name="twitter:description" content="Download river discharge, stage, and water temperature observations in Python from 52 providers across 34 countries (108,789 gauges).">
+    
+    <meta name="twitter:image" content="https://rivretrieve.github.io/assets/social-card.png">
+    
+      
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "RivRetrieve", "description": "Download river discharge, stage, and water temperature observations in Python from 52 providers across 34 countries (108,789 gauges).", "url": "https://rivretrieve.github.io/", "codeRepository": "https://github.com/RivRetrieve/RivRetrieve", "downloadUrl": "https://pypi.org/project/rivretrieve/", "sameAs": ["https://github.com/RivRetrieve/RivRetrieve", "https://pypi.org/project/rivretrieve/", "https://doi.org/10.5281/zenodo.25577404"], "license": "https://opensource.org/licenses/MIT", "programmingLanguage": "Python", "image": "https://rivretrieve.github.io/assets/social-card.png", "author": [{"@type": "Person", "name": "Nicolas Lazaro", "sameAs": "https://orcid.org/0009-0007-3303-7693"}, {"@type": "Person", "name": "Thiago do Nascimento", "sameAs": "https://orcid.org/0000-0001-6213-8310"}, {"@type": "Person", "name": "Simon Moulds", "sameAs": "https://orcid.org/0000-0002-7297-482X"}, {"@type": "Person", "name": "Frederik Kratzert", "sameAs": "https://orcid.org/0000-0002-8897-7689"}]}</script>
+      
+    
+  
+
   </head>
   
   
@@ -345,9 +380,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="providers/ar_ina/" class="md-tabs__link">
+        <a href="providers/" class="md-tabs__link">
           
   
+  
+    
   
   Providers
 
@@ -406,6 +443,8 @@
         <a href="development-conventions/" class="md-tabs__link">
           
   
+  
+    
   
   Development
 
@@ -804,6 +843,116 @@
   
     
     
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
     
     
       
@@ -821,8 +970,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="providers/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -836,8 +986,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
@@ -849,6 +1005,8 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -949,6 +1107,62 @@
     
   
     Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="providers/be_hic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders) (HIC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="providers/be_vmm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders, VMM)
   
 
     
@@ -1333,6 +1547,34 @@
   
   
     <li class="md-nav__item">
+      <a href="providers/de_bw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Baden-Württemberg, LUBW UDO 4.0)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="providers/de_bayern/" class="md-nav__link">
         
   
@@ -1361,6 +1603,34 @@
   
   
     <li class="md-nav__item">
+      <a href="providers/de_berlin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Berlin, Wasserportal Berlin)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="providers/de_niwis/" class="md-nav__link">
         
   
@@ -1369,6 +1639,34 @@
     
   
     Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="providers/de_nrw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (North Rhine-Westphalia, LANUK NRW)
   
 
     
@@ -1425,6 +1723,34 @@
     
   
     Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="providers/de_sh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Schleswig-Holstein, LfU SH)
   
 
     
@@ -1585,6 +1911,34 @@
   
   
     <li class="md-nav__item">
+      <a href="providers/it_lombardia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Lombardy, ARPA Lombardia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="providers/it_piemonte/" class="md-nav__link">
         
   
@@ -1621,6 +1975,34 @@
     
   
     Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="providers/it_umbria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Umbria, Servizio Idrografico)
   
 
     
@@ -1837,6 +2219,34 @@
   
   
     <li class="md-nav__item">
+      <a href="providers/za_iucma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    South Africa (Inkomati-Usuthu, IUCMA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="providers/es_aca/" class="md-nav__link">
         
   
@@ -2033,7 +2443,7 @@
   
   
     <li class="md-nav__item">
-      <a href="providers/usgs_nwis/" class="md-nav__link">
+      <a href="providers/us_usgs/" class="md-nav__link">
         
   
   
@@ -2122,6 +2532,24 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2578,7 +3006,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/rivretrieve)](https://pypi.org/project/rivretrieve/)
 [![Python ≥3.13](https://img.shields.io/badge/python-%E2%89%A53.13-blue)](https://pypi.org/project/rivretrieve/)
 [![Documentation](https://img.shields.io/badge/docs-online-blue)](https://rivretrieve.github.io/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25577404.svg)](https://doi.org/10.5281/zenodo.25577404)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25577404-blue)](https://doi.org/10.5281/zenodo.25577404)
 
 RivRetrieve is an open-source Python package for finding and downloading river observations
 (discharge, stage and water temperature) directly from national and regional agencies around
@@ -2595,7 +3023,7 @@ From floods to droughts: understanding and modelling rivers is a central environ
 RivRetrieve helps close this gap. It lets you find gauges, choose the physical observations you need, and retrieve them
 without learning a different Python interface for each agency. The map below shows countries where
 providers are already implemented and countries where data are coming soon. Currently, RivRetrieve retrieves observations
-from forty-three different providers in thirty-three countries.
+from fifty-two different providers in thirty-four countries.
 
 ![Countries with implemented providers in solid green and countries coming soon in orange stripes; implemented providers are listed in the table below.](assets/coverage-map.png)
 
@@ -2609,7 +3037,8 @@ RivRetrieve focuses on time series of discharge, stage and water temperature.
 It leaves source quality judgements and study suitability to the reader. Think of RivRetrieve as
 a bridge between the original provider and the user.
 
-Some providers require credentials. See the [usage guide](https://rivretrieve.github.io/usage/#supplied-credentials)
+Some providers require credentials, and some open providers accept an optional API key
+for higher rate limits. See the [usage guide](https://rivretrieve.github.io/usage/#supplied-credentials)
 for how to supply them.
 
 &lt;details markdown=&#34;1&#34;&gt;
@@ -2617,64 +3046,78 @@ for how to supply them.
 
 | Country | Agency | Provider | Stations | Access |
 |---|---|---|---:|---|
-| Argentina | Instituto Nacional del Agua (INA), Alerta5 | `ar_ina` | 829 | Open |
-| Argentina | Subsecretaría de Recursos Hídricos (SSRH), SNIH | `ar_snih` | 778 | Open |
-| Australia | Bureau of Meteorology (BoM) | `au_bom` | 8,120 | Open |
-| Austria | Federal Ministry of Agriculture and Forestry, Climate and Environmental Protection, Regions and Water Management / Bundesministerium für Land- und Forstwirtschaft, Klima- und Umweltschutz, Regionen und Wasserwirtschaft (BMLUK), eHYD | `at_ehyd` | 744 | Open |
-| Belgium (Wallonia) | Service public de Wallonie (SPW), Hydrométrie | `be_wal` | 338 | Open |
-| Bosnia and Herzegovina | Agencija za vodno područje rijeke Save (AVP Sava) | `ba_fhmzbih` | 60 | Open |
-| Brazil | Agência Nacional de Águas e Saneamento Básico (ANA) | `br_ana` | 17,914 | Credentials required |
-| Bulgaria | National Institute of Meteorology and Hydrology (NIMH) | `bg_nimh` | 68 | Open |
-| Canada | Environment and Climate Change Canada (ECCC) | `ca_eccc` | 8,057 | Bulk download |
-| Chile | Dirección General de Aguas (DGA), Ministerio de Obras Públicas (MOP) | `cl_dga` | 784 | Bulk download |
-| Colombia | Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM) | `co_ideam` | 1,372 | Open |
-| Czechia | Czech Hydrometeorological Institute (CHMI) | `cz_chmi` | 831 | Open |
-| Denmark | Miljøstyrelsen (Danish Environmental Protection Agency) / Danmarks Miljøportal (VandA) | `dk_vanda` | 1,388 | Open |
-| Estonia | Estonian Environment Agency (Keskkonnaagentuur) | `ee_est` | 60 | Open |
-| Finland | Finnish Environment Institute (Syke), Hydrologiarajapinta | `fi_syke` | 2,543 | Open |
-| France | Hub&#39;Eau | `fr_hubeau` | 7,347 | Open |
-| France | HydroPortail | `fr_hydroportail` | 6,409 | Open |
-| Germany | Bayerisches Landesamt für Umwelt (LfU), Gewässerkundlicher Dienst Bayern (GKD Bayern) | `de_bayern` | 593 | Open |
-| Germany | Bundesanstalt für Gewässerkunde (BfG) / LAWA NIWIS | `de_niwis` | 395 | Open |
-| Germany | Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV) / Generaldirektion Wasserstraßen und Schifffahrt (GDWS), PEGELONLINE | `de_pegelonline` | 764 | Open |
-| Germany | Landesamt für Umwelt Rheinland-Pfalz (LfU RLP), Wasserportal RLP | `de_rlp` | 138 | Open |
-| Iceland | Icelandic Meteorological Office (Veðurstofa Íslands, IMO) | `is_imo` | 67 | Open |
-| Ireland | Office of Public Works (OPW) | `ie_opw` | 385 | Open |
-| Israel | Israel Water Authority, Hydrological Service (השירות ההידרולוגי) | `il_iwa` | 459 | Open |
-| Italy | Arpae Emilia-Romagna, Struttura Idro-Meteo-Clima (SIMC) | `it_arpae` | 380 | Open |
-| Italy | Provincia Autonoma di Bolzano – Alto Adige (South Tyrol), Ufficio Idrologia e dighe | `it_bolzano` | 55 | Open |
-| Italy | Arpa Piemonte (MeteoIdro) | `it_piemonte` | 144 | Open |
-| Italy | Settore Idrologico e Geologico Regionale (SIR), Regione Toscana | `it_sir` | 218 | Open |
-| Latvia | VSIA &#34;Latvijas Vides, ģeoloģijas un meteoroloģijas centrs&#34; (LVĢMC), data.gov.lv | `lv_lvgmc` | 74 | Open |
-| Lithuania | Lithuanian Hydrometeorological Service (LHMT) | `lt_lhmt` | 97 | Open |
-| Netherlands | Rijkswaterstaat (Waterwebservices DDAPI 2.0) | `nl_rws` | 689 | Open |
-| Norway | Norwegian Water Resources and Energy Directorate (NVE) | `no_nve` | 3,804 | Credentials required |
-| Peru | Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI) | `pe_senamhi` | 270 | Open |
-| Poland | Institute of Meteorology and Water Management (IMGW) | `pl_imgw` | 1,301 | Bulk download |
-| Slovenia | Agencija Republike Slovenije za okolje (ARSO) | `si_arso` | 615 | Open |
-| Spain | Agència Catalana de l&#39;Aigua (ACA), Catalonia | `es_aca` | 91 | Open |
-| Spain | MITECO &amp; CEDEX (Anuario de Aforos) | `es_cedex` | 1,479 | Bulk download |
-| Sweden | Swedish Meteorological and Hydrological Institute (SMHI) | `se_smhi` | 878 | Open |
-| Switzerland | Federal Office for the Environment (FOEN) | `ch_foen` | 558 | Open |
-| Thailand | Hydro-Informatics Institute (HII), ThaiWater | `th_thaiwater` | 825 | Open |
-| United Kingdom | Environment Agency (England), Hydrology API | `uk_ea` | 2,984 | Open |
-| United Kingdom | UK National River Flow Archive (UK Centre for Ecology &amp; Hydrology) | `uk_nrfa` | 1,604 | Open |
-| United States | U.S. Geological Survey (USGS) | `usgs_nwis` | 29,370 | Open |
+| Argentina | [Instituto Nacional del Agua (INA), Alerta5](providers/ar_ina.md) | `ar_ina` | 829 | Open |
+| Argentina | [Subsecretaría de Recursos Hídricos (SSRH), SNIH](providers/ar_snih.md) | `ar_snih` | 778 | Open |
+| Australia | [Bureau of Meteorology (BoM)](providers/au_bom.md) | `au_bom` | 8,120 | Open |
+| Austria | [Federal Ministry of Agriculture and Forestry, Climate and Environmental Protection, Regions and Water Management / Bundesministerium für Land- und Forstwirtschaft, Klima- und Umweltschutz, Regionen und Wasserwirtschaft (BMLUK), eHYD](providers/at_ehyd.md) | `at_ehyd` | 744 | Open |
+| Belgium | [Flanders Hydraulics Research, Hydrological Information Centre (HIC)](providers/be_hic.md) | `be_hic` | 259 | Open |
+| Belgium | [Vlaamse Milieumaatschappij (VMM), Waterinfo.be](providers/be_vmm.md) | `be_vmm` | 1,333 | Open |
+| Belgium | [Service public de Wallonie (SPW), Hydrométrie](providers/be_wal.md) | `be_wal` | 338 | Open |
+| Bosnia and Herzegovina | [Agencija za vodno područje rijeke Save (AVP Sava)](providers/ba_fhmzbih.md) | `ba_fhmzbih` | 60 | Open |
+| Brazil | [Agência Nacional de Águas e Saneamento Básico (ANA)](providers/br_ana.md) | `br_ana` | 17,914 | Credentials required |
+| Bulgaria | [National Institute of Meteorology and Hydrology (NIMH)](providers/bg_nimh.md) | `bg_nimh` | 68 | Open |
+| Canada | [Environment and Climate Change Canada (ECCC)](providers/ca_eccc.md) | `ca_eccc` | 8,057 | Bulk download |
+| Chile | [Dirección General de Aguas (DGA), Ministerio de Obras Públicas (MOP)](providers/cl_dga.md) | `cl_dga` | 784 | Bulk download |
+| Colombia | [Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM)](providers/co_ideam.md) | `co_ideam` | 1,372 | Open |
+| Czechia | [Czech Hydrometeorological Institute (CHMI)](providers/cz_chmi.md) | `cz_chmi` | 831 | Open |
+| Denmark | [Miljøstyrelsen (Danish Environmental Protection Agency) / Danmarks Miljøportal (VandA)](providers/dk_vanda.md) | `dk_vanda` | 1,388 | Open |
+| Estonia | [Estonian Environment Agency (Keskkonnaagentuur)](providers/ee_est.md) | `ee_est` | 60 | Open |
+| Finland | [Finnish Environment Institute (Syke), Hydrologiarajapinta](providers/fi_syke.md) | `fi_syke` | 2,543 | Open |
+| France | [Hub&#39;Eau](providers/fr_hubeau.md) | `fr_hubeau` | 7,347 | Open |
+| France | [HydroPortail](providers/fr_hydroportail.md) | `fr_hydroportail` | 6,409 | Open |
+| Germany | [Bayerisches Landesamt für Umwelt (LfU), Gewässerkundlicher Dienst Bayern (GKD Bayern)](providers/de_bayern.md) | `de_bayern` | 593 | Open |
+| Germany | [Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (SenMVKU), Wasserportal Berlin](providers/de_berlin.md) | `de_berlin` | 118 | Open |
+| Germany | [LUBW Landesanstalt für Umwelt Baden-Württemberg (UDO 4.0)](providers/de_bw.md) | `de_bw` | 255 | Open |
+| Germany | [Bundesanstalt für Gewässerkunde (BfG) / LAWA NIWIS](providers/de_niwis.md) | `de_niwis` | 395 | Open |
+| Germany | [Landesamt für Natur, Umwelt und Klima Nordrhein-Westfalen (LANUK NRW)](providers/de_nrw.md) | `de_nrw` | 251 | Bulk download |
+| Germany | [Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV) / Generaldirektion Wasserstraßen und Schifffahrt (GDWS), PEGELONLINE](providers/de_pegelonline.md) | `de_pegelonline` | 764 | Open |
+| Germany | [Landesamt für Umwelt Rheinland-Pfalz (LfU RLP), Wasserportal RLP](providers/de_rlp.md) | `de_rlp` | 138 | Open |
+| Germany | [Landesamt für Umwelt des Landes Schleswig-Holstein (LfU SH)](providers/de_sh.md) | `de_sh` | 514 | Open |
+| Iceland | [Icelandic Meteorological Office (Veðurstofa Íslands, IMO)](providers/is_imo.md) | `is_imo` | 67 | Open |
+| Ireland | [Office of Public Works (OPW)](providers/ie_opw.md) | `ie_opw` | 385 | Open |
+| Israel | [Israel Water Authority, Hydrological Service (השירות ההידרולוגי)](providers/il_iwa.md) | `il_iwa` | 459 | Open |
+| Italy | [Arpae Emilia-Romagna, Struttura Idro-Meteo-Clima (SIMC)](providers/it_arpae.md) | `it_arpae` | 380 | Open |
+| Italy | [Provincia Autonoma di Bolzano – Alto Adige (South Tyrol), Ufficio Idrologia e dighe](providers/it_bolzano.md) | `it_bolzano` | 55 | Open |
+| Italy | [ARPA Lombardia (Servizio IdroNivoMeteoClima)](providers/it_lombardia.md) | `it_lombardia` | 80 | Open (optional API key) |
+| Italy | [Arpa Piemonte (MeteoIdro)](providers/it_piemonte.md) | `it_piemonte` | 144 | Open |
+| Italy | [Settore Idrologico e Geologico Regionale (SIR), Regione Toscana](providers/it_sir.md) | `it_sir` | 218 | Open |
+| Italy | [Regione Umbria, Servizio Idrografico](providers/it_umbria.md) | `it_umbria` | 52 | Bulk download |
+| Latvia | [VSIA &#34;Latvijas Vides, ģeoloģijas un meteoroloģijas centrs&#34; (LVĢMC), data.gov.lv](providers/lv_lvgmc.md) | `lv_lvgmc` | 74 | Open |
+| Lithuania | [Lithuanian Hydrometeorological Service (LHMT)](providers/lt_lhmt.md) | `lt_lhmt` | 97 | Open |
+| Netherlands | [Rijkswaterstaat (Waterwebservices DDAPI 2.0)](providers/nl_rws.md) | `nl_rws` | 689 | Open |
+| Norway | [Norwegian Water Resources and Energy Directorate (NVE)](providers/no_nve.md) | `no_nve` | 3,804 | Credentials required |
+| Peru | [Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)](providers/pe_senamhi.md) | `pe_senamhi` | 270 | Open |
+| Poland | [Institute of Meteorology and Water Management (IMGW)](providers/pl_imgw.md) | `pl_imgw` | 1,301 | Bulk download |
+| Slovenia | [Agencija Republike Slovenije za okolje (ARSO)](providers/si_arso.md) | `si_arso` | 615 | Open |
+| South Africa | [Inkomati-Usuthu Catchment Management Agency (IUCMA), Water DSS](providers/za_iucma.md) | `za_iucma` | 48 | Open |
+| Spain | [Agència Catalana de l&#39;Aigua (ACA), Catalonia](providers/es_aca.md) | `es_aca` | 91 | Open |
+| Spain | [MITECO &amp; CEDEX (Anuario de Aforos)](providers/es_cedex.md) | `es_cedex` | 1,479 | Bulk download |
+| Sweden | [Swedish Meteorological and Hydrological Institute (SMHI)](providers/se_smhi.md) | `se_smhi` | 878 | Open |
+| Switzerland | [Federal Office for the Environment (FOEN)](providers/ch_foen.md) | `ch_foen` | 558 | Open |
+| Thailand | [Hydro-Informatics Institute (HII), ThaiWater](providers/th_thaiwater.md) | `th_thaiwater` | 825 | Open |
+| United Kingdom | [Environment Agency (England), Hydrology API](providers/uk_ea.md) | `uk_ea` | 2,984 | Open |
+| United Kingdom | [UK National River Flow Archive (UK Centre for Ecology &amp; Hydrology)](providers/uk_nrfa.md) | `uk_nrfa` | 1,604 | Open |
+| United States | [U.S. Geological Survey (USGS)](providers/us_usgs.md) | `us_usgs` | 29,370 | Open (optional API key) |
 
 Station counts show gauges with supported series in the packaged catalogues, not guaranteed current data availability.
-See the Argentine provider guides for [`ar_ina`](https://rivretrieve.github.io/providers/ar_ina/) and [`ar_snih`](https://rivretrieve.github.io/providers/ar_snih/) network scope, stage references and limitations.
+See the Argentine provider guides for [`ar_ina`](providers/ar_ina.md) and [`ar_snih`](providers/ar_snih.md) network scope, stage references and limitations.
 Austria&#39;s `at_ehyd` catalogue retains 746 river station identities; 744 have selectable series in this snapshot.
-See the [Austrian provider guide](https://rivretrieve.github.io/providers/at_ehyd/) for catalogue coverage and limitations.
+See the [Austrian provider guide](providers/at_ehyd.md) for catalogue coverage and limitations.
 Israel&#39;s `il_iwa` catalogue retains 459 station identities; 248 have verified non-null observations in this snapshot.
+Italy&#39;s `it_lombardia` covers Lombardy&#39;s active ARPA Lombardia hydrometric network; see the [Lombardy provider guide](providers/it_lombardia.md) for scope, dual `CC0 1.0` / `IODL 2.0` licensing, and limitations.
 Italy&#39;s `it_sir` catalogue retains 223 river station identities; 218 have selectable series in this snapshot.
-See the [Tuscany provider guide](https://rivretrieve.github.io/providers/it_sir/) for catalogue scope, quality flags and limitations.
+See the [Tuscany provider guide](providers/it_sir.md) for catalogue scope, quality flags and limitations.
+See the [Umbria provider guide](providers/it_umbria.md) for daily midrange semantics, archive scope, and limitations.
 SENAMHI retains 771 station identities; 270 have selectable series in this snapshot.
 Slovenia&#39;s `si_arso` catalogue retains 619 river and canal station identities; 615 have selectable series in this snapshot.
-See the [Slovenian provider guide](https://rivretrieve.github.io/providers/si_arso/) for network scope, coordinate transformations and sentinel drainage areas.
-See the [German NIWIS provider guide](https://rivretrieve.github.io/providers/de_niwis/) for per-station licensing (including `cc by-sa 3.0` on 10 gauges) and overlap with `de_pegelonline`, `de_bayern`, and `de_rlp`.
-Spain&#39;s `es_aca` covers Catalonia&#39;s internal river basins; see the [Catalonia (ACA) provider guide](https://rivretrieve.github.io/providers/es_aca/) for scope, series variants, and attribution terms.
+See the [Slovenian provider guide](providers/si_arso.md) for network scope, coordinate transformations and sentinel drainage areas.
+South Africa&#39;s `za_iucma` covers the Inkomati-Usuthu Water Management Area; see the [South Africa (IUCMA) provider guide](providers/za_iucma.md) for parallel real-time feeds, merged daily discharge, and terms status.
+See the [German NIWIS provider guide](providers/de_niwis.md) for per-station licensing (including `cc by-sa 3.0` on 10 gauges) and overlap with `de_pegelonline`, `de_bayern`, `de_berlin`, `de_bw`, `de_nrw`, `de_rlp`, and `de_sh`.
+Germany&#39;s `de_nrw` covers checked sub-daily records in North Rhine-Westphalia; see the [North Rhine-Westphalia (LANUK NRW) provider guide](providers/de_nrw.md) for bulk archive requirements, scope, and overlap with `de_niwis` and `de_pegelonline`.
+Schleswig-Holstein&#39;s `de_sh` overlaps `de_niwis` on 7 curated `DESH` gauges and has zero station overlap with federal waterways in `de_pegelonline`; see the [Schleswig-Holstein (LfU SH) provider guide](providers/de_sh.md) for dual-licence attribution, response-discovered variants, and stage datum caveats.
+Spain&#39;s `es_aca` covers Catalonia&#39;s internal river basins; see the [Catalonia (ACA) provider guide](providers/es_aca.md) for scope, series variants, and attribution terms.
 Spain&#39;s `es_cedex` catalogue retains 1,508 river station identities; 1,479 have selectable series in this snapshot.
-See the [Spanish provider guide](https://rivretrieve.github.io/providers/es_cedex/) for network scope, edition coverage and limitations.
+See the [Spanish provider guide](providers/es_cedex.md) for network scope, edition coverage and limitations.
 A station can appear under both French services; their series remain separate.
 A federal-waterway station in Bavaria can appear under both `de_bayern` and `de_pegelonline` with separate station identifiers and series.
 
@@ -2685,7 +3128,7 @@ A federal-waterway station in Bavaria can appear under both `de_bayern` and `de_
 
 Afghanistan, Armenia, Benin, Burkina Faso, Cameroon, Chad,
 Greece, Guinea, Indonesia, Ivory Coast, Malaysia,
-Mali, Mexico, New Zealand, Niger, Nigeria, Portugal, Rwanda, South Africa,
+Mali, Mexico, New Zealand, Niger, Nigeria, Portugal, Rwanda,
 South Korea, Sri Lanka and Taiwan.
 
 Some of these have a fetcher in the legacy
@@ -2730,7 +3173,7 @@ Typical workflow:
 import rivretrieve as rr
 
 gauges = rr.find(
-    provider=&#34;usgs_nwis&#34;, quantity=&#34;discharge&#34;,
+    provider=&#34;us_usgs&#34;, quantity=&#34;discharge&#34;,
     frequency=&#34;P1D&#34;, statistic=&#34;mean&#34;,
 )
 selected = rr.pick(gauges, station=[&#34;07374000&#34;])
@@ -2777,7 +3220,7 @@ import rivretrieve as rr
 
 # Find daily mean streamflow and choose a gauge.
 daily_gauges = rr.find(
-    provider=&#34;usgs_nwis&#34;, quantity=&#34;discharge&#34;, frequency=&#34;P1D&#34;, statistic=&#34;mean&#34;
+    provider=&#34;us_usgs&#34;, quantity=&#34;discharge&#34;, frequency=&#34;P1D&#34;, statistic=&#34;mean&#34;
 )
 
 chosen_gauges = rr.pick(daily_gauges, station=[&#34;07374000&#34;])
@@ -2799,7 +3242,7 @@ print(result.issues)
 print(rr.annotations(result).select(&#34;schema&#34;, &#34;name&#34;, &#34;dtype&#34;).rows())
 
 # Output:
-# [(&#39;usgs_nwis.daily&#39;, &#39;approval_status&#39;, &#39;String&#39;), (&#39;usgs_nwis.daily&#39;, &#39;qualifier&#39;, &#39;List(String)&#39;)]
+# [(&#39;us_usgs.daily&#39;, &#39;approval_status&#39;, &#39;String&#39;), (&#39;us_usgs.daily&#39;, &#39;qualifier&#39;, &#39;List(String)&#39;)]
 
 print(result.to_polars(annotations=True).select(&#34;station_id&#34;, &#34;approval_status&#34;, &#34;qualifier&#34;).rows())
 
@@ -2872,6 +3315,8 @@ streamflow for several gauges at once.
 
 Start with the [documentation index](https://rivretrieve.github.io/).
 
+- [Interactive station map](map.md): browse catalogued gauging stations worldwide and build Python selections.
+- [Providers](providers/index.md): national and regional agencies, station counts, quantities, and reuse terms.
 - [Usage](https://rivretrieve.github.io/usage/): selections, results, source annotations, windows, issues, credentials, cache and receipts.
 - [Station metadata](https://rivretrieve.github.io/station-metadata/): names, coordinates, areas and elevations, and the
   [field names each provider uses](https://rivretrieve.github.io/station-metadata/#fields-by-provider).
@@ -2887,7 +3332,7 @@ Data rights remain with the original providers. The MIT licence in LICENSE appli
 RivRetrieve&#39;s code, not to provider data, including packaged catalogues, station metadata
 and downloaded observations. Follow each provider&#39;s attribution, citation and reuse
 conditions. See [station metadata rights](https://rivretrieve.github.io/station-metadata/#data-rights) and
-the [provider pages](https://rivretrieve.github.io/#river-data-and-where-to-find-them).
+the [provider guides](providers/index.md).
 
 ## Citation
 
@@ -2942,7 +3387,7 @@ catalogues and daily time series from public national and regional APIs.
 <p><a href="https://pypi.org/project/rivretrieve/"><img alt="PyPI version" src="https://img.shields.io/pypi/v/rivretrieve" /></a>
 <a href="https://pypi.org/project/rivretrieve/"><img alt="Python ≥3.13" src="https://img.shields.io/badge/python-%E2%89%A53.13-blue" /></a>
 <a href="https://rivretrieve.github.io/"><img alt="Documentation" src="https://img.shields.io/badge/docs-online-blue" /></a>
-<a href="https://doi.org/10.5281/zenodo.25577404"><img alt="DOI" src="https://zenodo.org/badge/DOI/10.5281/zenodo.25577404.svg" /></a></p>
+<a href="https://doi.org/10.5281/zenodo.25577404"><img alt="DOI" src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25577404-blue" /></a></p>
 <p>RivRetrieve is an open-source Python package for finding and downloading river observations
 (discharge, stage and water temperature) directly from national and regional agencies around
 the world, through one consistent interface. RivRetrieve also ships a searchable
@@ -2955,7 +3400,7 @@ openly published river data, one that grows as new agencies are added.</p>
 <p>RivRetrieve helps close this gap. It lets you find gauges, choose the physical observations you need, and retrieve them
 without learning a different Python interface for each agency. The map below shows countries where
 providers are already implemented and countries where data are coming soon. Currently, RivRetrieve retrieves observations
-from forty-three different providers in thirty-three countries.</p>
+from fifty-two different providers in thirty-four countries.</p>
 <p><img alt="Countries with implemented providers in solid green and countries coming soon in orange stripes; implemented providers are listed in the table below." src="assets/coverage-map.png" /></p>
 <div class="admonition tip">
 <p class="admonition-title">Interactive Station Explorer</p>
@@ -2965,7 +3410,8 @@ from forty-three different providers in thirty-three countries.</p>
 <p>RivRetrieve focuses on time series of discharge, stage and water temperature.
 It leaves source quality judgements and study suitability to the reader. Think of RivRetrieve as
 a bridge between the original provider and the user.</p>
-<p>Some providers require credentials. See the <a href="https://rivretrieve.github.io/usage/#supplied-credentials">usage guide</a>
+<p>Some providers require credentials, and some open providers accept an optional API key
+for higher rate limits. See the <a href="https://rivretrieve.github.io/usage/#supplied-credentials">usage guide</a>
 for how to supply them.</p>
 <details>
 <summary>Providers and access</summary>
@@ -2982,321 +3428,389 @@ for how to supply them.</p>
 <tbody>
 <tr>
 <td>Argentina</td>
-<td>Instituto Nacional del Agua (INA), Alerta5</td>
+<td><a href="providers/ar_ina/">Instituto Nacional del Agua (INA), Alerta5</a></td>
 <td><code>ar_ina</code></td>
 <td style="text-align: right;">829</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Argentina</td>
-<td>Subsecretaría de Recursos Hídricos (SSRH), SNIH</td>
+<td><a href="providers/ar_snih/">Subsecretaría de Recursos Hídricos (SSRH), SNIH</a></td>
 <td><code>ar_snih</code></td>
 <td style="text-align: right;">778</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Australia</td>
-<td>Bureau of Meteorology (BoM)</td>
+<td><a href="providers/au_bom/">Bureau of Meteorology (BoM)</a></td>
 <td><code>au_bom</code></td>
 <td style="text-align: right;">8,120</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Austria</td>
-<td>Federal Ministry of Agriculture and Forestry, Climate and Environmental Protection, Regions and Water Management / Bundesministerium für Land- und Forstwirtschaft, Klima- und Umweltschutz, Regionen und Wasserwirtschaft (BMLUK), eHYD</td>
+<td><a href="providers/at_ehyd/">Federal Ministry of Agriculture and Forestry, Climate and Environmental Protection, Regions and Water Management / Bundesministerium für Land- und Forstwirtschaft, Klima- und Umweltschutz, Regionen und Wasserwirtschaft (BMLUK), eHYD</a></td>
 <td><code>at_ehyd</code></td>
 <td style="text-align: right;">744</td>
 <td>Open</td>
 </tr>
 <tr>
-<td>Belgium (Wallonia)</td>
-<td>Service public de Wallonie (SPW), Hydrométrie</td>
+<td>Belgium</td>
+<td><a href="providers/be_hic/">Flanders Hydraulics Research, Hydrological Information Centre (HIC)</a></td>
+<td><code>be_hic</code></td>
+<td style="text-align: right;">259</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Belgium</td>
+<td><a href="providers/be_vmm/">Vlaamse Milieumaatschappij (VMM), Waterinfo.be</a></td>
+<td><code>be_vmm</code></td>
+<td style="text-align: right;">1,333</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Belgium</td>
+<td><a href="providers/be_wal/">Service public de Wallonie (SPW), Hydrométrie</a></td>
 <td><code>be_wal</code></td>
 <td style="text-align: right;">338</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Bosnia and Herzegovina</td>
-<td>Agencija za vodno područje rijeke Save (AVP Sava)</td>
+<td><a href="providers/ba_fhmzbih/">Agencija za vodno područje rijeke Save (AVP Sava)</a></td>
 <td><code>ba_fhmzbih</code></td>
 <td style="text-align: right;">60</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Brazil</td>
-<td>Agência Nacional de Águas e Saneamento Básico (ANA)</td>
+<td><a href="providers/br_ana/">Agência Nacional de Águas e Saneamento Básico (ANA)</a></td>
 <td><code>br_ana</code></td>
 <td style="text-align: right;">17,914</td>
 <td>Credentials required</td>
 </tr>
 <tr>
 <td>Bulgaria</td>
-<td>National Institute of Meteorology and Hydrology (NIMH)</td>
+<td><a href="providers/bg_nimh/">National Institute of Meteorology and Hydrology (NIMH)</a></td>
 <td><code>bg_nimh</code></td>
 <td style="text-align: right;">68</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Canada</td>
-<td>Environment and Climate Change Canada (ECCC)</td>
+<td><a href="providers/ca_eccc/">Environment and Climate Change Canada (ECCC)</a></td>
 <td><code>ca_eccc</code></td>
 <td style="text-align: right;">8,057</td>
 <td>Bulk download</td>
 </tr>
 <tr>
 <td>Chile</td>
-<td>Dirección General de Aguas (DGA), Ministerio de Obras Públicas (MOP)</td>
+<td><a href="providers/cl_dga/">Dirección General de Aguas (DGA), Ministerio de Obras Públicas (MOP)</a></td>
 <td><code>cl_dga</code></td>
 <td style="text-align: right;">784</td>
 <td>Bulk download</td>
 </tr>
 <tr>
 <td>Colombia</td>
-<td>Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM)</td>
+<td><a href="providers/co_ideam/">Instituto de Hidrología, Meteorología y Estudios Ambientales (IDEAM)</a></td>
 <td><code>co_ideam</code></td>
 <td style="text-align: right;">1,372</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Czechia</td>
-<td>Czech Hydrometeorological Institute (CHMI)</td>
+<td><a href="providers/cz_chmi/">Czech Hydrometeorological Institute (CHMI)</a></td>
 <td><code>cz_chmi</code></td>
 <td style="text-align: right;">831</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Denmark</td>
-<td>Miljøstyrelsen (Danish Environmental Protection Agency) / Danmarks Miljøportal (VandA)</td>
+<td><a href="providers/dk_vanda/">Miljøstyrelsen (Danish Environmental Protection Agency) / Danmarks Miljøportal (VandA)</a></td>
 <td><code>dk_vanda</code></td>
 <td style="text-align: right;">1,388</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Estonia</td>
-<td>Estonian Environment Agency (Keskkonnaagentuur)</td>
+<td><a href="providers/ee_est/">Estonian Environment Agency (Keskkonnaagentuur)</a></td>
 <td><code>ee_est</code></td>
 <td style="text-align: right;">60</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Finland</td>
-<td>Finnish Environment Institute (Syke), Hydrologiarajapinta</td>
+<td><a href="providers/fi_syke/">Finnish Environment Institute (Syke), Hydrologiarajapinta</a></td>
 <td><code>fi_syke</code></td>
 <td style="text-align: right;">2,543</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>France</td>
-<td>Hub'Eau</td>
+<td><a href="providers/fr_hubeau/">Hub'Eau</a></td>
 <td><code>fr_hubeau</code></td>
 <td style="text-align: right;">7,347</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>France</td>
-<td>HydroPortail</td>
+<td><a href="providers/fr_hydroportail/">HydroPortail</a></td>
 <td><code>fr_hydroportail</code></td>
 <td style="text-align: right;">6,409</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Germany</td>
-<td>Bayerisches Landesamt für Umwelt (LfU), Gewässerkundlicher Dienst Bayern (GKD Bayern)</td>
+<td><a href="providers/de_bayern/">Bayerisches Landesamt für Umwelt (LfU), Gewässerkundlicher Dienst Bayern (GKD Bayern)</a></td>
 <td><code>de_bayern</code></td>
 <td style="text-align: right;">593</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Germany</td>
-<td>Bundesanstalt für Gewässerkunde (BfG) / LAWA NIWIS</td>
+<td><a href="providers/de_berlin/">Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (SenMVKU), Wasserportal Berlin</a></td>
+<td><code>de_berlin</code></td>
+<td style="text-align: right;">118</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td><a href="providers/de_bw/">LUBW Landesanstalt für Umwelt Baden-Württemberg (UDO 4.0)</a></td>
+<td><code>de_bw</code></td>
+<td style="text-align: right;">255</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td><a href="providers/de_niwis/">Bundesanstalt für Gewässerkunde (BfG) / LAWA NIWIS</a></td>
 <td><code>de_niwis</code></td>
 <td style="text-align: right;">395</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Germany</td>
-<td>Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV) / Generaldirektion Wasserstraßen und Schifffahrt (GDWS), PEGELONLINE</td>
+<td><a href="providers/de_nrw/">Landesamt für Natur, Umwelt und Klima Nordrhein-Westfalen (LANUK NRW)</a></td>
+<td><code>de_nrw</code></td>
+<td style="text-align: right;">251</td>
+<td>Bulk download</td>
+</tr>
+<tr>
+<td>Germany</td>
+<td><a href="providers/de_pegelonline/">Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV) / Generaldirektion Wasserstraßen und Schifffahrt (GDWS), PEGELONLINE</a></td>
 <td><code>de_pegelonline</code></td>
 <td style="text-align: right;">764</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Germany</td>
-<td>Landesamt für Umwelt Rheinland-Pfalz (LfU RLP), Wasserportal RLP</td>
+<td><a href="providers/de_rlp/">Landesamt für Umwelt Rheinland-Pfalz (LfU RLP), Wasserportal RLP</a></td>
 <td><code>de_rlp</code></td>
 <td style="text-align: right;">138</td>
 <td>Open</td>
 </tr>
 <tr>
+<td>Germany</td>
+<td><a href="providers/de_sh/">Landesamt für Umwelt des Landes Schleswig-Holstein (LfU SH)</a></td>
+<td><code>de_sh</code></td>
+<td style="text-align: right;">514</td>
+<td>Open</td>
+</tr>
+<tr>
 <td>Iceland</td>
-<td>Icelandic Meteorological Office (Veðurstofa Íslands, IMO)</td>
+<td><a href="providers/is_imo/">Icelandic Meteorological Office (Veðurstofa Íslands, IMO)</a></td>
 <td><code>is_imo</code></td>
 <td style="text-align: right;">67</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Ireland</td>
-<td>Office of Public Works (OPW)</td>
+<td><a href="providers/ie_opw/">Office of Public Works (OPW)</a></td>
 <td><code>ie_opw</code></td>
 <td style="text-align: right;">385</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Israel</td>
-<td>Israel Water Authority, Hydrological Service (השירות ההידרולוגי)</td>
+<td><a href="providers/il_iwa/">Israel Water Authority, Hydrological Service (השירות ההידרולוגי)</a></td>
 <td><code>il_iwa</code></td>
 <td style="text-align: right;">459</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Italy</td>
-<td>Arpae Emilia-Romagna, Struttura Idro-Meteo-Clima (SIMC)</td>
+<td><a href="providers/it_arpae/">Arpae Emilia-Romagna, Struttura Idro-Meteo-Clima (SIMC)</a></td>
 <td><code>it_arpae</code></td>
 <td style="text-align: right;">380</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Italy</td>
-<td>Provincia Autonoma di Bolzano – Alto Adige (South Tyrol), Ufficio Idrologia e dighe</td>
+<td><a href="providers/it_bolzano/">Provincia Autonoma di Bolzano – Alto Adige (South Tyrol), Ufficio Idrologia e dighe</a></td>
 <td><code>it_bolzano</code></td>
 <td style="text-align: right;">55</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Italy</td>
-<td>Arpa Piemonte (MeteoIdro)</td>
+<td><a href="providers/it_lombardia/">ARPA Lombardia (Servizio IdroNivoMeteoClima)</a></td>
+<td><code>it_lombardia</code></td>
+<td style="text-align: right;">80</td>
+<td>Open (optional API key)</td>
+</tr>
+<tr>
+<td>Italy</td>
+<td><a href="providers/it_piemonte/">Arpa Piemonte (MeteoIdro)</a></td>
 <td><code>it_piemonte</code></td>
 <td style="text-align: right;">144</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Italy</td>
-<td>Settore Idrologico e Geologico Regionale (SIR), Regione Toscana</td>
+<td><a href="providers/it_sir/">Settore Idrologico e Geologico Regionale (SIR), Regione Toscana</a></td>
 <td><code>it_sir</code></td>
 <td style="text-align: right;">218</td>
 <td>Open</td>
 </tr>
 <tr>
+<td>Italy</td>
+<td><a href="providers/it_umbria/">Regione Umbria, Servizio Idrografico</a></td>
+<td><code>it_umbria</code></td>
+<td style="text-align: right;">52</td>
+<td>Bulk download</td>
+</tr>
+<tr>
 <td>Latvia</td>
-<td>VSIA "Latvijas Vides, ģeoloģijas un meteoroloģijas centrs" (LVĢMC), data.gov.lv</td>
+<td><a href="providers/lv_lvgmc/">VSIA "Latvijas Vides, ģeoloģijas un meteoroloģijas centrs" (LVĢMC), data.gov.lv</a></td>
 <td><code>lv_lvgmc</code></td>
 <td style="text-align: right;">74</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Lithuania</td>
-<td>Lithuanian Hydrometeorological Service (LHMT)</td>
+<td><a href="providers/lt_lhmt/">Lithuanian Hydrometeorological Service (LHMT)</a></td>
 <td><code>lt_lhmt</code></td>
 <td style="text-align: right;">97</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Netherlands</td>
-<td>Rijkswaterstaat (Waterwebservices DDAPI 2.0)</td>
+<td><a href="providers/nl_rws/">Rijkswaterstaat (Waterwebservices DDAPI 2.0)</a></td>
 <td><code>nl_rws</code></td>
 <td style="text-align: right;">689</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Norway</td>
-<td>Norwegian Water Resources and Energy Directorate (NVE)</td>
+<td><a href="providers/no_nve/">Norwegian Water Resources and Energy Directorate (NVE)</a></td>
 <td><code>no_nve</code></td>
 <td style="text-align: right;">3,804</td>
 <td>Credentials required</td>
 </tr>
 <tr>
 <td>Peru</td>
-<td>Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)</td>
+<td><a href="providers/pe_senamhi/">Servicio Nacional de Meteorología e Hidrología del Perú (SENAMHI)</a></td>
 <td><code>pe_senamhi</code></td>
 <td style="text-align: right;">270</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Poland</td>
-<td>Institute of Meteorology and Water Management (IMGW)</td>
+<td><a href="providers/pl_imgw/">Institute of Meteorology and Water Management (IMGW)</a></td>
 <td><code>pl_imgw</code></td>
 <td style="text-align: right;">1,301</td>
 <td>Bulk download</td>
 </tr>
 <tr>
 <td>Slovenia</td>
-<td>Agencija Republike Slovenije za okolje (ARSO)</td>
+<td><a href="providers/si_arso/">Agencija Republike Slovenije za okolje (ARSO)</a></td>
 <td><code>si_arso</code></td>
 <td style="text-align: right;">615</td>
 <td>Open</td>
 </tr>
 <tr>
+<td>South Africa</td>
+<td><a href="providers/za_iucma/">Inkomati-Usuthu Catchment Management Agency (IUCMA), Water DSS</a></td>
+<td><code>za_iucma</code></td>
+<td style="text-align: right;">48</td>
+<td>Open</td>
+</tr>
+<tr>
 <td>Spain</td>
-<td>Agència Catalana de l'Aigua (ACA), Catalonia</td>
+<td><a href="providers/es_aca/">Agència Catalana de l'Aigua (ACA), Catalonia</a></td>
 <td><code>es_aca</code></td>
 <td style="text-align: right;">91</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Spain</td>
-<td>MITECO &amp; CEDEX (Anuario de Aforos)</td>
+<td><a href="providers/es_cedex/">MITECO &amp; CEDEX (Anuario de Aforos)</a></td>
 <td><code>es_cedex</code></td>
 <td style="text-align: right;">1,479</td>
 <td>Bulk download</td>
 </tr>
 <tr>
 <td>Sweden</td>
-<td>Swedish Meteorological and Hydrological Institute (SMHI)</td>
+<td><a href="providers/se_smhi/">Swedish Meteorological and Hydrological Institute (SMHI)</a></td>
 <td><code>se_smhi</code></td>
 <td style="text-align: right;">878</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Switzerland</td>
-<td>Federal Office for the Environment (FOEN)</td>
+<td><a href="providers/ch_foen/">Federal Office for the Environment (FOEN)</a></td>
 <td><code>ch_foen</code></td>
 <td style="text-align: right;">558</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>Thailand</td>
-<td>Hydro-Informatics Institute (HII), ThaiWater</td>
+<td><a href="providers/th_thaiwater/">Hydro-Informatics Institute (HII), ThaiWater</a></td>
 <td><code>th_thaiwater</code></td>
 <td style="text-align: right;">825</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>United Kingdom</td>
-<td>Environment Agency (England), Hydrology API</td>
+<td><a href="providers/uk_ea/">Environment Agency (England), Hydrology API</a></td>
 <td><code>uk_ea</code></td>
 <td style="text-align: right;">2,984</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>United Kingdom</td>
-<td>UK National River Flow Archive (UK Centre for Ecology &amp; Hydrology)</td>
+<td><a href="providers/uk_nrfa/">UK National River Flow Archive (UK Centre for Ecology &amp; Hydrology)</a></td>
 <td><code>uk_nrfa</code></td>
 <td style="text-align: right;">1,604</td>
 <td>Open</td>
 </tr>
 <tr>
 <td>United States</td>
-<td>U.S. Geological Survey (USGS)</td>
-<td><code>usgs_nwis</code></td>
+<td><a href="providers/us_usgs/">U.S. Geological Survey (USGS)</a></td>
+<td><code>us_usgs</code></td>
 <td style="text-align: right;">29,370</td>
-<td>Open</td>
+<td>Open (optional API key)</td>
 </tr>
 </tbody>
 </table>
 <p>Station counts show gauges with supported series in the packaged catalogues, not guaranteed current data availability.
-See the Argentine provider guides for <a href="https://rivretrieve.github.io/providers/ar_ina/"><code>ar_ina</code></a> and <a href="https://rivretrieve.github.io/providers/ar_snih/"><code>ar_snih</code></a> network scope, stage references and limitations.
+See the Argentine provider guides for <a href="providers/ar_ina/"><code>ar_ina</code></a> and <a href="providers/ar_snih/"><code>ar_snih</code></a> network scope, stage references and limitations.
 Austria's <code>at_ehyd</code> catalogue retains 746 river station identities; 744 have selectable series in this snapshot.
-See the <a href="https://rivretrieve.github.io/providers/at_ehyd/">Austrian provider guide</a> for catalogue coverage and limitations.
+See the <a href="providers/at_ehyd/">Austrian provider guide</a> for catalogue coverage and limitations.
 Israel's <code>il_iwa</code> catalogue retains 459 station identities; 248 have verified non-null observations in this snapshot.
+Italy's <code>it_lombardia</code> covers Lombardy's active ARPA Lombardia hydrometric network; see the <a href="providers/it_lombardia/">Lombardy provider guide</a> for scope, dual <code>CC0 1.0</code> / <code>IODL 2.0</code> licensing, and limitations.
 Italy's <code>it_sir</code> catalogue retains 223 river station identities; 218 have selectable series in this snapshot.
-See the <a href="https://rivretrieve.github.io/providers/it_sir/">Tuscany provider guide</a> for catalogue scope, quality flags and limitations.
+See the <a href="providers/it_sir/">Tuscany provider guide</a> for catalogue scope, quality flags and limitations.
+See the <a href="providers/it_umbria/">Umbria provider guide</a> for daily midrange semantics, archive scope, and limitations.
 SENAMHI retains 771 station identities; 270 have selectable series in this snapshot.
 Slovenia's <code>si_arso</code> catalogue retains 619 river and canal station identities; 615 have selectable series in this snapshot.
-See the <a href="https://rivretrieve.github.io/providers/si_arso/">Slovenian provider guide</a> for network scope, coordinate transformations and sentinel drainage areas.
-See the <a href="https://rivretrieve.github.io/providers/de_niwis/">German NIWIS provider guide</a> for per-station licensing (including <code>cc by-sa 3.0</code> on 10 gauges) and overlap with <code>de_pegelonline</code>, <code>de_bayern</code>, and <code>de_rlp</code>.
-Spain's <code>es_aca</code> covers Catalonia's internal river basins; see the <a href="https://rivretrieve.github.io/providers/es_aca/">Catalonia (ACA) provider guide</a> for scope, series variants, and attribution terms.
+See the <a href="providers/si_arso/">Slovenian provider guide</a> for network scope, coordinate transformations and sentinel drainage areas.
+South Africa's <code>za_iucma</code> covers the Inkomati-Usuthu Water Management Area; see the <a href="providers/za_iucma/">South Africa (IUCMA) provider guide</a> for parallel real-time feeds, merged daily discharge, and terms status.
+See the <a href="providers/de_niwis/">German NIWIS provider guide</a> for per-station licensing (including <code>cc by-sa 3.0</code> on 10 gauges) and overlap with <code>de_pegelonline</code>, <code>de_bayern</code>, <code>de_berlin</code>, <code>de_bw</code>, <code>de_nrw</code>, <code>de_rlp</code>, and <code>de_sh</code>.
+Germany's <code>de_nrw</code> covers checked sub-daily records in North Rhine-Westphalia; see the <a href="providers/de_nrw/">North Rhine-Westphalia (LANUK NRW) provider guide</a> for bulk archive requirements, scope, and overlap with <code>de_niwis</code> and <code>de_pegelonline</code>.
+Schleswig-Holstein's <code>de_sh</code> overlaps <code>de_niwis</code> on 7 curated <code>DESH</code> gauges and has zero station overlap with federal waterways in <code>de_pegelonline</code>; see the <a href="providers/de_sh/">Schleswig-Holstein (LfU SH) provider guide</a> for dual-licence attribution, response-discovered variants, and stage datum caveats.
+Spain's <code>es_aca</code> covers Catalonia's internal river basins; see the <a href="providers/es_aca/">Catalonia (ACA) provider guide</a> for scope, series variants, and attribution terms.
 Spain's <code>es_cedex</code> catalogue retains 1,508 river station identities; 1,479 have selectable series in this snapshot.
-See the <a href="https://rivretrieve.github.io/providers/es_cedex/">Spanish provider guide</a> for network scope, edition coverage and limitations.
+See the <a href="providers/es_cedex/">Spanish provider guide</a> for network scope, edition coverage and limitations.
 A station can appear under both French services; their series remain separate.
 A federal-waterway station in Bavaria can appear under both <code>de_bayern</code> and <code>de_pegelonline</code> with separate station identifiers and series.</p>
 </details>
@@ -3304,7 +3818,7 @@ A federal-waterway station in Bavaria can appear under both <code>de_bayern</cod
 <summary>Countries coming soon</summary>
 <p>Afghanistan, Armenia, Benin, Burkina Faso, Cameroon, Chad,
 Greece, Guinea, Indonesia, Ivory Coast, Malaysia,
-Mali, Mexico, New Zealand, Niger, Nigeria, Portugal, Rwanda, South Africa,
+Mali, Mexico, New Zealand, Niger, Nigeria, Portugal, Rwanda,
 South Korea, Sri Lanka and Taiwan.</p>
 <p>Some of these have a fetcher in the legacy
 <a href="https://github.com/kratzert/RivRetrieve-Python">RivRetrieve-Python</a> that awaits porting; others
@@ -3336,7 +3850,7 @@ access information.</p>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>import rivretrieve as rr
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>gauges = rr.find(
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    provider=&quot;usgs_nwis&quot;, quantity=&quot;discharge&quot;,
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>    provider=&quot;us_usgs&quot;, quantity=&quot;discharge&quot;,
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>    frequency=&quot;P1D&quot;, statistic=&quot;mean&quot;,
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>)
 </span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>selected = rr.pick(gauges, station=[&quot;07374000&quot;])
@@ -3380,7 +3894,7 @@ one day of daily mean streamflow.</p>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Find daily mean streamflow and choose a gauge.</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">daily_gauges</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;usgs_nwis&quot;</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;us_usgs&quot;</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span>
 </span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">)</span>
 </span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">chosen_gauges</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">daily_gauges</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;07374000&quot;</span><span class="p">])</span>
@@ -3402,7 +3916,7 @@ one day of daily mean streamflow.</p>
 </span><span id="__span-2-24"><a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a><span class="nb">print</span><span class="p">(</span><span class="n">rr</span><span class="o">.</span><span class="n">annotations</span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;schema&quot;</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;dtype&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">rows</span><span class="p">())</span>
 </span><span id="__span-2-25"><a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>
 </span><span id="__span-2-26"><a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a><span class="c1"># Output:</span>
-</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="c1"># [(&#39;usgs_nwis.daily&#39;, &#39;approval_status&#39;, &#39;String&#39;), (&#39;usgs_nwis.daily&#39;, &#39;qualifier&#39;, &#39;List(String)&#39;)]</span>
+</span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="c1"># [(&#39;us_usgs.daily&#39;, &#39;approval_status&#39;, &#39;String&#39;), (&#39;us_usgs.daily&#39;, &#39;qualifier&#39;, &#39;List(String)&#39;)]</span>
 </span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
 </span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">to_polars</span><span class="p">(</span><span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;station_id&quot;</span><span class="p">,</span> <span class="s2">&quot;approval_status&quot;</span><span class="p">,</span> <span class="s2">&quot;qualifier&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">rows</span><span class="p">())</span>
 </span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a>
@@ -3465,6 +3979,8 @@ streamflow for several gauges at once.</p>
 <h2 id="documentation">Documentation</h2>
 <p>Start with the <a href="https://rivretrieve.github.io/">documentation index</a>.</p>
 <ul>
+<li><a href="map/">Interactive station map</a>: browse catalogued gauging stations worldwide and build Python selections.</li>
+<li><a href="providers/">Providers</a>: national and regional agencies, station counts, quantities, and reuse terms.</li>
 <li><a href="https://rivretrieve.github.io/usage/">Usage</a>: selections, results, source annotations, windows, issues, credentials, cache and receipts.</li>
 <li><a href="https://rivretrieve.github.io/station-metadata/">Station metadata</a>: names, coordinates, areas and elevations, and the
   <a href="https://rivretrieve.github.io/station-metadata/#fields-by-provider">field names each provider uses</a>.</li>
@@ -3479,7 +3995,7 @@ streamflow for several gauges at once.</p>
 RivRetrieve's code, not to provider data, including packaged catalogues, station metadata
 and downloaded observations. Follow each provider's attribution, citation and reuse
 conditions. See <a href="https://rivretrieve.github.io/station-metadata/#data-rights">station metadata rights</a> and
-the <a href="https://rivretrieve.github.io/#river-data-and-where-to-find-them">provider pages</a>.</p>
+the <a href="providers/">provider guides</a>.</p>
 <h2 id="citation">Citation</h2>
 <p>If you use RivRetrieve in your work, please cite it using the Zenodo DOI
 (<a href="https://doi.org/10.5281/zenodo.25577404">10.5281/zenodo.25577404</a>) or GitHub's
@@ -3523,6 +4039,9 @@ catalogues and daily time series from public national and regional APIs.</p>
 
 
 
+
+  
+  
 
 
 
@@ -3572,7 +4091,7 @@ catalogues and daily time series from public national and regional APIs.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="assets/javascripts/bundle.d7400e89.min.js"></script>

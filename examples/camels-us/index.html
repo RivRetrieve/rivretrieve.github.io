@@ -6,14 +6,14 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Python package for downloading global river gauge data">
+        <meta name="description" content="Worked Python example downloading 2015 to 2026 daily USGS streamflow observations for CAMELS-US gauges using RivRetrieve and plotting the results.">
       
       
       
         <link rel="canonical" href="https://rivretrieve.github.io/examples/camels-us/">
       
       
-        <link rel="prev" href="../../providers/usgs_nwis/">
+        <link rel="prev" href="../../providers/us_usgs/">
       
       
         <link rel="next" href="../../contributing/">
@@ -26,10 +26,14 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
+  
+    
       
         <title>Worked Example - RivRetrieve</title>
       
     
+  
+
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -63,6 +67,41 @@
 
     
     
+  
+  
+    
+    
+    
+      
+    
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RivRetrieve">
+    <meta property="og:title" content="Worked Example - RivRetrieve">
+    
+      <meta property="og:description" content="Worked Python example downloading 2015 to 2026 daily USGS streamflow observations for CAMELS-US gauges using RivRetrieve and plotting the results.">
+    
+    
+      <meta property="og:url" content="https://rivretrieve.github.io/examples/camels-us/">
+    
+    <meta property="og:image" content="https://rivretrieve.github.io/assets/social-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="RivRetrieve world coverage map of supported river gauging providers">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Worked Example - RivRetrieve">
+    
+      <meta name="twitter:description" content="Worked Python example downloading 2015 to 2026 daily USGS streamflow observations for CAMELS-US gauges using RivRetrieve and plotting the results.">
+    
+    <meta name="twitter:image" content="https://rivretrieve.github.io/assets/social-card.png">
+    
+      
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RivRetrieve", "item": "https://rivretrieve.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Worked Example", "item": "https://rivretrieve.github.io/examples/camels-us/"}]}</script>
+      
+    
+  
+
   </head>
   
   
@@ -345,9 +384,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../../providers/ar_ina/" class="md-tabs__link">
+        <a href="../../providers/" class="md-tabs__link">
           
   
+  
+    
   
   Providers
 
@@ -408,6 +449,8 @@
         <a href="../../development-conventions/" class="md-tabs__link">
           
   
+  
+    
   
   Development
 
@@ -632,6 +675,116 @@
   
     
     
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
     
     
       
@@ -649,8 +802,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../../providers/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -664,8 +818,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
@@ -677,6 +837,8 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -777,6 +939,62 @@
     
   
     Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/be_hic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders) (HIC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/be_vmm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders, VMM)
   
 
     
@@ -1161,6 +1379,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../providers/de_bw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Baden-Württemberg, LUBW UDO 4.0)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../providers/de_bayern/" class="md-nav__link">
         
   
@@ -1189,6 +1435,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../providers/de_berlin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Berlin, Wasserportal Berlin)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../providers/de_niwis/" class="md-nav__link">
         
   
@@ -1197,6 +1471,34 @@
     
   
     Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/de_nrw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (North Rhine-Westphalia, LANUK NRW)
   
 
     
@@ -1253,6 +1555,34 @@
     
   
     Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/de_sh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Schleswig-Holstein, LfU SH)
   
 
     
@@ -1413,6 +1743,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../providers/it_lombardia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Lombardy, ARPA Lombardia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../providers/it_piemonte/" class="md-nav__link">
         
   
@@ -1449,6 +1807,34 @@
     
   
     Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../providers/it_umbria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Umbria, Servizio Idrografico)
   
 
     
@@ -1665,6 +2051,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../providers/za_iucma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    South Africa (Inkomati-Usuthu, IUCMA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../providers/es_aca/" class="md-nav__link">
         
   
@@ -1861,7 +2275,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../../providers/usgs_nwis/" class="md-nav__link">
+      <a href="../../providers/us_usgs/" class="md-nav__link">
         
   
   
@@ -2063,6 +2477,24 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2474,8 +2906,12 @@ The identifiers and names come from the
 ## Download the data
 
 Install RivRetrieve and matplotlib with `uv add rivretrieve matplotlib`. Run the
-Python blocks below in order in the same session. Retrieval needs network access but
-no credentials. Keep gauge identifiers as strings so their leading zeros survive.
+Python blocks below in order in the same session. Retrieval needs network access and
+no required credentials; for larger multi-gauge downloads, you can set an optional
+`USGS_API_KEY` for higher rate limits (see
+[Supplied credentials](../usage.md#supplied-credentials) and the
+[USGS provider page](../providers/us_usgs.md)). Keep gauge identifiers as strings
+so their leading zeros survive.
 
 `find` filters the packaged catalogue, `pick` keeps our three gauges and `fetch`
 downloads the days from `start` to `end`, both included. Leave `end` out to get
@@ -2484,7 +2920,7 @@ everything up to the latest day USGS has published.
 ```python
 import rivretrieve as rr
 
-gauges = rr.find(provider=&#34;usgs_nwis&#34;, quantity=&#34;discharge&#34;, frequency=&#34;P1D&#34;, statistic=&#34;mean&#34;)
+gauges = rr.find(provider=&#34;us_usgs&#34;, quantity=&#34;discharge&#34;, frequency=&#34;P1D&#34;, statistic=&#34;mean&#34;)
 camels = rr.pick(gauges, station=[&#34;01013500&#34;, &#34;01022500&#34;, &#34;01030500&#34;])
 result = rr.fetch(camels, start=&#34;2015-01-01&#34;, end=&#34;2026-09-30&#34;)
 
@@ -2638,7 +3074,7 @@ Before putting both on one axis, remember:
 - CAMELS and the numbers above both come from USGS, but CAMELS is a frozen
   version. USGS can revise past values, so the two can differ for the same day.
 - Recent values are provisional and USGS may revise them (see the
-  [provider page](../providers/usgs_nwis.md)).
+  [provider page](../providers/us_usgs.md)).
 - Check units and the daily time definition on both sides.
 
 Save the table with `result.data.write_parquet(&#34;usgs_daily.parquet&#34;)`. To keep the
@@ -2653,7 +3089,7 @@ The [usage guide](../usage.md) explains issues, time handling and cache reuse.
 USGS-produced data are in the
 [U.S. Public Domain](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits),
 so you can plot and share them, figures included. USGS asks for credit; see the
-[USGS provider page](../providers/usgs_nwis.md#access-terms-and-citation) for the
+[USGS provider page](../providers/us_usgs.md#access-terms-and-citation) for the
 wording.
 
 The [CAMELS version 1.2 record](https://zenodo.org/records/15529996) gives separate
@@ -2713,14 +3149,18 @@ pick up where CAMELS stops. This example downloads daily discharge from 1 Januar
 </table>
 <h2 id="download-the-data">Download the data</h2>
 <p>Install RivRetrieve and matplotlib with <code>uv add rivretrieve matplotlib</code>. Run the
-Python blocks below in order in the same session. Retrieval needs network access but
-no credentials. Keep gauge identifiers as strings so their leading zeros survive.</p>
+Python blocks below in order in the same session. Retrieval needs network access and
+no required credentials; for larger multi-gauge downloads, you can set an optional
+<code>USGS_API_KEY</code> for higher rate limits (see
+<a href="../../usage/#supplied-credentials">Supplied credentials</a> and the
+<a href="../../providers/us_usgs/">USGS provider page</a>). Keep gauge identifiers as strings
+so their leading zeros survive.</p>
 <p><code>find</code> filters the packaged catalogue, <code>pick</code> keeps our three gauges and <code>fetch</code>
 downloads the days from <code>start</code> to <code>end</code>, both included. Leave <code>end</code> out to get
 everything up to the latest day USGS has published.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">gauges</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">&quot;usgs_nwis&quot;</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span><span class="p">)</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">gauges</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">&quot;us_usgs&quot;</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span> <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span><span class="p">)</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">camels</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">gauges</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;01013500&quot;</span><span class="p">,</span> <span class="s2">&quot;01022500&quot;</span><span class="p">,</span> <span class="s2">&quot;01030500&quot;</span><span class="p">])</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">camels</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2015-01-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2026-09-30&quot;</span><span class="p">)</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
@@ -2840,7 +3280,7 @@ Before putting both on one axis, remember:</p>
 <li>CAMELS and the numbers above both come from USGS, but CAMELS is a frozen
   version. USGS can revise past values, so the two can differ for the same day.</li>
 <li>Recent values are provisional and USGS may revise them (see the
-  <a href="../../providers/usgs_nwis/">provider page</a>).</li>
+  <a href="../../providers/us_usgs/">provider page</a>).</li>
 <li>Check units and the daily time definition on both sides.</li>
 </ul>
 <p>Save the table with <code>result.data.write_parquet("usgs_daily.parquet")</code>. To keep the
@@ -2853,7 +3293,7 @@ The <a href="../../usage/">usage guide</a> explains issues, time handling and ca
 <p>USGS-produced data are in the
 <a href="https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits">U.S. Public Domain</a>,
 so you can plot and share them, figures included. USGS asks for credit; see the
-<a href="../../providers/usgs_nwis/#access-terms-and-citation">USGS provider page</a> for the
+<a href="../../providers/us_usgs/#access-terms-and-citation">USGS provider page</a> for the
 wording.</p>
 <p>The <a href="https://zenodo.org/records/15529996">CAMELS version 1.2 record</a> gives separate
 citations for the time series and catchment attributes. Cite the parts you use.</p>
@@ -2883,6 +3323,9 @@ Cite USGS and RivRetrieve as well.</p>
 
 
 
+
+  
+  
 
 
 
@@ -2932,7 +3375,7 @@ Cite USGS and RivRetrieve as well.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>

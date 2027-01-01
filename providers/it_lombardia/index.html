@@ -1,0 +1,3456 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Download discharge, stage data from Italy (Lombardy): ARPA Lombardia in Python with RivRetrieve (it_lombardia; 80 catalogued gauges).">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/it_lombardia/">
+      
+      
+        <link rel="prev" href="../it_bolzano/">
+      
+      
+        <link rel="next" href="../it_piemonte/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+  
+    
+      
+        <title>Italy (Lombardy, ARPA Lombardia) - RivRetrieve</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    
+    
+      
+    
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RivRetrieve">
+    <meta property="og:title" content="Italy (Lombardy, ARPA Lombardia) - RivRetrieve">
+    
+      <meta property="og:description" content="Download discharge, stage data from Italy (Lombardy): ARPA Lombardia in Python with RivRetrieve (it_lombardia; 80 catalogued gauges).">
+    
+    
+      <meta property="og:url" content="https://rivretrieve.github.io/providers/it_lombardia/">
+    
+    <meta property="og:image" content="https://rivretrieve.github.io/assets/social-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="RivRetrieve world coverage map of supported river gauging providers">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Italy (Lombardy, ARPA Lombardia) - RivRetrieve">
+    
+      <meta name="twitter:description" content="Download discharge, stage data from Italy (Lombardy): ARPA Lombardia in Python with RivRetrieve (it_lombardia; 80 catalogued gauges).">
+    
+    <meta name="twitter:image" content="https://rivretrieve.github.io/assets/social-card.png">
+    
+      
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RivRetrieve", "item": "https://rivretrieve.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Providers", "item": "https://rivretrieve.github.io/providers/"}, {"@type": "ListItem", "position": 3, "name": "Italy (Lombardy, ARPA Lombardia)", "item": "https://rivretrieve.github.io/providers/it_lombardia/"}]}</script>
+      
+    
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#italy-lombardy-arpa-lombardia" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Italy (Lombardy, ARPA Lombardia)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_snih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (SNIH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_hic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders) (HIC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_vmm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders, VMM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_bw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Baden-Württemberg, LUBW UDO 4.0)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_bayern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Bavaria, LfU GKD Bayern)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_berlin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Berlin, Wasserportal Berlin)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_niwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_nrw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (North Rhine-Westphalia, LANUK NRW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_rlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_sh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Schleswig-Holstein, LfU SH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../is_imo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceland (IMO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../il_iwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Israel (Water Authority)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_bolzano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (South Tyrol, Bolzano)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Lombardy, ARPA Lombardia)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Lombardy, ARPA Lombardia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What you can retrieve">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coverage-cadence-and-rolling-live-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coverage, cadence, and rolling live retention
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#station-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Station metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observation-annotations-quality-codes-and-sentinels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation annotations, quality codes, and sentinels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-and-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time and units
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#access-and-request-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access and request policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Terms and citation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#suggested-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suggested citation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_piemonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Piedmont, ARPA Piemonte)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_sir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_umbria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Umbria, Servizio Idrografico)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lv_lvgmc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latvia (LVĢMC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../za_iucma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    South Africa (Inkomati-Usuthu, IUCMA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_aca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (Catalonia, ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_cedex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (MITECO & CEDEX)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../se_smhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweden (SMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_ea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (England, Environment Agency)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../us_usgs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What you can retrieve">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#coverage-cadence-and-rolling-live-retention" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Coverage, cadence, and rolling live retention
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#station-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Station metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#observation-annotations-quality-codes-and-sentinels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Observation annotations, quality codes, and sentinels
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-and-units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time and units
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#access-and-request-policy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access and request policy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Terms and citation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#suggested-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Suggested citation
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Italy (Lombardy): ARPA Lombardia
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `it_lombardia` |
+| Country | Italy (Lombardy) |
+| Published by | ARPA Lombardia (Servizio IdroNivoMeteoClima) via Regione Lombardia Open Data |
+| Read from | Regione Lombardia Socrata Open Data portal (`www.dati.lombardia.it`: sensor registry `nf78-nj6b`, validated stage views `xubc-puka`, `gsyu-uxt3`, `3e8b-w7ay`, validated discharge views `3iu8-z7xf`, `rdbp-83r6`, `ujnt-2rtf`, and rolling live view `647i-nhxk`) |
+| Quantities | Discharge, stage |
+| Stations in the catalogue | 80 active hydrometric stations (230 station-product pairs). Availability depends on station, quantity, and period |
+| Station metadata | Station name (`nomestazione`), plus extra fields `provincia` and `quota` (unstated unit and vertical datum). Core `water_body_name`, `elevation_m`, and `drainage_area_km2` are null. See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None (optional `IT_LOMBARDIA_APP_TOKEN` Socrata app token) |
+| Request policy | `www.dati.lombardia.it/robots.txt` declares `Crawl-delay: 1`, and an optional Socrata app token (`IT_LOMBARDIA_APP_TOKEN`) selects the keyed tier. Inspect with `rr.policy(&#34;it_lombardia&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
+| Licence stated by publisher | Dual licensing across views: Creative Commons CC0 1.0 Universal on `nf78-nj6b`, validated stage archives, and live `647i-nhxk`; Italian Open Data License 2.0 (IODL 2.0) requiring attribution to ARPA Lombardia on validated discharge archives (`3iu8-z7xf`, `rdbp-83r6`, `ujnt-2rtf`). Because licences differ across views, `result.provenance.license` and `result.provenance.citation` are `None` |
+| Agency documentation | [ARPA Lombardia Meteo e Clima](https://www.arpalombardia.it/temi-ambientali/meteo-e-clima/), [Sensor registry (`nf78-nj6b`)](https://www.dati.lombardia.it/d/nf78-nj6b), [Validated stage from 2021 (`3e8b-w7ay`)](https://www.dati.lombardia.it/d/3e8b-w7ay), [Validated discharge from 2021 (`ujnt-2rtf`)](https://www.dati.lombardia.it/d/ujnt-2rtf), [Live observations (`647i-nhxk`)](https://www.dati.lombardia.it/d/647i-nhxk), [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/legalcode), [IODL 2.0](https://www.dati.gov.it/content/italian-open-data-license-v20) |
+
+Retrieve two days of validated stage and discharge at station `871` (*Olginate S.Maria Lavello* on the Adda River) together with ARPA Lombardia&#39;s validation code (`stato`):
+
+```python
+import polars as pl
+import rivretrieve as rr
+
+stage_sel = rr.find(provider=&#34;it_lombardia&#34;, station=&#34;871&#34;, variant=&#34;stage_validated&#34;)
+discharge_sel = rr.find(provider=&#34;it_lombardia&#34;, station=&#34;871&#34;, variant=&#34;discharge_validated&#34;)
+
+stage = rr.fetch(stage_sel, start=&#34;2024-01-01&#34;, end=&#34;2024-01-02&#34;, cache=&#34;bypass&#34;)
+discharge = rr.fetch(discharge_sel, start=&#34;2024-01-01&#34;, end=&#34;2024-01-02&#34;, cache=&#34;bypass&#34;)
+
+preview = (
+    pl.concat([stage.to_polars(annotations=True), discharge.to_polars(annotations=True)])
+    .select(&#34;product_id&#34;, &#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;, &#34;stato&#34;)
+    .sort(&#34;product_id&#34;, &#34;time&#34;)
+    .group_by(&#34;product_id&#34;, maintain_order=True)
+    .head(2)
+)
+print(preview.write_csv(), end=&#34;&#34;)
+
+print((stage.data.height, discharge.data.height))
+print([(issue.severity, issue.code) for issue in discharge.issues])
+```
+
+Output:
+
+```text
+product_id,time,time_zone,value,unit,stato
+discharge_validated,2024-01-01T00:00:00.000000,+01:00,140.119,m3/s,1
+discharge_validated,2024-01-01T00:10:00.000000,+01:00,140.119,m3/s,1
+stage_validated,2024-01-01T00:00:00.000000,+01:00,1.82,m,1
+stage_validated,2024-01-01T00:10:00.000000,+01:00,1.82,m,1
+(288, 288)
+[(&#39;info&#39;, &#39;provenance.license_not_established&#39;), (&#39;info&#39;, &#39;provenance.citation_not_established&#39;)]
+```
+
+RivRetrieve converted stage from centimetres (`182 cm`) to metres (`1.82 m`), kept discharge in `m3/s`, and recorded the published fixed CET offset (`+01:00`). The two informational issues reflect that ARPA Lombardia publishes views under both CC0 1.0 and IODL 2.0, so RivRetrieve leaves top-level `license` and `citation` unset (see [Terms and citation](#terms-and-citation)). `cache=&#34;bypass&#34;` queries Regione Lombardia Open Data directly without reading or writing a local cache.
+
+To retrieve recent rolling live observations (`647i-nhxk`) for both quantities in one cross-product query, filter by `statistic=&#34;mean&#34;` (optionally setting `IT_LOMBARDIA_APP_TOKEN` in your environment for keyed Socrata access):
+
+```python
+import rivretrieve as rr
+
+live_sel = rr.find(provider=&#34;it_lombardia&#34;, station=&#34;871&#34;, statistic=&#34;mean&#34;)
+live = rr.fetch(live_sel, start=&#34;2026-12-29&#34;, end=&#34;2026-12-29&#34;, cache=&#34;bypass&#34;)
+
+live_preview = (
+    live.to_polars(annotations=True)
+    .select(&#34;product_id&#34;, &#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;, &#34;stato&#34;, &#34;idoperatore&#34;)
+    .sort(&#34;product_id&#34;, &#34;time&#34;)
+    .group_by(&#34;product_id&#34;, maintain_order=True)
+    .head(2)
+)
+print(live_preview.write_csv(), end=&#34;&#34;)
+print(live.data.height)
+```
+
+Output:
+
+```text
+product_id,time,time_zone,value,unit,stato,idoperatore
+discharge_live,2026-12-29T00:00:00.000000,+01:00,70.389,m3/s,VA,1
+discharge_live,2026-12-29T00:10:00.000000,+01:00,70.389,m3/s,VA,1
+stage_live,2026-12-29T00:00:00.000000,+01:00,1.21,m,VA,1
+stage_live,2026-12-29T00:10:00.000000,+01:00,1.21,m,VA,1
+288
+```
+
+Both outputs were checked live on 2026-12-31. A successful example does not guarantee continuous coverage across other stations, series, or periods. See [Usage](../usage.md) for selection, caching, and result handling.
+
+## Who measures, and who publishes
+
+**ARPA Lombardia** (*Agenzia Regionale per la Protezione dell&#39;Ambiente della Lombardia*, *Servizio IdroNivoMeteoClima*) operates Lombardy&#39;s hydrometric monitoring network and publishes station metadata and observations on the Regione Lombardia Open Data portal (`www.dati.lombardia.it`) using the Socrata SODA 2.1 API. No registration is required for anonymous access.
+
+Station identifiers (`station_id`) use ARPA Lombardia&#39;s numeric `idstazione` codes from sensor registry `nf78-nj6b` (for example `871` for *Olginate S.Maria Lavello* and `826` for *Gavardo SP 116*). The packaged catalogue holds **80 active (`storico=&#39;N&#39;`) hydrometric stations** in `EPSG:4326`:
+
+- All 80 stations have an active stage sensor (`Livello Idrometrico`), and 35 co-located stations also have an active river discharge sensor (`Portata fiume`).
+- The network includes roughly a dozen lake-level stations (such as Lakes Como, Garda, Iseo, and Maggiore) and cross-border Po-basin and lake-outflow gauges operated by ARPA Lombardia. Seven sites lie within roughly 1 km of gauges already published by neighbouring RivRetrieve providers: `891` (*Isola S. Antonio*) near `it_piemonte` `PIE-006087-700`; four Po mainstem stations (`815` *Arena Po Spessa*, `887` *Cremona SP 10*, `849` *Borgoforte SS 12*, `816` *Sermide e Felonica SP 91*) near `it_arpae` Po gauges (`11265`, `11283`, `11269`, `11280`); and two lake-outflow sites (`1079` *Sesto Calende alzaia*, `870` *Como viale Geno*) near `ch_foen` (`8014`, `7969`). Deduplicate across providers when combining regional networks.
+- Six retired (`storico=&#39;S&#39;`) stage entries with zero retained archive data and ten uncatalogued historical predecessor sensor IDs are excluded.
+
+## What you can retrieve
+
+RivRetrieve exposes four products spanning seven Socrata views: three disjoint decade tables each for validated stage (`xubc-puka` 1998 to 2010, `gsyu-uxt3` 2011 to 2020, `3e8b-w7ay` from 2021) and validated discharge (`3iu8-z7xf` 1998 to 2010, `rdbp-83r6` 2011 to 2020, `ujnt-2rtf` from 2021), plus one rolling live view (`647i-nhxk`) shared by both live products. Queries crossing the `2010-12-31` / `2011-01-01` or `2020-12-31` / `2021-01-01` decade boundaries stitch automatically into one continuous series per `(station_id, product_id)`.
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `Portata fiume` (`discharge_validated`) | Unknown | Unknown | `m3/s` | `m3/s` |
+| `stage` | `Livello Idrometrico` (`stage_validated`) | Unknown | Unknown | `cm` | `m` |
+| `discharge` | `Portata fiume` (`discharge_live`, `idoperatore=&#39;1&#39;`) | Unknown | Mean | `m3/s` | `m3/s` |
+| `stage` | `Livello Idrometrico` (`stage_live`, `idoperatore=&#39;1&#39;`) | Unknown | Mean | `cm` | `m` |
+
+### Coverage, cadence, and rolling live retention
+
+- **Selecting validated vs. live series:** Filtering by `quantity=&#34;discharge&#34;` or `quantity=&#34;stage&#34;` without `variant` or `statistic` selects both the validated archive product and the live product for matching stations. Pass `variant=&#34;discharge_validated&#34;` or `variant=&#34;stage_validated&#34;` for validated archives, or `variant=&#34;discharge_live&#34;`, `variant=&#34;stage_live&#34;`, or `statistic=&#34;mean&#34;` for the rolling live feed.
+- **Catalogue availability breakdown:** Across the 230 station-product pairs in the catalogue, 219 are confirmed `available` (72 `stage_validated`, 80 `stage_live`, 35 `discharge_validated`, 32 `discharge_live`) and 11 have `unknown` availability (8 `stage_validated` and 3 `discharge_live` pairs where no rows were observed in the catalogue snapshot, such as newly commissioned or inactive sensors). A station being listed does not guarantee data for every requested period.
+- **Variable sub-daily cadence:** Sampling intervals vary by station and era (typically 30 minutes in earlier decades and 10 or 5 minutes in recent years), so product-level `frequency` is `Unknown` in the catalogue.
+- **Validated archive reach and archive-to-live gap:** Validated stage and discharge archives extend back to `1998-01-01` on long-running stations (for example `826` *Gavardo SP 116*). Queries entirely before `1998-01-01` return empty results cleanly. ARPA Lombardia updates the `2021+` validated archive views (`3e8b-w7ay`, `ujnt-2rtf`) on a semiannual validation cycle: as of `2026-12-30`, validated stage (`3e8b-w7ay`) ended on `2025-01-01` and validated discharge (`ujnt-2rtf`) ended on `2026-01-01`, while the rolling live view (`647i-nhxk`) began on `2026-05-31`. That leaves an upstream gap between the latest validated archive date and the start of the rolling live window until ARPA Lombardia publishes its next validated release.
+- **Rolling live window (`647i-nhxk`):** Although ARPA Lombardia&#39;s portal description refers to the current month (*nel mese in corso*), `647i-nhxk` has empirically retained roughly seven months of rolling data (for example `2026-05-31` through `2026-12-31` as of `2026-12-31`). Older dates on live products return empty results cleanly; use `stage_validated` and `discharge_validated` for historical periods.
+- **Operator filter on live feeds:** `647i-nhxk` publishes multiple operator aggregations (`idoperatore`). RivRetrieve filters to `idoperatore=&#39;1&#39;` (interval mean), so `stage_live` and `discharge_live` declare `statistic=&#34;mean&#34;`. Validated archive views omit `idoperatore` and do not state an aggregation statistic, so `statistic` remains `Unknown`.
+
+## Station metadata
+
+Inspect all station-metadata columns with `rr.metadata_fields(&#34;it_lombardia&#34;)` or in [Fields by provider](../station-metadata.md#fields-by-provider). Key hydrological caveats for `it_lombardia`:
+
+- **No river name or drainage area:** `nf78-nj6b` omits watercourse names and catchment areas, so core `water_body_name` and `drainage_area_km2` are always null.
+- **Uncalibrated `quota` field:** Every station includes numeric `quota` (values 10 to 2300), kept as an extra column (`rr.metadata(selection, extra=True)`) because ARPA Lombardia does not declare its unit or vertical datum in Socrata metadata. Core `elevation_m` therefore remains null.
+- **Withheld sensor-level `note` remarks:** Three stage sensors carry free-text predecessor-sensor continuation or gauge-zero remarks in `nf78-nj6b` (absent on co-located discharge rows) that are excluded from station-level metadata: sensor `3092` (station `1364`, *Orio Litta v.Francigena*), sensor `22029` (station `886`, *Vigevano SS494*), and sensor `3062` (station `1363`, *Golasecca Miorina misuratore*). Check the registry directly if your study depends on historical gauge-zero shifts or sensor continuations at those sites.
+
+## Observation annotations, quality codes, and sentinels
+
+RivRetrieve attaches source quality metadata through two observation-level annotation schemas (`result.to_polars(annotations=True)` for measured rows, or `rr.annotations(result, schema=...)` for full slot tables including unmeasured rows):
+
+- **Validated observations (`it_lombardia.validated_observation`):** Exposes ARPA Lombardia&#39;s numeric `stato` quality code (such as `&#34;1&#34;` recorded good quality, `&#34;2&#34;` processed or reconstructed, `&#34;82&#34;` linearly interpolated, and `&#34;7&#34;` dry riverbed). RivRetrieve retains `stato=&#34;7&#34;` values verbatim as measured readings. Unmeasured quality codes (for example `&#34;160&#34;`, `&#34;201&#34;`, `&#34;255&#34;`) are omitted from `result.data` and preserved as `measured=False` slots in `rr.annotations(result, schema=&#34;it_lombardia.validated_observation&#34;)`.
+- **Live observations (`it_lombardia.live_observation`):** Exposes `stato` and `idoperatore`. Rows with measured status codes (`VA`, `VV`, `NI`) are kept in `result.data`, while rows with unmeasured status codes (`NA`, `NV`, `NC`, `ND`) are omitted from `result.data` and preserved as `measured=False` slots in `rr.annotations(result, schema=&#34;it_lombardia.live_observation&#34;)`.
+- **Missing-value sentinels (`-999` and `-9999`):** On both live products, `-9999` is treated as an unmeasured sentinel. For `-999`, `stage_live` preserves `-999 cm` (`-9.99 m`) when `stato` is a measured code (`VA`, `VV`, `NI`) because local stage gauges can record negative values, whereas `discharge_live` treats `-999` as an unmeasured sentinel.
+
+## Time and units
+
+- **Fixed CET (`+01:00`) year-round:** ARPA Lombardia publishes observation timestamps in solar time (UTC+1, `+01:00`) throughout the year with no daylight saving time shift. RivRetrieve records `time_zone=&#34;+01:00&#34;` on all rows.
+- **Units and stage datum:** RivRetrieve converts stage from centimetres (`cm`) to metres (`m`) and keeps discharge in cubic metres per second (`m3/s`). ARPA Lombardia references stage readings to each station&#39;s local hydrometric zero (`vertical_reference=&#34;gauge_zero&#34;`), while omitting a geodetic vertical datum or gauge-zero elevation (`vertical_datum` stays unset).
+
+## Access and request policy
+
+`it_lombardia` works without credentials. `www.dati.lombardia.it/robots.txt` declares `Crawl-delay: 1`, and Socrata applies unpublished shared per-IP throttling (`HTTP 429`) to anonymous clients.
+
+If you register a free Regione Lombardia / Socrata application token, set `IT_LOMBARDIA_APP_TOKEN` in your environment (or local `.env` file). RivRetrieve sends it in the `X-App-Token` header to `https://www.dati.lombardia.it` and activates the keyed request-policy tier while continuing to respect `Crawl-delay: 1`. Inspect active policy tiers offline with `rr.policy(&#34;it_lombardia&#34;)` and see [Request policies](../request-policies.md) for override rules.
+
+## Terms and citation
+
+ARPA Lombardia publishes `it_lombardia`&#39;s Socrata views under two distinct open licences:
+
+- **Creative Commons CC0 1.0 Universal (`CC0 1.0`):** Sensor registry `nf78-nj6b`, validated stage archives (`xubc-puka`, `gsyu-uxt3`, `3e8b-w7ay`), and the rolling live view (`647i-nhxk`).
+- **Italian Open Data License 2.0 (`IODL 2.0`):** Validated discharge archives (`3iu8-z7xf`, `rdbp-83r6`, `ujnt-2rtf`), which permit reuse and redistribution provided you attribute the source (**ARPA Lombardia**) and indicate any modifications.
+
+Because these licences differ by dataset, `result.provenance.license` and `result.provenance.citation` remain `None`, and `rr.fetch` emits informational `provenance.license_not_established` and `provenance.citation_not_established` notices. Review the publisher&#39;s [CC0 1.0 legal code](https://creativecommons.org/publicdomain/zero/1.0/legalcode) and [IODL 2.0 terms](https://www.dati.gov.it/content/italian-open-data-license-v20) before redistributing data.
+
+### Suggested citation
+
+The following attribution is composed by RivRetrieve as a suggested citation (not publisher-mandated wording):
+
+&gt; ARPA Lombardia (Servizio IdroNivoMeteoClima). Hydrometric station registry and observations (*Stazioni Idro Nivo Meteorologiche*, validated stage and discharge archives, and live hydrometric observations), published via Regione Lombardia Open Data (`https://www.dati.lombardia.it/`). Accessed through RivRetrieve on YYYY-MM-DD.
+
+## Sources
+
+- Catalogue snapshot version: `2026-12-30` (built from Regione Lombardia Socrata Open Data registry `nf78-nj6b` and observation view inventories).
+- Live examples verified on `2026-12-31` against `https://www.dati.lombardia.it/`.
+- Port tracking issue: [RivRetrieve/RivRetrieve#1305](https://github.com/RivRetrieve/RivRetrieve/issues/1305).
+</textarea>
+
+<h1 id="italy-lombardy-arpa-lombardia">Italy (Lombardy): ARPA Lombardia</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>it_lombardia</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Italy (Lombardy)</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>ARPA Lombardia (Servizio IdroNivoMeteoClima) via Regione Lombardia Open Data</td>
+</tr>
+<tr>
+<td>Read from</td>
+<td>Regione Lombardia Socrata Open Data portal (<code>www.dati.lombardia.it</code>: sensor registry <code>nf78-nj6b</code>, validated stage views <code>xubc-puka</code>, <code>gsyu-uxt3</code>, <code>3e8b-w7ay</code>, validated discharge views <code>3iu8-z7xf</code>, <code>rdbp-83r6</code>, <code>ujnt-2rtf</code>, and rolling live view <code>647i-nhxk</code>)</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Discharge, stage</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>80 active hydrometric stations (230 station-product pairs). Availability depends on station, quantity, and period</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name (<code>nomestazione</code>), plus extra fields <code>provincia</code> and <code>quota</code> (unstated unit and vertical datum). Core <code>water_body_name</code>, <code>elevation_m</code>, and <code>drainage_area_km2</code> are null. See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None (optional <code>IT_LOMBARDIA_APP_TOKEN</code> Socrata app token)</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td><code>www.dati.lombardia.it/robots.txt</code> declares <code>Crawl-delay: 1</code>, and an optional Socrata app token (<code>IT_LOMBARDIA_APP_TOKEN</code>) selects the keyed tier. Inspect with <code>rr.policy("it_lombardia")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
+<td>Licence stated by publisher</td>
+<td>Dual licensing across views: Creative Commons CC0 1.0 Universal on <code>nf78-nj6b</code>, validated stage archives, and live <code>647i-nhxk</code>; Italian Open Data License 2.0 (IODL 2.0) requiring attribution to ARPA Lombardia on validated discharge archives (<code>3iu8-z7xf</code>, <code>rdbp-83r6</code>, <code>ujnt-2rtf</code>). Because licences differ across views, <code>result.provenance.license</code> and <code>result.provenance.citation</code> are <code>None</code></td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://www.arpalombardia.it/temi-ambientali/meteo-e-clima/">ARPA Lombardia Meteo e Clima</a>, <a href="https://www.dati.lombardia.it/d/nf78-nj6b">Sensor registry (<code>nf78-nj6b</code>)</a>, <a href="https://www.dati.lombardia.it/d/3e8b-w7ay">Validated stage from 2021 (<code>3e8b-w7ay</code>)</a>, <a href="https://www.dati.lombardia.it/d/ujnt-2rtf">Validated discharge from 2021 (<code>ujnt-2rtf</code>)</a>, <a href="https://www.dati.lombardia.it/d/647i-nhxk">Live observations (<code>647i-nhxk</code>)</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/legalcode">CC0 1.0 Universal</a>, <a href="https://www.dati.gov.it/content/italian-open-data-license-v20">IODL 2.0</a></td>
+</tr>
+</tbody>
+</table>
+<p>Retrieve two days of validated stage and discharge at station <code>871</code> (<em>Olginate S.Maria Lavello</em> on the Adda River) together with ARPA Lombardia's validation code (<code>stato</code>):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">stage_sel</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">&quot;it_lombardia&quot;</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="s2">&quot;871&quot;</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;stage_validated&quot;</span><span class="p">)</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">discharge_sel</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">&quot;it_lombardia&quot;</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="s2">&quot;871&quot;</span><span class="p">,</span> <span class="n">variant</span><span class="o">=</span><span class="s2">&quot;discharge_validated&quot;</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">stage</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">stage_sel</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2024-01-02&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">discharge</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">discharge_sel</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2024-01-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2024-01-02&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">preview</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">pl</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">stage</span><span class="o">.</span><span class="n">to_polars</span><span class="p">(</span><span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span> <span class="n">discharge</span><span class="o">.</span><span class="n">to_polars</span><span class="p">(</span><span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;product_id&quot;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="s2">&quot;stato&quot;</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;product_id&quot;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="o">.</span><span class="n">group_by</span><span class="p">(</span><span class="s2">&quot;product_id&quot;</span><span class="p">,</span> <span class="n">maintain_order</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="nb">print</span><span class="p">((</span><span class="n">stage</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">discharge</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">))</span>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="nb">print</span><span class="p">([(</span><span class="n">issue</span><span class="o">.</span><span class="n">severity</span><span class="p">,</span> <span class="n">issue</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">discharge</span><span class="o">.</span><span class="n">issues</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>product_id,time,time_zone,value,unit,stato
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>discharge_validated,2024-01-01T00:00:00.000000,+01:00,140.119,m3/s,1
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>discharge_validated,2024-01-01T00:10:00.000000,+01:00,140.119,m3/s,1
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>stage_validated,2024-01-01T00:00:00.000000,+01:00,1.82,m,1
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>stage_validated,2024-01-01T00:10:00.000000,+01:00,1.82,m,1
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>(288, 288)
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>[(&#39;info&#39;, &#39;provenance.license_not_established&#39;), (&#39;info&#39;, &#39;provenance.citation_not_established&#39;)]
+</span></code></pre></div>
+<p>RivRetrieve converted stage from centimetres (<code>182 cm</code>) to metres (<code>1.82 m</code>), kept discharge in <code>m3/s</code>, and recorded the published fixed CET offset (<code>+01:00</code>). The two informational issues reflect that ARPA Lombardia publishes views under both CC0 1.0 and IODL 2.0, so RivRetrieve leaves top-level <code>license</code> and <code>citation</code> unset (see <a href="#terms-and-citation">Terms and citation</a>). <code>cache="bypass"</code> queries Regione Lombardia Open Data directly without reading or writing a local cache.</p>
+<p>To retrieve recent rolling live observations (<code>647i-nhxk</code>) for both quantities in one cross-product query, filter by <code>statistic="mean"</code> (optionally setting <code>IT_LOMBARDIA_APP_TOKEN</code> in your environment for keyed Socrata access):</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">live_sel</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">&quot;it_lombardia&quot;</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="s2">&quot;871&quot;</span><span class="p">,</span> <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">live</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">live_sel</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2026-12-29&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2026-12-29&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="n">live_preview</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">live</span><span class="o">.</span><span class="n">to_polars</span><span class="p">(</span><span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;product_id&quot;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="s2">&quot;stato&quot;</span><span class="p">,</span> <span class="s2">&quot;idoperatore&quot;</span><span class="p">)</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>    <span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;product_id&quot;</span><span class="p">,</span> <span class="s2">&quot;time&quot;</span><span class="p">)</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>    <span class="o">.</span><span class="n">group_by</span><span class="p">(</span><span class="s2">&quot;product_id&quot;</span><span class="p">,</span> <span class="n">maintain_order</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>    <span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="p">)</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">live_preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">live</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>product_id,time,time_zone,value,unit,stato,idoperatore
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>discharge_live,2026-12-29T00:00:00.000000,+01:00,70.389,m3/s,VA,1
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>discharge_live,2026-12-29T00:10:00.000000,+01:00,70.389,m3/s,VA,1
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>stage_live,2026-12-29T00:00:00.000000,+01:00,1.21,m,VA,1
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>stage_live,2026-12-29T00:10:00.000000,+01:00,1.21,m,VA,1
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>288
+</span></code></pre></div>
+<p>Both outputs were checked live on 2026-12-31. A successful example does not guarantee continuous coverage across other stations, series, or periods. See <a href="../../usage/">Usage</a> for selection, caching, and result handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p><strong>ARPA Lombardia</strong> (<em>Agenzia Regionale per la Protezione dell'Ambiente della Lombardia</em>, <em>Servizio IdroNivoMeteoClima</em>) operates Lombardy's hydrometric monitoring network and publishes station metadata and observations on the Regione Lombardia Open Data portal (<code>www.dati.lombardia.it</code>) using the Socrata SODA 2.1 API. No registration is required for anonymous access.</p>
+<p>Station identifiers (<code>station_id</code>) use ARPA Lombardia's numeric <code>idstazione</code> codes from sensor registry <code>nf78-nj6b</code> (for example <code>871</code> for <em>Olginate S.Maria Lavello</em> and <code>826</code> for <em>Gavardo SP 116</em>). The packaged catalogue holds <strong>80 active (<code>storico='N'</code>) hydrometric stations</strong> in <code>EPSG:4326</code>:</p>
+<ul>
+<li>All 80 stations have an active stage sensor (<code>Livello Idrometrico</code>), and 35 co-located stations also have an active river discharge sensor (<code>Portata fiume</code>).</li>
+<li>The network includes roughly a dozen lake-level stations (such as Lakes Como, Garda, Iseo, and Maggiore) and cross-border Po-basin and lake-outflow gauges operated by ARPA Lombardia. Seven sites lie within roughly 1 km of gauges already published by neighbouring RivRetrieve providers: <code>891</code> (<em>Isola S. Antonio</em>) near <code>it_piemonte</code> <code>PIE-006087-700</code>; four Po mainstem stations (<code>815</code> <em>Arena Po Spessa</em>, <code>887</code> <em>Cremona SP 10</em>, <code>849</code> <em>Borgoforte SS 12</em>, <code>816</code> <em>Sermide e Felonica SP 91</em>) near <code>it_arpae</code> Po gauges (<code>11265</code>, <code>11283</code>, <code>11269</code>, <code>11280</code>); and two lake-outflow sites (<code>1079</code> <em>Sesto Calende alzaia</em>, <code>870</code> <em>Como viale Geno</em>) near <code>ch_foen</code> (<code>8014</code>, <code>7969</code>). Deduplicate across providers when combining regional networks.</li>
+<li>Six retired (<code>storico='S'</code>) stage entries with zero retained archive data and ten uncatalogued historical predecessor sensor IDs are excluded.</li>
+</ul>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<p>RivRetrieve exposes four products spanning seven Socrata views: three disjoint decade tables each for validated stage (<code>xubc-puka</code> 1998 to 2010, <code>gsyu-uxt3</code> 2011 to 2020, <code>3e8b-w7ay</code> from 2021) and validated discharge (<code>3iu8-z7xf</code> 1998 to 2010, <code>rdbp-83r6</code> 2011 to 2020, <code>ujnt-2rtf</code> from 2021), plus one rolling live view (<code>647i-nhxk</code>) shared by both live products. Queries crossing the <code>2010-12-31</code> / <code>2011-01-01</code> or <code>2020-12-31</code> / <code>2021-01-01</code> decade boundaries stitch automatically into one continuous series per <code>(station_id, product_id)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Portata fiume</code> (<code>discharge_validated</code>)</td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td><code>m3/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>Livello Idrometrico</code> (<code>stage_validated</code>)</td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td><code>cm</code></td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Portata fiume</code> (<code>discharge_live</code>, <code>idoperatore='1'</code>)</td>
+<td>Unknown</td>
+<td>Mean</td>
+<td><code>m3/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>Livello Idrometrico</code> (<code>stage_live</code>, <code>idoperatore='1'</code>)</td>
+<td>Unknown</td>
+<td>Mean</td>
+<td><code>cm</code></td>
+<td><code>m</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="coverage-cadence-and-rolling-live-retention">Coverage, cadence, and rolling live retention</h3>
+<ul>
+<li><strong>Selecting validated vs. live series:</strong> Filtering by <code>quantity="discharge"</code> or <code>quantity="stage"</code> without <code>variant</code> or <code>statistic</code> selects both the validated archive product and the live product for matching stations. Pass <code>variant="discharge_validated"</code> or <code>variant="stage_validated"</code> for validated archives, or <code>variant="discharge_live"</code>, <code>variant="stage_live"</code>, or <code>statistic="mean"</code> for the rolling live feed.</li>
+<li><strong>Catalogue availability breakdown:</strong> Across the 230 station-product pairs in the catalogue, 219 are confirmed <code>available</code> (72 <code>stage_validated</code>, 80 <code>stage_live</code>, 35 <code>discharge_validated</code>, 32 <code>discharge_live</code>) and 11 have <code>unknown</code> availability (8 <code>stage_validated</code> and 3 <code>discharge_live</code> pairs where no rows were observed in the catalogue snapshot, such as newly commissioned or inactive sensors). A station being listed does not guarantee data for every requested period.</li>
+<li><strong>Variable sub-daily cadence:</strong> Sampling intervals vary by station and era (typically 30 minutes in earlier decades and 10 or 5 minutes in recent years), so product-level <code>frequency</code> is <code>Unknown</code> in the catalogue.</li>
+<li><strong>Validated archive reach and archive-to-live gap:</strong> Validated stage and discharge archives extend back to <code>1998-01-01</code> on long-running stations (for example <code>826</code> <em>Gavardo SP 116</em>). Queries entirely before <code>1998-01-01</code> return empty results cleanly. ARPA Lombardia updates the <code>2021+</code> validated archive views (<code>3e8b-w7ay</code>, <code>ujnt-2rtf</code>) on a semiannual validation cycle: as of <code>2026-12-30</code>, validated stage (<code>3e8b-w7ay</code>) ended on <code>2025-01-01</code> and validated discharge (<code>ujnt-2rtf</code>) ended on <code>2026-01-01</code>, while the rolling live view (<code>647i-nhxk</code>) began on <code>2026-05-31</code>. That leaves an upstream gap between the latest validated archive date and the start of the rolling live window until ARPA Lombardia publishes its next validated release.</li>
+<li><strong>Rolling live window (<code>647i-nhxk</code>):</strong> Although ARPA Lombardia's portal description refers to the current month (<em>nel mese in corso</em>), <code>647i-nhxk</code> has empirically retained roughly seven months of rolling data (for example <code>2026-05-31</code> through <code>2026-12-31</code> as of <code>2026-12-31</code>). Older dates on live products return empty results cleanly; use <code>stage_validated</code> and <code>discharge_validated</code> for historical periods.</li>
+<li><strong>Operator filter on live feeds:</strong> <code>647i-nhxk</code> publishes multiple operator aggregations (<code>idoperatore</code>). RivRetrieve filters to <code>idoperatore='1'</code> (interval mean), so <code>stage_live</code> and <code>discharge_live</code> declare <code>statistic="mean"</code>. Validated archive views omit <code>idoperatore</code> and do not state an aggregation statistic, so <code>statistic</code> remains <code>Unknown</code>.</li>
+</ul>
+<h2 id="station-metadata">Station metadata</h2>
+<p>Inspect all station-metadata columns with <code>rr.metadata_fields("it_lombardia")</code> or in <a href="../../station-metadata/#fields-by-provider">Fields by provider</a>. Key hydrological caveats for <code>it_lombardia</code>:</p>
+<ul>
+<li><strong>No river name or drainage area:</strong> <code>nf78-nj6b</code> omits watercourse names and catchment areas, so core <code>water_body_name</code> and <code>drainage_area_km2</code> are always null.</li>
+<li><strong>Uncalibrated <code>quota</code> field:</strong> Every station includes numeric <code>quota</code> (values 10 to 2300), kept as an extra column (<code>rr.metadata(selection, extra=True)</code>) because ARPA Lombardia does not declare its unit or vertical datum in Socrata metadata. Core <code>elevation_m</code> therefore remains null.</li>
+<li><strong>Withheld sensor-level <code>note</code> remarks:</strong> Three stage sensors carry free-text predecessor-sensor continuation or gauge-zero remarks in <code>nf78-nj6b</code> (absent on co-located discharge rows) that are excluded from station-level metadata: sensor <code>3092</code> (station <code>1364</code>, <em>Orio Litta v.Francigena</em>), sensor <code>22029</code> (station <code>886</code>, <em>Vigevano SS494</em>), and sensor <code>3062</code> (station <code>1363</code>, <em>Golasecca Miorina misuratore</em>). Check the registry directly if your study depends on historical gauge-zero shifts or sensor continuations at those sites.</li>
+</ul>
+<h2 id="observation-annotations-quality-codes-and-sentinels">Observation annotations, quality codes, and sentinels</h2>
+<p>RivRetrieve attaches source quality metadata through two observation-level annotation schemas (<code>result.to_polars(annotations=True)</code> for measured rows, or <code>rr.annotations(result, schema=...)</code> for full slot tables including unmeasured rows):</p>
+<ul>
+<li><strong>Validated observations (<code>it_lombardia.validated_observation</code>):</strong> Exposes ARPA Lombardia's numeric <code>stato</code> quality code (such as <code>"1"</code> recorded good quality, <code>"2"</code> processed or reconstructed, <code>"82"</code> linearly interpolated, and <code>"7"</code> dry riverbed). RivRetrieve retains <code>stato="7"</code> values verbatim as measured readings. Unmeasured quality codes (for example <code>"160"</code>, <code>"201"</code>, <code>"255"</code>) are omitted from <code>result.data</code> and preserved as <code>measured=False</code> slots in <code>rr.annotations(result, schema="it_lombardia.validated_observation")</code>.</li>
+<li><strong>Live observations (<code>it_lombardia.live_observation</code>):</strong> Exposes <code>stato</code> and <code>idoperatore</code>. Rows with measured status codes (<code>VA</code>, <code>VV</code>, <code>NI</code>) are kept in <code>result.data</code>, while rows with unmeasured status codes (<code>NA</code>, <code>NV</code>, <code>NC</code>, <code>ND</code>) are omitted from <code>result.data</code> and preserved as <code>measured=False</code> slots in <code>rr.annotations(result, schema="it_lombardia.live_observation")</code>.</li>
+<li><strong>Missing-value sentinels (<code>-999</code> and <code>-9999</code>):</strong> On both live products, <code>-9999</code> is treated as an unmeasured sentinel. For <code>-999</code>, <code>stage_live</code> preserves <code>-999 cm</code> (<code>-9.99 m</code>) when <code>stato</code> is a measured code (<code>VA</code>, <code>VV</code>, <code>NI</code>) because local stage gauges can record negative values, whereas <code>discharge_live</code> treats <code>-999</code> as an unmeasured sentinel.</li>
+</ul>
+<h2 id="time-and-units">Time and units</h2>
+<ul>
+<li><strong>Fixed CET (<code>+01:00</code>) year-round:</strong> ARPA Lombardia publishes observation timestamps in solar time (UTC+1, <code>+01:00</code>) throughout the year with no daylight saving time shift. RivRetrieve records <code>time_zone="+01:00"</code> on all rows.</li>
+<li><strong>Units and stage datum:</strong> RivRetrieve converts stage from centimetres (<code>cm</code>) to metres (<code>m</code>) and keeps discharge in cubic metres per second (<code>m3/s</code>). ARPA Lombardia references stage readings to each station's local hydrometric zero (<code>vertical_reference="gauge_zero"</code>), while omitting a geodetic vertical datum or gauge-zero elevation (<code>vertical_datum</code> stays unset).</li>
+</ul>
+<h2 id="access-and-request-policy">Access and request policy</h2>
+<p><code>it_lombardia</code> works without credentials. <code>www.dati.lombardia.it/robots.txt</code> declares <code>Crawl-delay: 1</code>, and Socrata applies unpublished shared per-IP throttling (<code>HTTP 429</code>) to anonymous clients.</p>
+<p>If you register a free Regione Lombardia / Socrata application token, set <code>IT_LOMBARDIA_APP_TOKEN</code> in your environment (or local <code>.env</code> file). RivRetrieve sends it in the <code>X-App-Token</code> header to <code>https://www.dati.lombardia.it</code> and activates the keyed request-policy tier while continuing to respect <code>Crawl-delay: 1</code>. Inspect active policy tiers offline with <code>rr.policy("it_lombardia")</code> and see <a href="../../request-policies/">Request policies</a> for override rules.</p>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>ARPA Lombardia publishes <code>it_lombardia</code>'s Socrata views under two distinct open licences:</p>
+<ul>
+<li><strong>Creative Commons CC0 1.0 Universal (<code>CC0 1.0</code>):</strong> Sensor registry <code>nf78-nj6b</code>, validated stage archives (<code>xubc-puka</code>, <code>gsyu-uxt3</code>, <code>3e8b-w7ay</code>), and the rolling live view (<code>647i-nhxk</code>).</li>
+<li><strong>Italian Open Data License 2.0 (<code>IODL 2.0</code>):</strong> Validated discharge archives (<code>3iu8-z7xf</code>, <code>rdbp-83r6</code>, <code>ujnt-2rtf</code>), which permit reuse and redistribution provided you attribute the source (<strong>ARPA Lombardia</strong>) and indicate any modifications.</li>
+</ul>
+<p>Because these licences differ by dataset, <code>result.provenance.license</code> and <code>result.provenance.citation</code> remain <code>None</code>, and <code>rr.fetch</code> emits informational <code>provenance.license_not_established</code> and <code>provenance.citation_not_established</code> notices. Review the publisher's <a href="https://creativecommons.org/publicdomain/zero/1.0/legalcode">CC0 1.0 legal code</a> and <a href="https://www.dati.gov.it/content/italian-open-data-license-v20">IODL 2.0 terms</a> before redistributing data.</p>
+<h3 id="suggested-citation">Suggested citation</h3>
+<p>The following attribution is composed by RivRetrieve as a suggested citation (not publisher-mandated wording):</p>
+<blockquote>
+<p>ARPA Lombardia (Servizio IdroNivoMeteoClima). Hydrometric station registry and observations (<em>Stazioni Idro Nivo Meteorologiche</em>, validated stage and discharge archives, and live hydrometric observations), published via Regione Lombardia Open Data (<code>https://www.dati.lombardia.it/</code>). Accessed through RivRetrieve on YYYY-MM-DD.</p>
+</blockquote>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Catalogue snapshot version: <code>2026-12-30</code> (built from Regione Lombardia Socrata Open Data registry <code>nf78-nj6b</code> and observation view inventories).</li>
+<li>Live examples verified on <code>2026-12-31</code> against <code>https://www.dati.lombardia.it/</code>.</li>
+<li>Port tracking issue: <a href="https://github.com/RivRetrieve/RivRetrieve/issues/1305">RivRetrieve/RivRetrieve#1305</a>.</li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A Python package for downloading global river gauge data">
+        <meta name="description" content="Architecture of RivRetrieve: stage contracts, physical fact harmonisation, source fidelity boundaries, and provider plugin responsibilities.">
       
       
       
@@ -26,10 +26,14 @@
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     
+  
+    
       
         <title>Architecture - RivRetrieve</title>
       
     
+  
+
     
       <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -63,6 +67,41 @@
 
     
     
+  
+  
+    
+    
+    
+      
+    
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RivRetrieve">
+    <meta property="og:title" content="Architecture - RivRetrieve">
+    
+      <meta property="og:description" content="Architecture of RivRetrieve: stage contracts, physical fact harmonisation, source fidelity boundaries, and provider plugin responsibilities.">
+    
+    
+      <meta property="og:url" content="https://rivretrieve.github.io/architecture/">
+    
+    <meta property="og:image" content="https://rivretrieve.github.io/assets/social-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="RivRetrieve world coverage map of supported river gauging providers">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Architecture - RivRetrieve">
+    
+      <meta name="twitter:description" content="Architecture of RivRetrieve: stage contracts, physical fact harmonisation, source fidelity boundaries, and provider plugin responsibilities.">
+    
+    <meta name="twitter:image" content="https://rivretrieve.github.io/assets/social-card.png">
+    
+      
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RivRetrieve", "item": "https://rivretrieve.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Architecture", "item": "https://rivretrieve.github.io/architecture/"}]}</script>
+      
+    
+  
+
   </head>
   
   
@@ -345,9 +384,11 @@
     
     
       <li class="md-tabs__item">
-        <a href="../providers/ar_ina/" class="md-tabs__link">
+        <a href="../providers/" class="md-tabs__link">
           
   
+  
+    
   
   Providers
 
@@ -408,6 +449,8 @@
         <a href="../development-conventions/" class="md-tabs__link">
           
   
+  
+    
   
   Development
 
@@ -632,6 +675,116 @@
   
     
     
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
     
     
       
@@ -649,8 +802,9 @@
         <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_7" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
-            
+          <div class="md-nav__link md-nav__container">
+            <a href="../providers/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
@@ -664,8 +818,14 @@
   
   
 
-            <span class="md-nav__icon md-icon"></span>
-          </label>
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_7">
@@ -677,6 +837,8 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
             
               
                 
@@ -777,6 +939,62 @@
     
   
     Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/be_hic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders) (HIC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/be_vmm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders, VMM)
   
 
     
@@ -1161,6 +1379,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../providers/de_bw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Baden-Württemberg, LUBW UDO 4.0)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../providers/de_bayern/" class="md-nav__link">
         
   
@@ -1189,6 +1435,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../providers/de_berlin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Berlin, Wasserportal Berlin)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../providers/de_niwis/" class="md-nav__link">
         
   
@@ -1197,6 +1471,34 @@
     
   
     Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/de_nrw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (North Rhine-Westphalia, LANUK NRW)
   
 
     
@@ -1253,6 +1555,34 @@
     
   
     Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/de_sh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Schleswig-Holstein, LfU SH)
   
 
     
@@ -1413,6 +1743,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../providers/it_lombardia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Lombardy, ARPA Lombardia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../providers/it_piemonte/" class="md-nav__link">
         
   
@@ -1449,6 +1807,34 @@
     
   
     Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../providers/it_umbria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Umbria, Servizio Idrografico)
   
 
     
@@ -1665,6 +2051,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../providers/za_iucma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    South Africa (Inkomati-Usuthu, IUCMA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../providers/es_aca/" class="md-nav__link">
         
   
@@ -1861,7 +2275,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../providers/usgs_nwis/" class="md-nav__link">
+      <a href="../providers/us_usgs/" class="md-nav__link">
         
   
   
@@ -1952,6 +2366,24 @@
   
   
     
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
     
     
     
@@ -2497,11 +2929,20 @@ Public composition resolves configuration, credentials, paths and resources. Low
 operations receive the dependencies they need. This keeps application state out of
 parsing and physical conversion.
 
-Providers declare source facts and implement source-specific access. An explicit
-provider manifest distinguishes live services, compiled bulk sources and catalogue-only
-sources. Live providers fetch bytes and parse native rows. Bulk providers download and
-compile publisher artifacts for the shared store reader. Catalogue-only providers
-support discovery and refuse observation retrieval.
+Providers declare source facts and implement source-specific access. Built-in
+providers are discovered from `plugin.py` markers (`ProviderPlugin`), which
+distinguish live services (`LiveStages`), compiled bulk sources (`BulkStore`), and
+catalogue-only sources (`CatalogueOnly`), alongside country codes, required or
+optional credentials, and `PublisherServicePolicy` entries. Live providers fetch
+bytes and parse native rows. Bulk providers download and compile publisher
+artifacts for the shared store reader. Catalogue-only providers support discovery
+and refuse observation retrieval.
+
+Runtime discovery and retrieval modules stay isolated behind a strict import wall
+from offline maintainer modules (`catalogue_build.py`, `generate_catalogue.py`,
+`origins.py`). Offline catalogue publication runs through each provider&#39;s
+`CatalogueBuildPlugin` (`catalogue_build.py`) and the shared CLI and publication
+pipeline (`catalogues/cli.py`, `catalogues/plugin.py`, `catalogues/publication.py`).
 
 The shared engine owns whole-selection request planning, window arithmetic, unit
 conversion, clipping, and assembly. Providers consume its rendered request bounds
@@ -2626,11 +3067,13 @@ provider terms in `provider.json`, the Croissant descriptor `croissant.json`,
 and Profile 3 provenance (`provenance.json` and five normalized
 `provenance_*.parquet` relation tables).
 
-Provider declarations use lazy loaders (`LiveStages(stages_loader=...)` and
-`BulkStore(config_loader=...)`) so discovery verbs (`providers`, `policy`,
+Provider plugins register lazily via `LiveStages(stages_loader=...)` and
+`BulkStore(config_loader=...)` so discovery verbs (`providers`, `policy`,
 `products`, `find`, `metadata`, `metadata_by_provider`, `metadata_fields`) read
 only lightweight JSON headers and Parquet tables without importing observation
-stages or bulk storage code. `find` reads
+stages, bulk storage code, or offline catalogue builders. Optional credentials
+(`optional_credentials` on `ProviderPlugin`) attach declared headers when present
+and fall back to the anonymous request-policy tier when absent. `find` reads
 `physical_facts.parquet` to resolve matching `facts_id` keys and prune
 providers, then pushes predicates down through Polars `scan_parquet` scans across
 `stations.parquet`, `source_series.parquet`, and `station_products.parquet`,
@@ -2722,11 +3165,19 @@ an exhaustive historical inventory.</p>
 <p>Public composition resolves configuration, credentials, paths and resources. Lower-level
 operations receive the dependencies they need. This keeps application state out of
 parsing and physical conversion.</p>
-<p>Providers declare source facts and implement source-specific access. An explicit
-provider manifest distinguishes live services, compiled bulk sources and catalogue-only
-sources. Live providers fetch bytes and parse native rows. Bulk providers download and
-compile publisher artifacts for the shared store reader. Catalogue-only providers
-support discovery and refuse observation retrieval.</p>
+<p>Providers declare source facts and implement source-specific access. Built-in
+providers are discovered from <code>plugin.py</code> markers (<code>ProviderPlugin</code>), which
+distinguish live services (<code>LiveStages</code>), compiled bulk sources (<code>BulkStore</code>), and
+catalogue-only sources (<code>CatalogueOnly</code>), alongside country codes, required or
+optional credentials, and <code>PublisherServicePolicy</code> entries. Live providers fetch
+bytes and parse native rows. Bulk providers download and compile publisher
+artifacts for the shared store reader. Catalogue-only providers support discovery
+and refuse observation retrieval.</p>
+<p>Runtime discovery and retrieval modules stay isolated behind a strict import wall
+from offline maintainer modules (<code>catalogue_build.py</code>, <code>generate_catalogue.py</code>,
+<code>origins.py</code>). Offline catalogue publication runs through each provider's
+<code>CatalogueBuildPlugin</code> (<code>catalogue_build.py</code>) and the shared CLI and publication
+pipeline (<code>catalogues/cli.py</code>, <code>catalogues/plugin.py</code>, <code>catalogues/publication.py</code>).</p>
 <p>The shared engine owns whole-selection request planning, window arithmetic, unit
 conversion, clipping, and assembly. Providers consume its rendered request bounds
 without shifting them. Keeping these operations shared prevents providers from
@@ -2834,11 +3285,13 @@ wide <code>station_metadata.parquet</code> with its <code>metadata_fields.json</
 provider terms in <code>provider.json</code>, the Croissant descriptor <code>croissant.json</code>,
 and Profile 3 provenance (<code>provenance.json</code> and five normalized
 <code>provenance_*.parquet</code> relation tables).</p>
-<p>Provider declarations use lazy loaders (<code>LiveStages(stages_loader=...)</code> and
-<code>BulkStore(config_loader=...)</code>) so discovery verbs (<code>providers</code>, <code>policy</code>,
+<p>Provider plugins register lazily via <code>LiveStages(stages_loader=...)</code> and
+<code>BulkStore(config_loader=...)</code> so discovery verbs (<code>providers</code>, <code>policy</code>,
 <code>products</code>, <code>find</code>, <code>metadata</code>, <code>metadata_by_provider</code>, <code>metadata_fields</code>) read
 only lightweight JSON headers and Parquet tables without importing observation
-stages or bulk storage code. <code>find</code> reads
+stages, bulk storage code, or offline catalogue builders. Optional credentials
+(<code>optional_credentials</code> on <code>ProviderPlugin</code>) attach declared headers when present
+and fall back to the anonymous request-policy tier when absent. <code>find</code> reads
 <code>physical_facts.parquet</code> to resolve matching <code>facts_id</code> keys and prune
 providers, then pushes predicates down through Polars <code>scan_parquet</code> scans across
 <code>stations.parquet</code>, <code>source_series.parquet</code>, and <code>station_products.parquet</code>,
@@ -2899,6 +3352,9 @@ strategy; the <a href="../maintenance/evidence/">evidence guide</a> governs genu
 
 
 
+  
+  
+
 
 
 
@@ -2947,7 +3403,7 @@ strategy; the <a href="../maintenance/evidence/">evidence guide</a> governs genu
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>

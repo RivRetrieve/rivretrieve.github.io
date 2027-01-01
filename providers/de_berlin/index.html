@@ -1,0 +1,3720 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Download discharge, stage, water temperature data from Germany (Berlin): SenMVKU (Wasserportal Berlin) in Python with RivRetrieve (de_berlin; 118 catalogued gauges).">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/de_berlin/">
+      
+      
+        <link rel="prev" href="../de_bayern/">
+      
+      
+        <link rel="next" href="../de_niwis/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+  
+    
+      
+        <title>Germany (Berlin, Wasserportal Berlin) - RivRetrieve</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    
+    
+      
+    
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RivRetrieve">
+    <meta property="og:title" content="Germany (Berlin, Wasserportal Berlin) - RivRetrieve">
+    
+      <meta property="og:description" content="Download discharge, stage, water temperature data from Germany (Berlin): SenMVKU (Wasserportal Berlin) in Python with RivRetrieve (de_berlin; 118 catalogued gauges).">
+    
+    
+      <meta property="og:url" content="https://rivretrieve.github.io/providers/de_berlin/">
+    
+    <meta property="og:image" content="https://rivretrieve.github.io/assets/social-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="RivRetrieve world coverage map of supported river gauging providers">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Germany (Berlin, Wasserportal Berlin) - RivRetrieve">
+    
+      <meta name="twitter:description" content="Download discharge, stage, water temperature data from Germany (Berlin): SenMVKU (Wasserportal Berlin) in Python with RivRetrieve (de_berlin; 118 catalogued gauges).">
+    
+    <meta name="twitter:image" content="https://rivretrieve.github.io/assets/social-card.png">
+    
+      
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RivRetrieve", "item": "https://rivretrieve.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Providers", "item": "https://rivretrieve.github.io/providers/"}, {"@type": "ListItem", "position": 3, "name": "Germany (Berlin, Wasserportal Berlin)", "item": "https://rivretrieve.github.io/providers/de_berlin/"}]}</script>
+      
+    
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#germany-berlin-senmvku-wasserportal-berlin" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Germany (Berlin, Wasserportal Berlin)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_snih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (SNIH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_hic/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders) (HIC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_vmm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders, VMM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_bw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Baden-Württemberg, LUBW UDO 4.0)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_bayern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Bavaria, LfU GKD Bayern)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Berlin, Wasserportal Berlin)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Berlin, Wasserportal Berlin)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#units-vertical-datum-and-missing-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Units, vertical datum, and missing values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-coverage-and-api-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, coverage, and API behavior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_niwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_nrw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (North Rhine-Westphalia, LANUK NRW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_rlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_sh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Schleswig-Holstein, LfU SH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../is_imo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceland (IMO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../il_iwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Israel (Water Authority)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_bolzano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (South Tyrol, Bolzano)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_lombardia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Lombardy, ARPA Lombardia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_piemonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Piedmont, ARPA Piemonte)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_sir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_umbria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Umbria, Servizio Idrografico)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lv_lvgmc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latvia (LVĢMC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../za_iucma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    South Africa (Inkomati-Usuthu, IUCMA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_aca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (Catalonia, ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_cedex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (MITECO & CEDEX)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../se_smhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweden (SMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_ea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (England, Environment Agency)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../us_usgs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#annotations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Annotations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#units-vertical-datum-and-missing-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Units, vertical datum, and missing values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-coverage-and-api-behavior" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, coverage, and API behavior
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Germany (Berlin): SenMVKU (Wasserportal Berlin)
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `de_berlin` |
+| Country | Germany (Berlin) |
+| Published by | Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (SenMVKU) |
+| Read from | Wasserportal Berlin `station.php` CSV and WaterML 2.0 XML downloads (`wasserportal.berlin.de/station.php`) |
+| Quantities | Discharge, stage, water temperature |
+| Stations in the catalogue | 118 hosted surface-water gauges (918 selectable series). Availability depends on station and quantity |
+| Station metadata | Station name, water-body name, gauge-zero elevation (`Pegelnullpunkt`, `m +NHN` on stage gauges), plus `Betreiber`, `Ausprägung`, `Flusskilometer`, and `Messstellenstatus` via `extra=True` (`rr.metadata_fields(&#34;de_berlin&#34;)`). See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None |
+| Request policy | No published numeric rate limit (`robots.txt` returns HTTP 404). Inspect with `rr.policy(&#34;de_berlin&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
+| Licence stated by the publisher | [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0) (`dl-de/by-2-0`) |
+| Agency documentation | [Wasserportal Berlin](https://wasserportal.berlin.de/start.php), [Berlin Open Data CKAN record](https://datenregister.berlin.de/api/3/action/package_show?id=wasserportal-berlin) |
+
+Retrieve five days of daily mean discharge at station `5827700`, Sophienwerder on
+the Spree:
+
+```python
+import rivretrieve as rr
+
+selection = rr.find(
+    provider=&#34;de_berlin&#34;,
+    station=&#34;5827700&#34;,
+    quantity=&#34;discharge&#34;,
+    frequency=&#34;P1D&#34;,
+)
+
+result = rr.fetch(selection, start=&#34;2025-01-01&#34;, end=&#34;2025-01-05&#34;, cache=&#34;bypass&#34;)
+
+preview = result.data.select(&#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;)
+print(preview.write_csv(), end=&#34;&#34;)
+
+print(result.data.height)
+print(result.issues)
+```
+
+Output:
+
+```text
+time,time_zone,value,unit
+2025-01-01T00:00:00.000000,unknown,27.6,m3/s
+2025-01-02T00:00:00.000000,unknown,28.4,m3/s
+2025-01-03T00:00:00.000000,unknown,27.7,m3/s
+2025-01-04T00:00:00.000000,unknown,29.0,m3/s
+2025-01-05T00:00:00.000000,unknown,29.2,m3/s
+5
+()
+```
+
+The request returned five daily mean discharge values in m³/s with no issues. The
+`time_zone` column is `&#34;unknown&#34;` because Wasserportal Berlin omits an explicit
+time-zone statement across its download formats. `cache=&#34;bypass&#34;` queries the live
+portal instead of reading a local cache. This output was checked live on 2027-01-01;
+a successful example does not guarantee continuous coverage across all stations or
+dates. See [Usage](../usage.md) for general selection and result handling.
+
+To inspect daily minimum water temperature with its exact intra-day occurrence
+timestamp (`de_berlin.observation`) and source station attributes at station `141`,
+MS Mühlendammschleuse on the Spree:
+
+```python
+import rivretrieve as rr
+
+temp_min = rr.find(
+    provider=&#34;de_berlin&#34;,
+    station=&#34;141&#34;,
+    quantity=&#34;temperature&#34;,
+    frequency=&#34;P1D&#34;,
+    statistic=&#34;min&#34;,
+)
+
+temp_result = rr.fetch(temp_min, start=&#34;2025-01-01&#34;, end=&#34;2025-01-03&#34;, cache=&#34;bypass&#34;)
+
+annotated = (
+    temp_result.to_polars(annotations=True)
+    .select(&#34;time&#34;, &#34;value&#34;, &#34;unit&#34;, &#34;occurrence_timestamp&#34;)
+    .sort(&#34;time&#34;)
+)
+print(annotated.write_csv(), end=&#34;&#34;)
+
+meta = rr.metadata(temp_min, extra=True).select(
+    &#34;station_name&#34;, &#34;Betreiber&#34;, &#34;Flusskilometer&#34;, &#34;Messstellenstatus&#34;
+)
+print(meta.write_csv(), end=&#34;&#34;)
+```
+
+Output:
+
+```text
+time,value,unit,occurrence_timestamp
+2025-01-01T00:00:00.000000,3.71,degC,01.01.2025 09:15
+2025-01-02T00:00:00.000000,3.78,degC,02.01.2025 23:45
+2025-01-03T00:00:00.000000,3.29,degC,03.01.2025 23:45
+station_name,Betreiber,Flusskilometer,Messstellenstatus
+MS Mühlendammschleuse,Land Berlin,17.71,Inaktiv
+```
+
+## Who measures, and who publishes
+
+Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (SenMVKU)
+publishes Berlin&#39;s surface-water hydrological observations through Wasserportal
+Berlin (`https://wasserportal.berlin.de/`), with technical operation by
+Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen. No API key or account is
+required.
+
+Station identifiers (`station_id`) preserve Wasserportal Berlin&#39;s numeric
+`Messstellennummer` verbatim (for example `&#34;5827700&#34;` for *Sophienwerder* or `&#34;141&#34;`
+for *MS Mühlendammschleuse*). Coordinates are published in `EPSG:32633` (UTM Zone
+33N) and transformed to `EPSG:4326` in the packaged catalogue.
+
+The packaged catalogue holds 118 hosted surface-water gauges operated by three
+authorities (`Betreiber` in `rr.metadata(..., extra=True)`):
+
+- 65 Land Berlin surface-water level and discharge gauges (`ows` / `odf` / `owt`).
+- 12 Land Berlin water-quality monitoring stations (`owq`) providing water
+  temperature (`owt`) without stage or gauge-zero elevation.
+- 40 federal Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV) waterway
+  gauges (`wws` / `wdf`) hosted directly on Wasserportal Berlin.
+- 1 Land Mecklenburg-Vorpommern gauge (`5811000`, *Bolt OP* on the *Bolter Kanal*,
+  `wws` / `wdf`).
+
+Several portal categories are outside `de_berlin`&#39;s current scope:
+
+- 14 Brandenburg gauges listed with `GK4` links that redirect to Brandenburg&#39;s
+  external portal instead of serving files from `wasserportal.berlin.de`.
+- 56 periodic water-quality grab-sample stations (`opq`) and 39 bathing-water
+  sites (`bgqs`).
+- Groundwater, meteorology, and biological monitoring sections of Wasserportal
+  Berlin.
+
+`de_berlin` complements other German providers in RivRetrieve:
+
+- All 40 WSV gauges in `de_berlin` also appear in
+  [`de_pegelonline`](de_pegelonline.md) under separate UUID identifiers;
+  `de_pegelonline` covers a rolling ~31-day high-resolution telemetry buffer,
+  whereas `de_berlin` serves multi-decade daily and monthly records alongside a
+  ~5-year 15-minute archive.
+- Station `5827700` (*Sophienwerder*) also appears in [`de_niwis`](de_niwis.md) as
+  `DESM_DEBE5827700`. Series remain separate across providers.
+
+## What you can retrieve
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `stage` | `stage.tw.mean` | `P1D` | Mean | `m+NHN` | `m` |
+| `stage` | `stage.mw.mean` | `P1M` | Mean | `m+NHN` | `m` |
+| `stage` | `stage.ew` | `PT15M` | Mean | `m+NHN` | `m` |
+| `discharge` | `discharge.tw.mean` | `P1D` | Mean | `m³/s` | `m3/s` |
+| `discharge` | `discharge.mw.min` | `P1M` | Min | `m³/s` | `m3/s` |
+| `discharge` | `discharge.mw.mean` | `P1M` | Mean | `m³/s` | `m3/s` |
+| `discharge` | `discharge.mw.max` | `P1M` | Max | `m³/s` | `m3/s` |
+| `discharge` | `discharge.ew` | `PT15M` | Mean | `m³/s` | `m3/s` |
+| `temperature` | `owt.tw.min` | `P1D` | Min | `°C` | `degC` |
+| `temperature` | `owt.tw.mean` | `P1D` | Mean | `°C` | `degC` |
+| `temperature` | `owt.tw.max` | `P1D` | Max | `°C` | `degC` |
+| `temperature` | `owt.mw.min` | `P1M` | Min | `°C` | `degC` |
+| `temperature` | `owt.mw.mean` | `P1M` | Mean | `°C` | `degC` |
+| `temperature` | `owt.mw.max` | `P1M` | Max | `°C` | `degC` |
+| `temperature` | `owt.ew` | `PT15M` | Mean | `°C` | `degC` |
+
+Monthly minimum and maximum stage (`Monatsminimum` and `Monatsmaximum` in the CSV
+stage export) are intentionally excluded because Wasserportal Berlin rounds those
+columns to whole metres (`1 m` precision). Daily and monthly mean stage are
+retrieved from WaterML 2.0 XML (`smode=x`) at `0.01 m` precision, and 15-minute
+stage is retrieved from CSV (`smode=c`) at `0.01 m` precision.
+
+All 15-minute (`ew`) series carry `statistic=&#34;mean&#34;`, matching Berlin&#39;s CKAN
+dataset description (*arithmetisches Mittel der Messwerte über das Zeitintervall
+von 15 Minuten*) and WaterML 2.0 `ConstPrec` (*Average in preceding interval*)
+metadata.
+
+When multiple statistics from the same multi-column CSV are requested for one
+station (daily water temperature min/mean/max, monthly discharge min/mean/max, or
+monthly water temperature min/mean/max), RivRetrieve downloads the file once and
+splits each column into its corresponding series.
+
+## Annotations
+
+For minimum and maximum series that carry an occurrence-timestamp column in the
+upstream CSV (`Zeitpunkt Minimum` and `Zeitpunkt Maximum` on daily water
+temperature min/max, monthly discharge min/max, and monthly water temperature
+min/max), RivRetrieve preserves the verbatim source timestamp string in the
+declared observation annotation schema `de_berlin.observation`:
+
+- `occurrence_timestamp` (`String`, nullable): verbatim `DD.MM.YYYY HH:MM`
+  timestamp showing when the daily or monthly extreme occurred, or `None` when
+  blank or on mean and 15-minute series.
+
+Attach the column to observation frames with `result.to_polars(annotations=True)`
+or read the annotation table directly with
+`rr.annotations(result, schema=&#34;de_berlin.observation&#34;)`.
+
+## Units, vertical datum, and missing values
+
+- **Stage (`m+NHN` to `m`):** Wasserportal Berlin reports water levels as
+  water-surface elevation in metres above the German height reference `NHN`
+  (`vertical_reference=&#34;above_sea_level&#34;`, `vertical_datum=&#34;NHN&#34;`). All 106 stage
+  gauges also publish their numeric gauge-zero altitude (`Pegelnullpunkt (m +NHN)`,
+  not ground elevation) in `elevation_m` with `elevation_datum=&#34;NHN&#34;` (null on the
+  12 `owq` water-temperature-only stations). Catchment drainage area
+  (`drainage_area_km2`) is not published by Wasserportal Berlin and remains null
+  across all stations, and `Flusskilometer` carries no published unit suffix in
+  the source table.
+- **Discharge (`m³/s` to `m3/s`) and water temperature (`°C` to `degC`):** Numeric
+  values are preserved with factor `1.0`. Genuine negative discharge values on
+  regulated canals subject to reverse flow are preserved verbatim.
+- **Missing-value sentinels:** Wasserportal Berlin marks missing discharge and
+  water-temperature readings with `-777`. For stage, the portal adds each
+  station&#39;s `Pegelnullpunkt` to `-7.77 m`, producing a station-specific missing
+  sentinel equal to `round(elevation_m - 7.77, 2)` (for example `52.23 m+NHN` at
+  `5811000`, where `elevation_m` is `60.0`). RivRetrieve converts both `-777`
+  and `round(elevation_m - 7.77, 2)` to null (`None`) values while preserving
+  their timestamps in `result.data`.
+
+## Time, coverage, and API behavior
+
+Wasserportal Berlin publishes no explicit time-zone statement across its CSV and
+WaterML 2.0 XML exports: 15-minute CSV series run on an unbroken fixed-CET
+(UTC+01:00) grid with no daylight saving jump, while WaterML 2.0 XML stamps a
+literal `+00:00` offset onto wall-clock dates. RivRetrieve therefore sets
+`time_zone=&#34;unknown&#34;` on every row and rejects UTC conversion: calling
+`rr.to_utc(result)` raises `FatalContractError`. Naive `start` and `end` bounds
+passed to `rr.fetch(...)` are matched directly against the source&#39;s naive
+timestamps.
+
+Several upstream behaviors affect retrieval and interpretation:
+
+- **Historical reach:** Daily and monthly records span multiple decades at
+  long-running stations (for example back to `1960-11-01` for daily discharge at
+  `5827700`, *Sophienwerder*, and `1986-11-01` at `5803200`, *Tiefwerder*).
+  15-minute (`ew`) series cover a rolling archive of roughly five years.
+- **Long-span 15-minute requests and rolling retention:** When `sdatum` is sent
+  on a 15-minute (`ew`) query, Wasserportal Berlin silently truncates the
+  response at `sdatum + 1,825` days (`5 × 365` days), whereas omitting `sdatum`
+  returns the complete retained ~5-year rolling window through the latest
+  reading. RivRetrieve automatically omits `sdatum` for 15-minute spans of 1,800
+  days or longer to prevent silent truncation, and leaves pre-retention or
+  recent/future tail intervals unresolved so local caching never stores
+  rolling-window cutoffs or future dates as empty.
+- **Summer daylight saving duplicates:** On Land Berlin daily and monthly
+  (`tw` / `mw`) routes, the portal emits two rows with identical values per
+  calendar day or month during Central European Summer Time. RivRetrieve collapses
+  identical duplicate rows and fails with `source.unsupported_structure` if
+  conflicting values ever occur for the same date.
+- **Daily-only WSV `ew` discharge stations:** Some WSV gauges (such as `582720`,
+  *Berlin-Mühlendamm OP*) serve only one `00:00` timestamp per day under the
+  15-minute discharge route, whereas other WSV and Land Mecklenburg-Vorpommern
+  gauges (such as `580430`, *Ketzin*, and `5811000`, *Bolt OP*) provide genuine
+  15-minute intervals. When an `ew` response lacks 15-minute cadence, RivRetrieve
+  reports the series as unsupported with zero rows instead of mislabeling daily
+  values as 15-minute data; request `frequency=&#34;P1D&#34;` instead.
+- **Availability limits:** A station being listed in the catalogue does not
+  guarantee observations for every quantity, granularity, or requested period.
+  Inspect [issues](../usage.md#issues) and `rr.series(result)` before interpreting
+  an empty or partial result.
+
+Wasserportal Berlin does not publish a numeric rate limit. Inspect RivRetrieve&#39;s
+request policy offline with `rr.policy(&#34;de_berlin&#34;)`; see
+[Request policies](../request-policies.md).
+
+## Terms and citation
+
+Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt publishes
+Wasserportal Berlin under
+[Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0)
+(`dl-de/by-2-0`). In English, unofficially: any commercial and non-commercial use
+(including copying, distribution, modification, and integration into other data
+products) is permitted free of charge provided that source attribution is
+included, modifications are noted, and the licence link is supplied. The portal&#39;s
+Berlin Open Data CKAN record specifies the attribution template:
+
+&gt; Wasserportal Berlin / [Titel des Datensatzes/ Nummer der Messstelle]
+
+`rr.describe(&#34;de_berlin&#34;)` records `&#34;dl-de/by-2-0&#34;` in `license` and the CKAN
+attribution string verbatim in `citation`.
+
+Suggested citation composed by RivRetrieve (fill in the bracketed dataset title,
+station number, and access date):
+
+&gt; Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (SenMVKU).
+&gt; Wasserportal Berlin / [Titel des Datensatzes/ Nummer der Messstelle]
+&gt; (`https://wasserportal.berlin.de/`). Licensed under Datenlizenz Deutschland –
+&gt; Namensnennung – Version 2.0 (`https://www.govdata.de/dl-de/by-2-0`). Accessed
+&gt; [YYYY-MM-DD]. Changes by RivRetrieve: station coordinates transformed from
+&gt; EPSG:32633 to EPSG:4326, missing-value sentinels converted to nulls, and
+&gt; duplicate summer rows collapsed.
+
+## Sources
+
+Publisher pages checked on 2026-12-31:
+
+- [Wasserportal Berlin](https://wasserportal.berlin.de/start.php): portal overview, station inventories (`messwerte.php`), station metadata pages, and `station.php` CSV / WaterML 2.0 XML observation downloads.
+- [Wasserportal Berlin Impressum](https://wasserportal.berlin.de/impressum.php): publisher and technical-operator identification (SenMVKU / SenSBW).
+- [Berlin Open Data CKAN record](https://datenregister.berlin.de/api/3/action/package_show?id=wasserportal-berlin): official `dl-de/by-2-0` licence declaration, attribution text, and 15-minute mean description.
+- [Datenlizenz Deutschland – Namensnennung – Version 2.0](https://www.govdata.de/dl-de/by-2-0): licence text on GovData.
+
+The station count describes the packaged catalogue. The opening examples were
+checked live on 2027-01-01 and verified against retained Wasserportal Berlin
+responses. The
+[private verification archive](https://github.com/RivRetrieve/verification-evidence#readme)
+and the [provider port record](https://github.com/RivRetrieve/RivRetrieve/issues/338)
+retain source checks and scope notes.
+</textarea>
+
+<h1 id="germany-berlin-senmvku-wasserportal-berlin">Germany (Berlin): SenMVKU (Wasserportal Berlin)</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>de_berlin</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Germany (Berlin)</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (SenMVKU)</td>
+</tr>
+<tr>
+<td>Read from</td>
+<td>Wasserportal Berlin <code>station.php</code> CSV and WaterML 2.0 XML downloads (<code>wasserportal.berlin.de/station.php</code>)</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Discharge, stage, water temperature</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>118 hosted surface-water gauges (918 selectable series). Availability depends on station and quantity</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name, water-body name, gauge-zero elevation (<code>Pegelnullpunkt</code>, <code>m +NHN</code> on stage gauges), plus <code>Betreiber</code>, <code>Ausprägung</code>, <code>Flusskilometer</code>, and <code>Messstellenstatus</code> via <code>extra=True</code> (<code>rr.metadata_fields("de_berlin")</code>). See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>No published numeric rate limit (<code>robots.txt</code> returns HTTP 404). Inspect with <code>rr.policy("de_berlin")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
+<td>Licence stated by the publisher</td>
+<td><a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a> (<code>dl-de/by-2-0</code>)</td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://wasserportal.berlin.de/start.php">Wasserportal Berlin</a>, <a href="https://datenregister.berlin.de/api/3/action/package_show?id=wasserportal-berlin">Berlin Open Data CKAN record</a></td>
+</tr>
+</tbody>
+</table>
+<p>Retrieve five days of daily mean discharge at station <code>5827700</code>, Sophienwerder on
+the Spree:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;de_berlin&quot;</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;5827700&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2025-01-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2025-01-05&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">)</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>time,time_zone,value,unit
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2025-01-01T00:00:00.000000,unknown,27.6,m3/s
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2025-01-02T00:00:00.000000,unknown,28.4,m3/s
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2025-01-03T00:00:00.000000,unknown,27.7,m3/s
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>2025-01-04T00:00:00.000000,unknown,29.0,m3/s
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>2025-01-05T00:00:00.000000,unknown,29.2,m3/s
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>5
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>()
+</span></code></pre></div>
+<p>The request returned five daily mean discharge values in m³/s with no issues. The
+<code>time_zone</code> column is <code>"unknown"</code> because Wasserportal Berlin omits an explicit
+time-zone statement across its download formats. <code>cache="bypass"</code> queries the live
+portal instead of reading a local cache. This output was checked live on 2027-01-01;
+a successful example does not guarantee continuous coverage across all stations or
+dates. See <a href="../../usage/">Usage</a> for general selection and result handling.</p>
+<p>To inspect daily minimum water temperature with its exact intra-day occurrence
+timestamp (<code>de_berlin.observation</code>) and source station attributes at station <code>141</code>,
+MS Mühlendammschleuse on the Spree:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">temp_min</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;de_berlin&quot;</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;141&quot;</span><span class="p">,</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;temperature&quot;</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;min&quot;</span><span class="p">,</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">)</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="n">temp_result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">temp_min</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2025-01-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2025-01-03&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="n">annotated</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="__span-2-14"><a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a>    <span class="n">temp_result</span><span class="o">.</span><span class="n">to_polars</span><span class="p">(</span><span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-2-15"><a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a>    <span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">,</span> <span class="s2">&quot;occurrence_timestamp&quot;</span><span class="p">)</span>
+</span><span id="__span-2-16"><a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>    <span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">)</span>
+</span><span id="__span-2-17"><a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="p">)</span>
+</span><span id="__span-2-18"><a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="nb">print</span><span class="p">(</span><span class="n">annotated</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-2-19"><a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+</span><span id="__span-2-20"><a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="n">meta</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">metadata</span><span class="p">(</span><span class="n">temp_min</span><span class="p">,</span> <span class="n">extra</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+</span><span id="__span-2-21"><a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a>    <span class="s2">&quot;station_name&quot;</span><span class="p">,</span> <span class="s2">&quot;Betreiber&quot;</span><span class="p">,</span> <span class="s2">&quot;Flusskilometer&quot;</span><span class="p">,</span> <span class="s2">&quot;Messstellenstatus&quot;</span>
+</span><span id="__span-2-22"><a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a><span class="p">)</span>
+</span><span id="__span-2-23"><a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="nb">print</span><span class="p">(</span><span class="n">meta</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>time,value,unit,occurrence_timestamp
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>2025-01-01T00:00:00.000000,3.71,degC,01.01.2025 09:15
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>2025-01-02T00:00:00.000000,3.78,degC,02.01.2025 23:45
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>2025-01-03T00:00:00.000000,3.29,degC,03.01.2025 23:45
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>station_name,Betreiber,Flusskilometer,Messstellenstatus
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>MS Mühlendammschleuse,Land Berlin,17.71,Inaktiv
+</span></code></pre></div>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p>Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (SenMVKU)
+publishes Berlin's surface-water hydrological observations through Wasserportal
+Berlin (<code>https://wasserportal.berlin.de/</code>), with technical operation by
+Senatsverwaltung für Stadtentwicklung, Bauen und Wohnen. No API key or account is
+required.</p>
+<p>Station identifiers (<code>station_id</code>) preserve Wasserportal Berlin's numeric
+<code>Messstellennummer</code> verbatim (for example <code>"5827700"</code> for <em>Sophienwerder</em> or <code>"141"</code>
+for <em>MS Mühlendammschleuse</em>). Coordinates are published in <code>EPSG:32633</code> (UTM Zone
+33N) and transformed to <code>EPSG:4326</code> in the packaged catalogue.</p>
+<p>The packaged catalogue holds 118 hosted surface-water gauges operated by three
+authorities (<code>Betreiber</code> in <code>rr.metadata(..., extra=True)</code>):</p>
+<ul>
+<li>65 Land Berlin surface-water level and discharge gauges (<code>ows</code> / <code>odf</code> / <code>owt</code>).</li>
+<li>12 Land Berlin water-quality monitoring stations (<code>owq</code>) providing water
+  temperature (<code>owt</code>) without stage or gauge-zero elevation.</li>
+<li>40 federal Wasserstraßen- und Schifffahrtsverwaltung des Bundes (WSV) waterway
+  gauges (<code>wws</code> / <code>wdf</code>) hosted directly on Wasserportal Berlin.</li>
+<li>1 Land Mecklenburg-Vorpommern gauge (<code>5811000</code>, <em>Bolt OP</em> on the <em>Bolter Kanal</em>,
+  <code>wws</code> / <code>wdf</code>).</li>
+</ul>
+<p>Several portal categories are outside <code>de_berlin</code>'s current scope:</p>
+<ul>
+<li>14 Brandenburg gauges listed with <code>GK4</code> links that redirect to Brandenburg's
+  external portal instead of serving files from <code>wasserportal.berlin.de</code>.</li>
+<li>56 periodic water-quality grab-sample stations (<code>opq</code>) and 39 bathing-water
+  sites (<code>bgqs</code>).</li>
+<li>Groundwater, meteorology, and biological monitoring sections of Wasserportal
+  Berlin.</li>
+</ul>
+<p><code>de_berlin</code> complements other German providers in RivRetrieve:</p>
+<ul>
+<li>All 40 WSV gauges in <code>de_berlin</code> also appear in
+  <a href="../de_pegelonline/"><code>de_pegelonline</code></a> under separate UUID identifiers;
+  <code>de_pegelonline</code> covers a rolling ~31-day high-resolution telemetry buffer,
+  whereas <code>de_berlin</code> serves multi-decade daily and monthly records alongside a
+  ~5-year 15-minute archive.</li>
+<li>Station <code>5827700</code> (<em>Sophienwerder</em>) also appears in <a href="../de_niwis/"><code>de_niwis</code></a> as
+  <code>DESM_DEBE5827700</code>. Series remain separate across providers.</li>
+</ul>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>stage</code></td>
+<td><code>stage.tw.mean</code></td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td><code>m+NHN</code></td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>stage.mw.mean</code></td>
+<td><code>P1M</code></td>
+<td>Mean</td>
+<td><code>m+NHN</code></td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>stage.ew</code></td>
+<td><code>PT15M</code></td>
+<td>Mean</td>
+<td><code>m+NHN</code></td>
+<td><code>m</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge.tw.mean</code></td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td><code>m³/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge.mw.min</code></td>
+<td><code>P1M</code></td>
+<td>Min</td>
+<td><code>m³/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge.mw.mean</code></td>
+<td><code>P1M</code></td>
+<td>Mean</td>
+<td><code>m³/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge.mw.max</code></td>
+<td><code>P1M</code></td>
+<td>Max</td>
+<td><code>m³/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>discharge.ew</code></td>
+<td><code>PT15M</code></td>
+<td>Mean</td>
+<td><code>m³/s</code></td>
+<td><code>m3/s</code></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>owt.tw.min</code></td>
+<td><code>P1D</code></td>
+<td>Min</td>
+<td><code>°C</code></td>
+<td><code>degC</code></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>owt.tw.mean</code></td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td><code>°C</code></td>
+<td><code>degC</code></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>owt.tw.max</code></td>
+<td><code>P1D</code></td>
+<td>Max</td>
+<td><code>°C</code></td>
+<td><code>degC</code></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>owt.mw.min</code></td>
+<td><code>P1M</code></td>
+<td>Min</td>
+<td><code>°C</code></td>
+<td><code>degC</code></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>owt.mw.mean</code></td>
+<td><code>P1M</code></td>
+<td>Mean</td>
+<td><code>°C</code></td>
+<td><code>degC</code></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>owt.mw.max</code></td>
+<td><code>P1M</code></td>
+<td>Max</td>
+<td><code>°C</code></td>
+<td><code>degC</code></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>owt.ew</code></td>
+<td><code>PT15M</code></td>
+<td>Mean</td>
+<td><code>°C</code></td>
+<td><code>degC</code></td>
+</tr>
+</tbody>
+</table>
+<p>Monthly minimum and maximum stage (<code>Monatsminimum</code> and <code>Monatsmaximum</code> in the CSV
+stage export) are intentionally excluded because Wasserportal Berlin rounds those
+columns to whole metres (<code>1 m</code> precision). Daily and monthly mean stage are
+retrieved from WaterML 2.0 XML (<code>smode=x</code>) at <code>0.01 m</code> precision, and 15-minute
+stage is retrieved from CSV (<code>smode=c</code>) at <code>0.01 m</code> precision.</p>
+<p>All 15-minute (<code>ew</code>) series carry <code>statistic="mean"</code>, matching Berlin's CKAN
+dataset description (<em>arithmetisches Mittel der Messwerte über das Zeitintervall
+von 15 Minuten</em>) and WaterML 2.0 <code>ConstPrec</code> (<em>Average in preceding interval</em>)
+metadata.</p>
+<p>When multiple statistics from the same multi-column CSV are requested for one
+station (daily water temperature min/mean/max, monthly discharge min/mean/max, or
+monthly water temperature min/mean/max), RivRetrieve downloads the file once and
+splits each column into its corresponding series.</p>
+<h2 id="annotations">Annotations</h2>
+<p>For minimum and maximum series that carry an occurrence-timestamp column in the
+upstream CSV (<code>Zeitpunkt Minimum</code> and <code>Zeitpunkt Maximum</code> on daily water
+temperature min/max, monthly discharge min/max, and monthly water temperature
+min/max), RivRetrieve preserves the verbatim source timestamp string in the
+declared observation annotation schema <code>de_berlin.observation</code>:</p>
+<ul>
+<li><code>occurrence_timestamp</code> (<code>String</code>, nullable): verbatim <code>DD.MM.YYYY HH:MM</code>
+  timestamp showing when the daily or monthly extreme occurred, or <code>None</code> when
+  blank or on mean and 15-minute series.</li>
+</ul>
+<p>Attach the column to observation frames with <code>result.to_polars(annotations=True)</code>
+or read the annotation table directly with
+<code>rr.annotations(result, schema="de_berlin.observation")</code>.</p>
+<h2 id="units-vertical-datum-and-missing-values">Units, vertical datum, and missing values</h2>
+<ul>
+<li><strong>Stage (<code>m+NHN</code> to <code>m</code>):</strong> Wasserportal Berlin reports water levels as
+  water-surface elevation in metres above the German height reference <code>NHN</code>
+  (<code>vertical_reference="above_sea_level"</code>, <code>vertical_datum="NHN"</code>). All 106 stage
+  gauges also publish their numeric gauge-zero altitude (<code>Pegelnullpunkt (m +NHN)</code>,
+  not ground elevation) in <code>elevation_m</code> with <code>elevation_datum="NHN"</code> (null on the
+  12 <code>owq</code> water-temperature-only stations). Catchment drainage area
+  (<code>drainage_area_km2</code>) is not published by Wasserportal Berlin and remains null
+  across all stations, and <code>Flusskilometer</code> carries no published unit suffix in
+  the source table.</li>
+<li><strong>Discharge (<code>m³/s</code> to <code>m3/s</code>) and water temperature (<code>°C</code> to <code>degC</code>):</strong> Numeric
+  values are preserved with factor <code>1.0</code>. Genuine negative discharge values on
+  regulated canals subject to reverse flow are preserved verbatim.</li>
+<li><strong>Missing-value sentinels:</strong> Wasserportal Berlin marks missing discharge and
+  water-temperature readings with <code>-777</code>. For stage, the portal adds each
+  station's <code>Pegelnullpunkt</code> to <code>-7.77 m</code>, producing a station-specific missing
+  sentinel equal to <code>round(elevation_m - 7.77, 2)</code> (for example <code>52.23 m+NHN</code> at
+  <code>5811000</code>, where <code>elevation_m</code> is <code>60.0</code>). RivRetrieve converts both <code>-777</code>
+  and <code>round(elevation_m - 7.77, 2)</code> to null (<code>None</code>) values while preserving
+  their timestamps in <code>result.data</code>.</li>
+</ul>
+<h2 id="time-coverage-and-api-behavior">Time, coverage, and API behavior</h2>
+<p>Wasserportal Berlin publishes no explicit time-zone statement across its CSV and
+WaterML 2.0 XML exports: 15-minute CSV series run on an unbroken fixed-CET
+(UTC+01:00) grid with no daylight saving jump, while WaterML 2.0 XML stamps a
+literal <code>+00:00</code> offset onto wall-clock dates. RivRetrieve therefore sets
+<code>time_zone="unknown"</code> on every row and rejects UTC conversion: calling
+<code>rr.to_utc(result)</code> raises <code>FatalContractError</code>. Naive <code>start</code> and <code>end</code> bounds
+passed to <code>rr.fetch(...)</code> are matched directly against the source's naive
+timestamps.</p>
+<p>Several upstream behaviors affect retrieval and interpretation:</p>
+<ul>
+<li><strong>Historical reach:</strong> Daily and monthly records span multiple decades at
+  long-running stations (for example back to <code>1960-11-01</code> for daily discharge at
+  <code>5827700</code>, <em>Sophienwerder</em>, and <code>1986-11-01</code> at <code>5803200</code>, <em>Tiefwerder</em>).
+  15-minute (<code>ew</code>) series cover a rolling archive of roughly five years.</li>
+<li><strong>Long-span 15-minute requests and rolling retention:</strong> When <code>sdatum</code> is sent
+  on a 15-minute (<code>ew</code>) query, Wasserportal Berlin silently truncates the
+  response at <code>sdatum + 1,825</code> days (<code>5 × 365</code> days), whereas omitting <code>sdatum</code>
+  returns the complete retained ~5-year rolling window through the latest
+  reading. RivRetrieve automatically omits <code>sdatum</code> for 15-minute spans of 1,800
+  days or longer to prevent silent truncation, and leaves pre-retention or
+  recent/future tail intervals unresolved so local caching never stores
+  rolling-window cutoffs or future dates as empty.</li>
+<li><strong>Summer daylight saving duplicates:</strong> On Land Berlin daily and monthly
+  (<code>tw</code> / <code>mw</code>) routes, the portal emits two rows with identical values per
+  calendar day or month during Central European Summer Time. RivRetrieve collapses
+  identical duplicate rows and fails with <code>source.unsupported_structure</code> if
+  conflicting values ever occur for the same date.</li>
+<li><strong>Daily-only WSV <code>ew</code> discharge stations:</strong> Some WSV gauges (such as <code>582720</code>,
+  <em>Berlin-Mühlendamm OP</em>) serve only one <code>00:00</code> timestamp per day under the
+  15-minute discharge route, whereas other WSV and Land Mecklenburg-Vorpommern
+  gauges (such as <code>580430</code>, <em>Ketzin</em>, and <code>5811000</code>, <em>Bolt OP</em>) provide genuine
+  15-minute intervals. When an <code>ew</code> response lacks 15-minute cadence, RivRetrieve
+  reports the series as unsupported with zero rows instead of mislabeling daily
+  values as 15-minute data; request <code>frequency="P1D"</code> instead.</li>
+<li><strong>Availability limits:</strong> A station being listed in the catalogue does not
+  guarantee observations for every quantity, granularity, or requested period.
+  Inspect <a href="../../usage/#issues">issues</a> and <code>rr.series(result)</code> before interpreting
+  an empty or partial result.</li>
+</ul>
+<p>Wasserportal Berlin does not publish a numeric rate limit. Inspect RivRetrieve's
+request policy offline with <code>rr.policy("de_berlin")</code>; see
+<a href="../../request-policies/">Request policies</a>.</p>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt publishes
+Wasserportal Berlin under
+<a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a>
+(<code>dl-de/by-2-0</code>). In English, unofficially: any commercial and non-commercial use
+(including copying, distribution, modification, and integration into other data
+products) is permitted free of charge provided that source attribution is
+included, modifications are noted, and the licence link is supplied. The portal's
+Berlin Open Data CKAN record specifies the attribution template:</p>
+<blockquote>
+<p>Wasserportal Berlin / [Titel des Datensatzes/ Nummer der Messstelle]</p>
+</blockquote>
+<p><code>rr.describe("de_berlin")</code> records <code>"dl-de/by-2-0"</code> in <code>license</code> and the CKAN
+attribution string verbatim in <code>citation</code>.</p>
+<p>Suggested citation composed by RivRetrieve (fill in the bracketed dataset title,
+station number, and access date):</p>
+<blockquote>
+<p>Senatsverwaltung für Mobilität, Verkehr, Klimaschutz und Umwelt (SenMVKU).
+Wasserportal Berlin / [Titel des Datensatzes/ Nummer der Messstelle]
+(<code>https://wasserportal.berlin.de/</code>). Licensed under Datenlizenz Deutschland –
+Namensnennung – Version 2.0 (<code>https://www.govdata.de/dl-de/by-2-0</code>). Accessed
+[YYYY-MM-DD]. Changes by RivRetrieve: station coordinates transformed from
+EPSG:32633 to EPSG:4326, missing-value sentinels converted to nulls, and
+duplicate summer rows collapsed.</p>
+</blockquote>
+<h2 id="sources">Sources</h2>
+<p>Publisher pages checked on 2026-12-31:</p>
+<ul>
+<li><a href="https://wasserportal.berlin.de/start.php">Wasserportal Berlin</a>: portal overview, station inventories (<code>messwerte.php</code>), station metadata pages, and <code>station.php</code> CSV / WaterML 2.0 XML observation downloads.</li>
+<li><a href="https://wasserportal.berlin.de/impressum.php">Wasserportal Berlin Impressum</a>: publisher and technical-operator identification (SenMVKU / SenSBW).</li>
+<li><a href="https://datenregister.berlin.de/api/3/action/package_show?id=wasserportal-berlin">Berlin Open Data CKAN record</a>: official <code>dl-de/by-2-0</code> licence declaration, attribution text, and 15-minute mean description.</li>
+<li><a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland – Namensnennung – Version 2.0</a>: licence text on GovData.</li>
+</ul>
+<p>The station count describes the packaged catalogue. The opening examples were
+checked live on 2027-01-01 and verified against retained Wasserportal Berlin
+responses. The
+<a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>
+and the <a href="https://github.com/RivRetrieve/RivRetrieve/issues/338">provider port record</a>
+retain source checks and scope notes.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>

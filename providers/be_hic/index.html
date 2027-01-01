@@ -1,0 +1,3747 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Download discharge, stage, water temperature data from Belgium (Flanders): Waterinfo HIC in Python with RivRetrieve (be_hic; 259 catalogued gauges).">
+      
+      
+      
+        <link rel="canonical" href="https://rivretrieve.github.io/providers/be_hic/">
+      
+      
+        <link rel="prev" href="../at_ehyd/">
+      
+      
+        <link rel="next" href="../be_vmm/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+  
+    
+      
+        <title>Belgium (Flanders) (HIC) - RivRetrieve</title>
+      
+    
+  
+
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+  
+    
+    
+    
+      
+    
+    
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RivRetrieve">
+    <meta property="og:title" content="Belgium (Flanders) (HIC) - RivRetrieve">
+    
+      <meta property="og:description" content="Download discharge, stage, water temperature data from Belgium (Flanders): Waterinfo HIC in Python with RivRetrieve (be_hic; 259 catalogued gauges).">
+    
+    
+      <meta property="og:url" content="https://rivretrieve.github.io/providers/be_hic/">
+    
+    <meta property="og:image" content="https://rivretrieve.github.io/assets/social-card.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="RivRetrieve world coverage map of supported river gauging providers">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Belgium (Flanders) (HIC) - RivRetrieve">
+    
+      <meta name="twitter:description" content="Download discharge, stage, water temperature data from Belgium (Flanders): Waterinfo HIC in Python with RivRetrieve (be_hic; 259 catalogued gauges).">
+    
+    <meta name="twitter:image" content="https://rivretrieve.github.io/assets/social-card.png">
+    
+      
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "RivRetrieve", "item": "https://rivretrieve.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Providers", "item": "https://rivretrieve.github.io/providers/"}, {"@type": "ListItem", "position": 3, "name": "Belgium (Flanders) (HIC)", "item": "https://rivretrieve.github.io/providers/be_hic/"}]}</script>
+      
+    
+  
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#belgium-flanders-waterinfo-hic" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="RivRetrieve" class="md-header__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            RivRetrieve
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Belgium (Flanders) (HIC)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="deep-orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../usage/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Usage
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../reference/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  API Reference
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../station-metadata/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Metadata
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../request-policies/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Request Policies
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../map/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Station Map
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Providers
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../examples/camels-us/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Worked Example
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../development-conventions/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Development
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="RivRetrieve" class="md-nav__button md-logo" aria-label="RivRetrieve" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    RivRetrieve
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/RivRetrieve/RivRetrieve" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    RivRetrieve/RivRetrieve
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Usage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../station-metadata/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Metadata
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../request-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request Policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Station Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Providers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_ina/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (INA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ar_snih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Argentina (SNIH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../au_bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Australia (BoM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../at_ehyd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Austria (eHYD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders) (HIC)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders) (HIC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-references-coordinates-and-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage references, coordinates, and metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-depth-and-query-windowing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record depth and query windowing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-missing-values-and-data-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, missing values, and data status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_vmm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Flanders, VMM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../be_wal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Belgium (Wallonia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ba_fhmzbih/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bosnia and Herzegovina (AVP Sava)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bg_nimh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bulgaria (NIMH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../br_ana/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Brazil (ANA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ca_eccc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Canada (ECCC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cl_dga/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chile (DGA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../co_ideam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Colombia (IDEAM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cz_chmi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Czechia (CHMI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dk_vanda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Denmark (VandA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ee_est/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Estonia (Keskkonnaagentuur)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fi_syke/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Finland (Syke)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hubeau/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (Hub'Eau)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fr_hydroportail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    France (HydroPortail)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_bw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Baden-Württemberg, LUBW UDO 4.0)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_bayern/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Bavaria, LfU GKD Bayern)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_berlin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Berlin, Wasserportal Berlin)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_niwis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (BfG / LAWA NIWIS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_nrw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (North Rhine-Westphalia, LANUK NRW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_pegelonline/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (PEGELONLINE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_rlp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Rhineland-Palatinate, LfU RLP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../de_sh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Germany (Schleswig-Holstein, LfU SH)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../is_imo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Iceland (IMO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ie_opw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ireland (OPW)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../il_iwa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Israel (Water Authority)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_arpae/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Emilia-Romagna, ARPAE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_bolzano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (South Tyrol, Bolzano)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_lombardia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Lombardy, ARPA Lombardia)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_piemonte/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Piedmont, ARPA Piemonte)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_sir/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Tuscany, SIR)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../it_umbria/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Italy (Umbria, Servizio Idrografico)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lv_lvgmc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Latvia (LVĢMC)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lt_lhmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lithuania (LHMT)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nl_rws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netherlands (Rijkswaterstaat)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../no_nve/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Norway (NVE)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pe_senamhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Peru (SENAMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pl_imgw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Poland (IMGW-PIB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../si_arso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slovenia (ARSO)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../za_iucma/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    South Africa (Inkomati-Usuthu, IUCMA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_aca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (Catalonia, ACA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../es_cedex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Spain (MITECO & CEDEX)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../se_smhi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sweden (SMHI)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ch_foen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switzerland (FOEN)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../th_thaiwater/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thailand (ThaiWater)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_ea/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (England, Environment Agency)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../uk_nrfa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United Kingdom (NRFA)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../us_usgs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    United States (USGS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/camels-us/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Worked Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Development
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development-conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup and Commands
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing Useful Tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/observation-store-layout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Observation Stores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-absence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Absence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../catalogue-provenance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Catalogue Provenance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../maintenance/evidence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification Evidence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#who-measures-and-who-publishes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Who measures, and who publishes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-you-can-retrieve" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What you can retrieve
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-references-coordinates-and-metadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage references, coordinates, and metadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#record-depth-and-query-windowing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Record depth and query windowing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-missing-values-and-data-status" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Time, missing values, and data status
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#terms-and-citation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms and citation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+<button type="button" class="md-content__button md-icon" id="copy-page-btn" title="Copy page text for LLM" aria-label="Copy page text">
+  <svg id="copy-icon-idle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z"/></svg>
+  <svg id="copy-icon-success" style="display: none; fill: #10b981;" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z"/></svg>
+</button>
+
+<textarea id="__raw_page_markdown__" style="display:none;" aria-hidden="true"># Belgium (Flanders): Waterinfo HIC
+
+[Documentation index](../index.md) · [Usage](../usage.md)
+
+| | |
+|---|---|
+| Provider | `be_hic` |
+| Country | Belgium (Flanders, plus one cross-border Meuse gauge in the Netherlands) |
+| Published by | Flanders Hydraulics Research, Hydrological Information Centre (HIC), Department of Mobility and Public Works (MOW) |
+| Read from | Official HIC KiWIS REST service (`hicws.vlaanderen.be/KiWIS/KiWIS`, `datasource=4`) |
+| Quantities | Discharge, stage, water temperature |
+| Stations in the catalogue | 259 surface-water gauges (258 in Belgium, 1 cross-border gauge in the Netherlands). Availability depends on station, series, and period |
+| Station metadata | Station name, water-body name, and non-PII KiWIS station, basin, datum, and tidal-reference discovery attributes (`extra=True`). See [Fields by provider](../station-metadata.md#fields-by-provider) |
+| Credentials | None (anonymous TYPE 1 public access; HIC also offers authenticated TYPE 2/3 OAuth2 accounts outside RivRetrieve&#39;s current scope) |
+| Request policy | HIC Webservices Manual section 2.2 instructs sequential calls with a pause between requests; section 2.3 caps each response at 250,000 values. Inspect with `rr.policy(&#34;be_hic&#34;)`; see [Policies by provider](../request-policies.md#policies-by-provider) |
+| Terms | HIC reserves all intellectual property rights; data are intended for information and non-commercial purposes; source attribution required (`Flanders Hydraulics Research. Measurements and forecasts from the database of the Hydrological Information Centre [DATA]. [date of retrieval: dd/mm/jjjj].`) |
+| Agency documentation | [HIC Webservices portal](https://hicws.vlaanderen.be/), [Manual for the use of webservices HIC (PDF)](https://hicws.vlaanderen.be/Manual_for_the_use_of_webservices_HIC.pdf), [Waterinfo.be](https://www.waterinfo.be/) |
+
+Retrieve three days of daily mean discharge at station `dem02a-1066`,
+`Aarschot Afwaarts/Demer`:
+
+```python
+import rivretrieve as rr
+
+selection = rr.find(
+    provider=&#34;be_hic&#34;,
+    station=&#34;dem02a-1066&#34;,
+    quantity=&#34;discharge&#34;,
+    frequency=&#34;P1D&#34;,
+    statistic=&#34;mean&#34;,
+)
+
+result = rr.fetch(selection, start=&#34;2024-07-01&#34;, end=&#34;2024-07-03T23:59:59&#34;, cache=&#34;bypass&#34;)
+
+preview = result.data.select(&#34;time&#34;, &#34;time_zone&#34;, &#34;value&#34;, &#34;unit&#34;).head(3)
+print(preview.write_csv(), end=&#34;&#34;)
+
+print(result.data.height)
+print([(issue.severity, issue.code) for issue in result.issues])
+```
+
+Output:
+
+```text
+time,time_zone,value,unit
+2024-07-01T00:00:00.000000,+01:00,23.97,m3/s
+2024-07-02T00:00:00.000000,+01:00,15.89,m3/s
+2024-07-03T00:00:00.000000,+01:00,15.58,m3/s
+3
+[(&#39;info&#39;, &#39;provenance.license_not_established&#39;)]
+```
+
+The request returned three daily means in m³/s from HIC&#39;s `DagGem` series.
+`time_zone` stays `+01:00` even in July because HIC KiWIS stores every river
+series on fixed Central European Time (`UTC+01:00`, `station_utcoffset=&#34;-60&#34;`)
+throughout the year; see
+[Time, missing values, and data status](#time-missing-values-and-data-status).
+
+The informational issue `provenance.license_not_established` means the packaged
+provider catalogue leaves the software licence unset (`None`) because HIC
+reserves intellectual property rights and states data are intended for
+information and non-commercial purposes. It does not indicate a retrieval
+failure or mean attribution is optional; see
+[Terms and citation](#terms-and-citation).
+
+`cache=&#34;bypass&#34;`, the default for live `rr.fetch` calls, queries HIC KiWIS
+directly without reading or writing a local cache. Passing `cache=&#34;reuse&#34;`
+stores retrieved observations locally so repeated requests for covered periods
+run offline. Passing `cache=&#34;refresh&#34;` re-downloads cached intervals to pick up
+upstream quality-control updates. This output was checked live on 2026-12-30.
+Published values and quality codes can change during quality review. See
+[Usage](../usage.md) for selection options and result handling.
+
+## Who measures, and who publishes
+
+The Hydrological Information Centre (HIC) of Flanders Hydraulics Research
+(*Waterbouwkundig Laboratorium*, Department of Mobility and Public Works)
+operates the hydrological monitoring network on Flanders&#39; navigable waterways
+and inland tidal rivers (including the Zeeschelde, Rupel, Dijle, Nete, Durme,
+Demer, Dender, Leie, Bovenschelde, and Maas/Meuse). Unnavigable Flemish
+watercourses are managed separately by the Flanders Environment Agency (VMM,
+tracked independently from `be_hic`), and Walloon waterways are covered by
+[`be_wal`](be_wal.md).
+
+HIC publishes public observations through its KISTERS KiWIS `queryServices`
+endpoint (`datasource=4`) listed in Table 2 of the
+[HIC Webservices Manual](https://hicws.vlaanderen.be/Manual_for_the_use_of_webservices_HIC.pdf).
+The packaged `be_hic` catalogue includes `259` geolocated surface-water gauges
+(`258` in Belgium plus cross-border Dutch Rijkswaterstaat Meuse gauge
+`SINT-WL1-1060`, *Sint-Pieter Noord rkm 10.8/Maas*).
+
+No API key or account is required. RivRetrieve uses anonymous TYPE 1 public
+access and searches the packaged station and series catalogue offline, while
+`rr.fetch` requests observations over HTTPS under the shared request policy
+(`rr.policy(&#34;be_hic&#34;)`; see [Request policies](../request-policies.md)). HIC
+Manual section 2.2 instructs users to send requests sequentially with a pause
+between calls and warns that parallel scripts overload the service. HIC also
+documents authenticated TYPE 2
+and TYPE 3 OAuth2 client-credentials access (`https://hicwsauth.vlaanderen.be/auth`)
+for partner organizations; RivRetrieve currently implements anonymous TYPE 1
+access only.
+
+Out-of-scope Table 2 groups (water quality parameters such as chlorophyll,
+conductivity, salinity, pH, turbidity, and dissolved oxygen; suspended sediment
+and flow velocity/direction; precipitation; astronomical tidal predictions; and
+ensemble forecasts) and non-Table-2 internal groups are excluded from `be_hic`.
+
+## What you can retrieve
+
+HIC KiWIS publishes `11` hydrological series types across discharge (`Q`,
+`Q_uitHstuwen`), non-tidal navigable waterway stage (`H`), inland tidal river
+stage (`W`), and water temperature (`WT`), totaling `893` active station-series
+pairs across the `259` stations:
+
+| Quantity filter | Source field / `variant` | Frequency | Statistic | Source unit | Returned unit |
+|---|---|---|---|---|---|
+| `discharge` | `Q / DagGem` | `P1D` | Mean | m³/s | m³/s |
+| `discharge` | `Q / 60Gem` | `PT1H` | Mean | m³/s | m³/s |
+| `discharge` | `Q / Pv` | Unknown | Unknown | m³/s | m³/s |
+| `stage` | `H / DagGem` | `P1D` | Mean | m | m |
+| `stage` | `H / 60Gem` | `PT1H` | Mean | m | m |
+| `stage` | `H / Pv` | Unknown | Unknown | m | m |
+| `stage` | `W / Pv.10` | `PT10M` | Unknown | m | m |
+| `stage` | `W / Pv.HWLW` | Unknown | Unknown | m | m |
+| `stage` | `W / Pv.HW` | Unknown | Maximum | m | m |
+| `stage` | `W / Pv.LW` | Unknown | Minimum | m | m |
+| `temperature` | `WT / Pv` | Unknown | Unknown | °C | °C |
+
+All source values are already in canonical SI units (`m³/s`, `m`, and `°C`), so
+RivRetrieve applies no numerical scaling. In `rr.series(...)`, `published_id`
+and `variant` hold the numeric KiWIS time-series identifier (`ts_id`, such as
+`&#34;62312010&#34;` for daily mean discharge at `dem02a-1066`).
+
+Key series groups included in the `893` active station-series pairs:
+
+- **Discharge (`60` daily, `49` hourly, `50` high-resolution):** Daily mean
+  discharge combines HIC Table 2 group `156169` (`50` stations) with group
+  `260592` (`DL_Discharge_calc`, `10` additional composite/calculated key
+  locations such as `maa-9999`, deduplicated on `zes29f-1066` `ts_id=83735010`).
+  High-resolution discharge (`156170`) includes `49` `Q` gauges plus
+  weir-derived `Q_uitHstuwen` at `OW023-STRUC-1073` (*Evergem Structuur
+  DVW/Ringvaart*).
+- **Non-tidal stage (`192` stations):** Every non-tidal `H` station publishes
+  all three cadences (`DagGem`, `60Gem`, and high-resolution `Pv`).
+- **Inland tidal river stage (`35` stations):** All `35` `W` gauges are inland
+  tidal river stations (Zeeschelde, Rupel, Dijle, Durme, Grote/Kleine Nete,
+  Nete, and Zenne; zero coastal buoys, disjoint from the `192` `H` stations).
+  `34` stations publish 10-minute `Pv.10`, and all `35` (including historical
+  `HIS_zes19a-1066`) publish tidal extremes `Pv.HWLW` (alternating high and low
+  waters), `Pv.HW` (high-water maxima), and `Pv.LW` (low-water minima).
+- **Water temperature (`19` stations):** High-resolution `Pv` from Table 2
+  group `156200` (`*-SF-*` sensors, including paired surface `-B-` and bottom
+  `-O-` probes such as `zes07g-SF-B-1066` and `zes07g-SF-O-1066`).
+
+Inspect available series and station metadata offline before narrowing a
+selection:
+
+```python
+import polars as pl
+
+all_discharge = rr.find(provider=&#34;be_hic&#34;, station=&#34;dem02a-1066&#34;, quantity=&#34;discharge&#34;)
+candidates = rr.series(all_discharge)
+metadata = rr.metadata(all_discharge)
+
+hourly_mean_id = candidates.filter(
+    (pl.col(&#34;frequency&#34;) == &#34;PT1H&#34;) &amp; (pl.col(&#34;statistic&#34;) == &#34;mean&#34;)
+)[&#34;series_id&#34;].item()
+hourly_mean = rr.pick(all_discharge, series_id=hourly_mean_id)
+```
+
+## Stage references, coordinates, and metadata
+
+Every water-level series in `be_hic` (both non-tidal `H` and inland tidal `W`,
+including cross-border Meuse gauge `SINT-WL1-1060`) is referenced directly to
+**`0 m TAW`** (*Tweede Algemene Waterpassing*, Belgium&#39;s national vertical
+datum), so RivRetrieve sets `vertical_reference=&#34;above_sea_level&#34;` and
+`vertical_datum=&#34;TAW&#34;` on all seven stage series types. KiWIS returns the TAW
+elevation directly in `Value` even on stations with non-zero staff-gauge
+references (`station_gauge_datum`), such as `maa08a-1066` (`38.0 m TAW`) and
+`dem02a-1066` (`8.5 m TAW`).
+
+Station metadata (`rr.metadata(selection)`) exposes core fields from KiWIS
+`getStationList`:
+
+- `station_name` from `station_name` (`259/259`)
+- `water_body_name` from `river_name` (`252/259`; `null` on `6` `*-SF-*`
+  stations where `river_name` is blank and on `leibos-9999` where it is `&#34;---&#34;`;
+  `Portal_Rivier` is available in `extra=True` on `257/259` stations)
+- `drainage_area_km2` is `null` across all `259` stations because HIC&#39;s
+  `CATCHMENT_SIZE` attribute is a placeholder (`&#34;1,00 km²&#34;` on `252/259`
+  stations and blank on `7/259`) and is withheld
+- `elevation_m` and `elevation_datum` are `null` because KiWIS does not publish
+  station ground elevation on `datasource=4`
+
+Passing `extra=True` appends `17` additional non-PII KiWIS station discovery
+columns (including basin, owner, migration IDs, gauge datum, and tidal
+reference attributes). Inspect all declared columns and descriptions offline
+with `rr.metadata_fields(&#34;be_hic&#34;)` or see
+[Fields by provider](../station-metadata.md#fields-by-provider).
+
+Coordinates (`latitude` and `longitude`) come verbatim from KiWIS WGS 84 columns
+(`crs=&#34;EPSG:4326&#34;`), verified within `1e-6` degrees of both Belgian Lambert 2008
+(`EPSG:3812`) and Lambert 72 (`EPSG:31370`) on all `259` gauges.
+
+## Record depth and query windowing
+
+Long-running HIC gauges reach back over a century: tidal high/low extremes
+(`Pv.HWLW`) from `1888-01-01` at `zes21a-1066` (*Antwerpen tij/Zeeschelde*),
+calculated daily discharge from `1911-10-01` at `maa-9999` (*Maaseik
+calc/Maas*), physical daily discharge from `1968-12-31` at `dem02a-1066`
+(*Aarschot Afwaarts/Demer*), daily stage from `1985-01-01` at `dem02a-1066`, and
+water temperature from `2001-01-01` at `zes19a-SF-B-1066`.
+
+HIC KiWIS caps single responses at `250,000` values (returning HTTP `500
+DatasourceError` above that limit) and can time out with nginx HTTP `502` on
+large high-resolution spans. RivRetrieve automatically splits high-resolution
+`Pv`/`Pv.10` and hourly `60Gem` requests across bounded spans, while retrieving
+daily `DagGem` and tidal `Pv.HWLW`/`Pv.HW`/`Pv.LW` series in single spans. Use
+`cache=&#34;reuse&#34;` when fetching multi-year high-resolution records so repeated
+runs read locally.
+
+## Time, missing values, and data status
+
+HIC KiWIS series run on fixed Central European Time (`+01:00`), with a
+distinction in interval anchoring between daily and hourly aggregates:
+
+- **Fixed CET `+01:00` timestamps:** Although HIC KiWIS defaults to
+  `Europe/Berlin` with summer/winter DST shifts (repeating `02:00` in autumn),
+  RivRetrieve queries KiWIS with `timezone=UTC` for monotonic timestamps and
+  expresses all `11` series types cleanly on fixed `+01:00`
+  (`time_zone=&#34;+01:00&#34;`), so daily boundaries always land at `00:00:00+01:00`
+  (`23:00:00Z` the preceding UTC day). `rr.to_utc(result)` shifts timestamps
+  back one hour cleanly.
+- **Mixed interval anchoring (`DagGem` vs `60Gem`):** Verified empirically
+  against raw high-resolution `Pv` across multiple discharge and stage gauges:
+  - Daily `DagGem` (`P1D`) is **interval-start** on fixed CET `+01:00`
+    (`temporal_support=&#34;interval&#34;`, `timestamp_anchor=&#34;start&#34;`,
+    `day_definition=&#34;+01:00&#34;`, `label_time=&#34;00:00&#34;`): a timestamp at
+    `2024-07-01T00:00:00+01:00` summarizes the `24` hours of `2024-07-01` CET
+    and matches bare calendar dates (`&#34;2024-07-01&#34;` to `&#34;2024-07-03&#34;`).
+  - Hourly `60Gem` (`PT1H`) is **interval-end** (`temporal_support=&#34;interval&#34;`,
+    `timestamp_anchor=&#34;end&#34;`): a timestamp at `HH:00+01:00` summarizes the
+    preceding hour `(HH-1:00, HH:00]`.
+  - High-resolution `Pv`, `Pv.10`, and tidal extremes (`Pv.HWLW`, `Pv.HW`,
+    `Pv.LW`) leave `temporal_support` and `timestamp_anchor` unknown (`None`).
+- **Missing slots:** Inside a recorded window (for example historical 1888
+  `Pv.HWLW` records), HIC can emit explicit missing-value slots (`Value=null`
+  with `Quality Code=-1`, `Quality Code Name=null`, and
+  `Quality Code Description=null`); RivRetrieve preserves those rows with
+  `value=null` rather than dropping them.
+
+HIC publishes `38` official `datasource=4` KiWIS quality codes (`6` to `254`,
+spanning external, manual/NEMO/calculated validation including rating-curve
+limit flags `43 Mcal_E_BLV`, `72 Mcal_S_BLE`, and `172 Acal_S_BLE`, automatic
+validation, incoming unknown `221..223`, and aggregation threshold `254`, plus
+`-1` on missing slots). RivRetrieve preserves all three raw quality columns
+verbatim without filtering or ranking under observation schema `be_hic.quality`,
+and preserves HIC&#39;s sequential half-tide index (`Tide Number`) on `Pv.HWLW`,
+`Pv.HW`, and `Pv.LW` under observation schema `be_hic.tide`:
+
+```python
+tide_sel = rr.find(provider=&#34;be_hic&#34;, station=&#34;zes21a-1066&#34;, quantity=&#34;stage&#34;)
+tide_candidates = rr.series(tide_sel)
+hwlw_id = tide_candidates.filter(
+    pl.col(&#34;frequency&#34;).is_null() &amp; pl.col(&#34;statistic&#34;).is_null()
+)[&#34;series_id&#34;].item()
+tide_res = rr.fetch(
+    rr.pick(tide_sel, series_id=hwlw_id),
+    start=&#34;2024-07-01&#34;,
+    end=&#34;2024-07-03T23:59:59&#34;,
+    cache=&#34;bypass&#34;,
+)
+
+print(rr.annotations(tide_res).select(&#34;schema&#34;, &#34;name&#34;, &#34;dtype&#34;).rows())
+annotated = tide_res.to_polars(annotations=True)
+print(
+    annotated.select(
+        &#34;time&#34;, &#34;value&#34;, &#34;quality_code&#34;, &#34;quality_code_name&#34;, &#34;tide_number&#34;
+    )
+    .head(3)
+    .rows()
+)
+```
+
+Output:
+
+```text
+[(&#39;be_hic.quality&#39;, &#39;quality_code&#39;, &#39;Int64&#39;), (&#39;be_hic.quality&#39;, &#39;quality_code_name&#39;, &#39;String&#39;), (&#39;be_hic.quality&#39;, &#39;quality_code_description&#39;, &#39;String&#39;), (&#39;be_hic.tide&#39;, &#39;tide_number&#39;, &#39;Int64&#39;)]
+[(datetime.datetime(2024, 7, 1, 5, 39), -0.06, 11, &#39;M_G_1&#39;, 20240706), (datetime.datetime(2024, 7, 1, 11, 33), 5.22, 11, &#39;M_G_1&#39;, 20240707), (datetime.datetime(2024, 7, 1, 18, 2), 0.29, 11, &#39;M_G_1&#39;, 20240708)]
+```
+
+Both annotation outputs were checked live on 2026-12-30.
+
+## Terms and citation
+
+The [HIC Webservices portal](https://hicws.vlaanderen.be/) states:
+
+&gt; The data from the database of the Hydrological Information Centre (HIC) are intended for information and non-commercial purposes.
+
+HIC reserves all intellectual property rights on the database and its contents,
+and prohibits third-party redistribution or commercial use without permission.
+RivRetrieve reads HIC KiWIS directly on demand during `rr.fetch` and does not
+redistribute observation archives; its MIT licence applies to RivRetrieve code
+only, while packaged station metadata remains subject to HIC&#39;s notice in
+`rr.describe(&#34;be_hic&#34;)`.
+
+Source attribution is required whenever HIC data are cited or published:
+
+&gt; Flanders Hydraulics Research. Measurements and forecasts from the database of the Hydrological Information Centre [DATA]. [date of retrieval: dd/mm/jjjj].
+
+In code, `result.provenance.citation` and `rr.describe(&#34;be_hic&#34;)[&#34;citation&#34;]`
+carry this exact citation string, while `result.provenance.license` stays `None`
+(omitted from the Croissant descriptor returned by `rr.describe(&#34;be_hic&#34;)` and
+triggering the informational `provenance.license_not_established` issue). For
+scientific reproducibility, record the HIC station code (`station_id`), KiWIS
+`ts_id` (`published_id`), requested period, and access date.
+
+## Sources
+
+Publisher portals, manuals, and KiWIS API descriptors checked in December 2026:
+
+- [HIC Webservices portal (`hicws.vlaanderen.be`)](https://hicws.vlaanderen.be/):
+  non-commercial terms, intellectual property reservation, mandatory citation
+  format, and `0 m TAW` vertical reference notice.
+- [Manual for the use of webservices HIC (PDF)](https://hicws.vlaanderen.be/Manual_for_the_use_of_webservices_HIC.pdf):
+  Table 2 public time-series groups (`156162..156171`, `156200`, `260592`,
+  `510205`, `510207`), section 2.2 sequential request pacing guidance, section
+  2.3 `250,000`-value limit, and TYPE 1 vs TYPE 2/3 OAuth2 access policy.
+- [HIC KiWIS `queryServices` (`datasource=4`)](https://hicws.vlaanderen.be/KiWIS/KiWIS?service=kisters&amp;type=queryServices&amp;datasource=4):
+  `getStationList`, `getTimeseriesList`, `getTimeseriesValues`, and
+  `getQualityCodes` (`38` official quality codes `6..254`).
+
+The station count (`259`) and active series count (`893`) describe the packaged
+catalogue snapshot (2026-12-30). Live example outputs were checked on
+2026-12-30. A successful example retrieval does not establish continuous
+coverage across other dates, stations, or series. The
+[private verification archive](https://github.com/RivRetrieve/verification-evidence#readme)
+retains the captured inputs, external GRDC-Caravan benchmark comparison, and
+verification commands.
+</textarea>
+
+<h1 id="belgium-flanders-waterinfo-hic">Belgium (Flanders): Waterinfo HIC</h1>
+<p><a href="../../">Documentation index</a> · <a href="../../usage/">Usage</a></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Provider</td>
+<td><code>be_hic</code></td>
+</tr>
+<tr>
+<td>Country</td>
+<td>Belgium (Flanders, plus one cross-border Meuse gauge in the Netherlands)</td>
+</tr>
+<tr>
+<td>Published by</td>
+<td>Flanders Hydraulics Research, Hydrological Information Centre (HIC), Department of Mobility and Public Works (MOW)</td>
+</tr>
+<tr>
+<td>Read from</td>
+<td>Official HIC KiWIS REST service (<code>hicws.vlaanderen.be/KiWIS/KiWIS</code>, <code>datasource=4</code>)</td>
+</tr>
+<tr>
+<td>Quantities</td>
+<td>Discharge, stage, water temperature</td>
+</tr>
+<tr>
+<td>Stations in the catalogue</td>
+<td>259 surface-water gauges (258 in Belgium, 1 cross-border gauge in the Netherlands). Availability depends on station, series, and period</td>
+</tr>
+<tr>
+<td>Station metadata</td>
+<td>Station name, water-body name, and non-PII KiWIS station, basin, datum, and tidal-reference discovery attributes (<code>extra=True</code>). See <a href="../../station-metadata/#fields-by-provider">Fields by provider</a></td>
+</tr>
+<tr>
+<td>Credentials</td>
+<td>None (anonymous TYPE 1 public access; HIC also offers authenticated TYPE 2/3 OAuth2 accounts outside RivRetrieve's current scope)</td>
+</tr>
+<tr>
+<td>Request policy</td>
+<td>HIC Webservices Manual section 2.2 instructs sequential calls with a pause between requests; section 2.3 caps each response at 250,000 values. Inspect with <code>rr.policy("be_hic")</code>; see <a href="../../request-policies/#policies-by-provider">Policies by provider</a></td>
+</tr>
+<tr>
+<td>Terms</td>
+<td>HIC reserves all intellectual property rights; data are intended for information and non-commercial purposes; source attribution required (<code>Flanders Hydraulics Research. Measurements and forecasts from the database of the Hydrological Information Centre [DATA]. [date of retrieval: dd/mm/jjjj].</code>)</td>
+</tr>
+<tr>
+<td>Agency documentation</td>
+<td><a href="https://hicws.vlaanderen.be/">HIC Webservices portal</a>, <a href="https://hicws.vlaanderen.be/Manual_for_the_use_of_webservices_HIC.pdf">Manual for the use of webservices HIC (PDF)</a>, <a href="https://www.waterinfo.be/">Waterinfo.be</a></td>
+</tr>
+</tbody>
+</table>
+<p>Retrieve three days of daily mean discharge at station <code>dem02a-1066</code>,
+<code>Aarschot Afwaarts/Demer</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">rivretrieve</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">rr</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="n">selection</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">provider</span><span class="o">=</span><span class="s2">&quot;be_hic&quot;</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">station</span><span class="o">=</span><span class="s2">&quot;dem02a-1066&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="n">frequency</span><span class="o">=</span><span class="s2">&quot;P1D&quot;</span><span class="p">,</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>    <span class="n">statistic</span><span class="o">=</span><span class="s2">&quot;mean&quot;</span><span class="p">,</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">)</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="n">result</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="n">selection</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2024-07-01&quot;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2024-07-03T23:59:59&quot;</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">)</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="n">preview</span> <span class="o">=</span> <span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;time_zone&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;unit&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="o">.</span><span class="n">write_csv</span><span class="p">(),</span> <span class="n">end</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nb">print</span><span class="p">([(</span><span class="n">issue</span><span class="o">.</span><span class="n">severity</span><span class="p">,</span> <span class="n">issue</span><span class="o">.</span><span class="n">code</span><span class="p">)</span> <span class="k">for</span> <span class="n">issue</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">issues</span><span class="p">])</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>time,time_zone,value,unit
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2024-07-01T00:00:00.000000,+01:00,23.97,m3/s
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>2024-07-02T00:00:00.000000,+01:00,15.89,m3/s
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>2024-07-03T00:00:00.000000,+01:00,15.58,m3/s
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>3
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>[(&#39;info&#39;, &#39;provenance.license_not_established&#39;)]
+</span></code></pre></div>
+<p>The request returned three daily means in m³/s from HIC's <code>DagGem</code> series.
+<code>time_zone</code> stays <code>+01:00</code> even in July because HIC KiWIS stores every river
+series on fixed Central European Time (<code>UTC+01:00</code>, <code>station_utcoffset="-60"</code>)
+throughout the year; see
+<a href="#time-missing-values-and-data-status">Time, missing values, and data status</a>.</p>
+<p>The informational issue <code>provenance.license_not_established</code> means the packaged
+provider catalogue leaves the software licence unset (<code>None</code>) because HIC
+reserves intellectual property rights and states data are intended for
+information and non-commercial purposes. It does not indicate a retrieval
+failure or mean attribution is optional; see
+<a href="#terms-and-citation">Terms and citation</a>.</p>
+<p><code>cache="bypass"</code>, the default for live <code>rr.fetch</code> calls, queries HIC KiWIS
+directly without reading or writing a local cache. Passing <code>cache="reuse"</code>
+stores retrieved observations locally so repeated requests for covered periods
+run offline. Passing <code>cache="refresh"</code> re-downloads cached intervals to pick up
+upstream quality-control updates. This output was checked live on 2026-12-30.
+Published values and quality codes can change during quality review. See
+<a href="../../usage/">Usage</a> for selection options and result handling.</p>
+<h2 id="who-measures-and-who-publishes">Who measures, and who publishes</h2>
+<p>The Hydrological Information Centre (HIC) of Flanders Hydraulics Research
+(<em>Waterbouwkundig Laboratorium</em>, Department of Mobility and Public Works)
+operates the hydrological monitoring network on Flanders' navigable waterways
+and inland tidal rivers (including the Zeeschelde, Rupel, Dijle, Nete, Durme,
+Demer, Dender, Leie, Bovenschelde, and Maas/Meuse). Unnavigable Flemish
+watercourses are managed separately by the Flanders Environment Agency (VMM,
+tracked independently from <code>be_hic</code>), and Walloon waterways are covered by
+<a href="../be_wal/"><code>be_wal</code></a>.</p>
+<p>HIC publishes public observations through its KISTERS KiWIS <code>queryServices</code>
+endpoint (<code>datasource=4</code>) listed in Table 2 of the
+<a href="https://hicws.vlaanderen.be/Manual_for_the_use_of_webservices_HIC.pdf">HIC Webservices Manual</a>.
+The packaged <code>be_hic</code> catalogue includes <code>259</code> geolocated surface-water gauges
+(<code>258</code> in Belgium plus cross-border Dutch Rijkswaterstaat Meuse gauge
+<code>SINT-WL1-1060</code>, <em>Sint-Pieter Noord rkm 10.8/Maas</em>).</p>
+<p>No API key or account is required. RivRetrieve uses anonymous TYPE 1 public
+access and searches the packaged station and series catalogue offline, while
+<code>rr.fetch</code> requests observations over HTTPS under the shared request policy
+(<code>rr.policy("be_hic")</code>; see <a href="../../request-policies/">Request policies</a>). HIC
+Manual section 2.2 instructs users to send requests sequentially with a pause
+between calls and warns that parallel scripts overload the service. HIC also
+documents authenticated TYPE 2
+and TYPE 3 OAuth2 client-credentials access (<code>https://hicwsauth.vlaanderen.be/auth</code>)
+for partner organizations; RivRetrieve currently implements anonymous TYPE 1
+access only.</p>
+<p>Out-of-scope Table 2 groups (water quality parameters such as chlorophyll,
+conductivity, salinity, pH, turbidity, and dissolved oxygen; suspended sediment
+and flow velocity/direction; precipitation; astronomical tidal predictions; and
+ensemble forecasts) and non-Table-2 internal groups are excluded from <code>be_hic</code>.</p>
+<h2 id="what-you-can-retrieve">What you can retrieve</h2>
+<p>HIC KiWIS publishes <code>11</code> hydrological series types across discharge (<code>Q</code>,
+<code>Q_uitHstuwen</code>), non-tidal navigable waterway stage (<code>H</code>), inland tidal river
+stage (<code>W</code>), and water temperature (<code>WT</code>), totaling <code>893</code> active station-series
+pairs across the <code>259</code> stations:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity filter</th>
+<th>Source field / <code>variant</code></th>
+<th>Frequency</th>
+<th>Statistic</th>
+<th>Source unit</th>
+<th>Returned unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Q / DagGem</code></td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Q / 60Gem</code></td>
+<td><code>PT1H</code></td>
+<td>Mean</td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+<tr>
+<td><code>discharge</code></td>
+<td><code>Q / Pv</code></td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td>m³/s</td>
+<td>m³/s</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>H / DagGem</code></td>
+<td><code>P1D</code></td>
+<td>Mean</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>H / 60Gem</code></td>
+<td><code>PT1H</code></td>
+<td>Mean</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>H / Pv</code></td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>W / Pv.10</code></td>
+<td><code>PT10M</code></td>
+<td>Unknown</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>W / Pv.HWLW</code></td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>W / Pv.HW</code></td>
+<td>Unknown</td>
+<td>Maximum</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>stage</code></td>
+<td><code>W / Pv.LW</code></td>
+<td>Unknown</td>
+<td>Minimum</td>
+<td>m</td>
+<td>m</td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>WT / Pv</code></td>
+<td>Unknown</td>
+<td>Unknown</td>
+<td>°C</td>
+<td>°C</td>
+</tr>
+</tbody>
+</table>
+<p>All source values are already in canonical SI units (<code>m³/s</code>, <code>m</code>, and <code>°C</code>), so
+RivRetrieve applies no numerical scaling. In <code>rr.series(...)</code>, <code>published_id</code>
+and <code>variant</code> hold the numeric KiWIS time-series identifier (<code>ts_id</code>, such as
+<code>"62312010"</code> for daily mean discharge at <code>dem02a-1066</code>).</p>
+<p>Key series groups included in the <code>893</code> active station-series pairs:</p>
+<ul>
+<li><strong>Discharge (<code>60</code> daily, <code>49</code> hourly, <code>50</code> high-resolution):</strong> Daily mean
+  discharge combines HIC Table 2 group <code>156169</code> (<code>50</code> stations) with group
+  <code>260592</code> (<code>DL_Discharge_calc</code>, <code>10</code> additional composite/calculated key
+  locations such as <code>maa-9999</code>, deduplicated on <code>zes29f-1066</code> <code>ts_id=83735010</code>).
+  High-resolution discharge (<code>156170</code>) includes <code>49</code> <code>Q</code> gauges plus
+  weir-derived <code>Q_uitHstuwen</code> at <code>OW023-STRUC-1073</code> (<em>Evergem Structuur
+  DVW/Ringvaart</em>).</li>
+<li><strong>Non-tidal stage (<code>192</code> stations):</strong> Every non-tidal <code>H</code> station publishes
+  all three cadences (<code>DagGem</code>, <code>60Gem</code>, and high-resolution <code>Pv</code>).</li>
+<li><strong>Inland tidal river stage (<code>35</code> stations):</strong> All <code>35</code> <code>W</code> gauges are inland
+  tidal river stations (Zeeschelde, Rupel, Dijle, Durme, Grote/Kleine Nete,
+  Nete, and Zenne; zero coastal buoys, disjoint from the <code>192</code> <code>H</code> stations).
+  <code>34</code> stations publish 10-minute <code>Pv.10</code>, and all <code>35</code> (including historical
+  <code>HIS_zes19a-1066</code>) publish tidal extremes <code>Pv.HWLW</code> (alternating high and low
+  waters), <code>Pv.HW</code> (high-water maxima), and <code>Pv.LW</code> (low-water minima).</li>
+<li><strong>Water temperature (<code>19</code> stations):</strong> High-resolution <code>Pv</code> from Table 2
+  group <code>156200</code> (<code>*-SF-*</code> sensors, including paired surface <code>-B-</code> and bottom
+  <code>-O-</code> probes such as <code>zes07g-SF-B-1066</code> and <code>zes07g-SF-O-1066</code>).</li>
+</ul>
+<p>Inspect available series and station metadata offline before narrowing a
+selection:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">polars</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pl</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">all_discharge</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">&quot;be_hic&quot;</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="s2">&quot;dem02a-1066&quot;</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;discharge&quot;</span><span class="p">)</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">candidates</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">all_discharge</span><span class="p">)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="n">metadata</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">metadata</span><span class="p">(</span><span class="n">all_discharge</span><span class="p">)</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="n">hourly_mean_id</span> <span class="o">=</span> <span class="n">candidates</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>    <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;frequency&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;PT1H&quot;</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;statistic&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;mean&quot;</span><span class="p">)</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">)[</span><span class="s2">&quot;series_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">hourly_mean</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">all_discharge</span><span class="p">,</span> <span class="n">series_id</span><span class="o">=</span><span class="n">hourly_mean_id</span><span class="p">)</span>
+</span></code></pre></div>
+<h2 id="stage-references-coordinates-and-metadata">Stage references, coordinates, and metadata</h2>
+<p>Every water-level series in <code>be_hic</code> (both non-tidal <code>H</code> and inland tidal <code>W</code>,
+including cross-border Meuse gauge <code>SINT-WL1-1060</code>) is referenced directly to
+<strong><code>0 m TAW</code></strong> (<em>Tweede Algemene Waterpassing</em>, Belgium's national vertical
+datum), so RivRetrieve sets <code>vertical_reference="above_sea_level"</code> and
+<code>vertical_datum="TAW"</code> on all seven stage series types. KiWIS returns the TAW
+elevation directly in <code>Value</code> even on stations with non-zero staff-gauge
+references (<code>station_gauge_datum</code>), such as <code>maa08a-1066</code> (<code>38.0 m TAW</code>) and
+<code>dem02a-1066</code> (<code>8.5 m TAW</code>).</p>
+<p>Station metadata (<code>rr.metadata(selection)</code>) exposes core fields from KiWIS
+<code>getStationList</code>:</p>
+<ul>
+<li><code>station_name</code> from <code>station_name</code> (<code>259/259</code>)</li>
+<li><code>water_body_name</code> from <code>river_name</code> (<code>252/259</code>; <code>null</code> on <code>6</code> <code>*-SF-*</code>
+  stations where <code>river_name</code> is blank and on <code>leibos-9999</code> where it is <code>"---"</code>;
+  <code>Portal_Rivier</code> is available in <code>extra=True</code> on <code>257/259</code> stations)</li>
+<li><code>drainage_area_km2</code> is <code>null</code> across all <code>259</code> stations because HIC's
+  <code>CATCHMENT_SIZE</code> attribute is a placeholder (<code>"1,00 km²"</code> on <code>252/259</code>
+  stations and blank on <code>7/259</code>) and is withheld</li>
+<li><code>elevation_m</code> and <code>elevation_datum</code> are <code>null</code> because KiWIS does not publish
+  station ground elevation on <code>datasource=4</code></li>
+</ul>
+<p>Passing <code>extra=True</code> appends <code>17</code> additional non-PII KiWIS station discovery
+columns (including basin, owner, migration IDs, gauge datum, and tidal
+reference attributes). Inspect all declared columns and descriptions offline
+with <code>rr.metadata_fields("be_hic")</code> or see
+<a href="../../station-metadata/#fields-by-provider">Fields by provider</a>.</p>
+<p>Coordinates (<code>latitude</code> and <code>longitude</code>) come verbatim from KiWIS WGS 84 columns
+(<code>crs="EPSG:4326"</code>), verified within <code>1e-6</code> degrees of both Belgian Lambert 2008
+(<code>EPSG:3812</code>) and Lambert 72 (<code>EPSG:31370</code>) on all <code>259</code> gauges.</p>
+<h2 id="record-depth-and-query-windowing">Record depth and query windowing</h2>
+<p>Long-running HIC gauges reach back over a century: tidal high/low extremes
+(<code>Pv.HWLW</code>) from <code>1888-01-01</code> at <code>zes21a-1066</code> (<em>Antwerpen tij/Zeeschelde</em>),
+calculated daily discharge from <code>1911-10-01</code> at <code>maa-9999</code> (<em>Maaseik
+calc/Maas</em>), physical daily discharge from <code>1968-12-31</code> at <code>dem02a-1066</code>
+(<em>Aarschot Afwaarts/Demer</em>), daily stage from <code>1985-01-01</code> at <code>dem02a-1066</code>, and
+water temperature from <code>2001-01-01</code> at <code>zes19a-SF-B-1066</code>.</p>
+<p>HIC KiWIS caps single responses at <code>250,000</code> values (returning HTTP <code>500
+DatasourceError</code> above that limit) and can time out with nginx HTTP <code>502</code> on
+large high-resolution spans. RivRetrieve automatically splits high-resolution
+<code>Pv</code>/<code>Pv.10</code> and hourly <code>60Gem</code> requests across bounded spans, while retrieving
+daily <code>DagGem</code> and tidal <code>Pv.HWLW</code>/<code>Pv.HW</code>/<code>Pv.LW</code> series in single spans. Use
+<code>cache="reuse"</code> when fetching multi-year high-resolution records so repeated
+runs read locally.</p>
+<h2 id="time-missing-values-and-data-status">Time, missing values, and data status</h2>
+<p>HIC KiWIS series run on fixed Central European Time (<code>+01:00</code>), with a
+distinction in interval anchoring between daily and hourly aggregates:</p>
+<ul>
+<li><strong>Fixed CET <code>+01:00</code> timestamps:</strong> Although HIC KiWIS defaults to
+  <code>Europe/Berlin</code> with summer/winter DST shifts (repeating <code>02:00</code> in autumn),
+  RivRetrieve queries KiWIS with <code>timezone=UTC</code> for monotonic timestamps and
+  expresses all <code>11</code> series types cleanly on fixed <code>+01:00</code>
+  (<code>time_zone="+01:00"</code>), so daily boundaries always land at <code>00:00:00+01:00</code>
+  (<code>23:00:00Z</code> the preceding UTC day). <code>rr.to_utc(result)</code> shifts timestamps
+  back one hour cleanly.</li>
+<li><strong>Mixed interval anchoring (<code>DagGem</code> vs <code>60Gem</code>):</strong> Verified empirically
+  against raw high-resolution <code>Pv</code> across multiple discharge and stage gauges:</li>
+<li>Daily <code>DagGem</code> (<code>P1D</code>) is <strong>interval-start</strong> on fixed CET <code>+01:00</code>
+    (<code>temporal_support="interval"</code>, <code>timestamp_anchor="start"</code>,
+    <code>day_definition="+01:00"</code>, <code>label_time="00:00"</code>): a timestamp at
+    <code>2024-07-01T00:00:00+01:00</code> summarizes the <code>24</code> hours of <code>2024-07-01</code> CET
+    and matches bare calendar dates (<code>"2024-07-01"</code> to <code>"2024-07-03"</code>).</li>
+<li>Hourly <code>60Gem</code> (<code>PT1H</code>) is <strong>interval-end</strong> (<code>temporal_support="interval"</code>,
+    <code>timestamp_anchor="end"</code>): a timestamp at <code>HH:00+01:00</code> summarizes the
+    preceding hour <code>(HH-1:00, HH:00]</code>.</li>
+<li>High-resolution <code>Pv</code>, <code>Pv.10</code>, and tidal extremes (<code>Pv.HWLW</code>, <code>Pv.HW</code>,
+    <code>Pv.LW</code>) leave <code>temporal_support</code> and <code>timestamp_anchor</code> unknown (<code>None</code>).</li>
+<li><strong>Missing slots:</strong> Inside a recorded window (for example historical 1888
+  <code>Pv.HWLW</code> records), HIC can emit explicit missing-value slots (<code>Value=null</code>
+  with <code>Quality Code=-1</code>, <code>Quality Code Name=null</code>, and
+  <code>Quality Code Description=null</code>); RivRetrieve preserves those rows with
+  <code>value=null</code> rather than dropping them.</li>
+</ul>
+<p>HIC publishes <code>38</code> official <code>datasource=4</code> KiWIS quality codes (<code>6</code> to <code>254</code>,
+spanning external, manual/NEMO/calculated validation including rating-curve
+limit flags <code>43 Mcal_E_BLV</code>, <code>72 Mcal_S_BLE</code>, and <code>172 Acal_S_BLE</code>, automatic
+validation, incoming unknown <code>221..223</code>, and aggregation threshold <code>254</code>, plus
+<code>-1</code> on missing slots). RivRetrieve preserves all three raw quality columns
+verbatim without filtering or ranking under observation schema <code>be_hic.quality</code>,
+and preserves HIC's sequential half-tide index (<code>Tide Number</code>) on <code>Pv.HWLW</code>,
+<code>Pv.HW</code>, and <code>Pv.LW</code> under observation schema <code>be_hic.tide</code>:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">tide_sel</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">provider</span><span class="o">=</span><span class="s2">&quot;be_hic&quot;</span><span class="p">,</span> <span class="n">station</span><span class="o">=</span><span class="s2">&quot;zes21a-1066&quot;</span><span class="p">,</span> <span class="n">quantity</span><span class="o">=</span><span class="s2">&quot;stage&quot;</span><span class="p">)</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">tide_candidates</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">series</span><span class="p">(</span><span class="n">tide_sel</span><span class="p">)</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">hwlw_id</span> <span class="o">=</span> <span class="n">tide_candidates</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>    <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;frequency&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_null</span><span class="p">()</span> <span class="o">&amp;</span> <span class="n">pl</span><span class="o">.</span><span class="n">col</span><span class="p">(</span><span class="s2">&quot;statistic&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">is_null</span><span class="p">()</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="p">)[</span><span class="s2">&quot;series_id&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">tide_res</span> <span class="o">=</span> <span class="n">rr</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>    <span class="n">rr</span><span class="o">.</span><span class="n">pick</span><span class="p">(</span><span class="n">tide_sel</span><span class="p">,</span> <span class="n">series_id</span><span class="o">=</span><span class="n">hwlw_id</span><span class="p">),</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    <span class="n">start</span><span class="o">=</span><span class="s2">&quot;2024-07-01&quot;</span><span class="p">,</span>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    <span class="n">end</span><span class="o">=</span><span class="s2">&quot;2024-07-03T23:59:59&quot;</span><span class="p">,</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>    <span class="n">cache</span><span class="o">=</span><span class="s2">&quot;bypass&quot;</span><span class="p">,</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="p">)</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="nb">print</span><span class="p">(</span><span class="n">rr</span><span class="o">.</span><span class="n">annotations</span><span class="p">(</span><span class="n">tide_res</span><span class="p">)</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="s2">&quot;schema&quot;</span><span class="p">,</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span> <span class="s2">&quot;dtype&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">rows</span><span class="p">())</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="n">annotated</span> <span class="o">=</span> <span class="n">tide_res</span><span class="o">.</span><span class="n">to_polars</span><span class="p">(</span><span class="n">annotations</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="nb">print</span><span class="p">(</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>    <span class="n">annotated</span><span class="o">.</span><span class="n">select</span><span class="p">(</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>        <span class="s2">&quot;time&quot;</span><span class="p">,</span> <span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="s2">&quot;quality_code&quot;</span><span class="p">,</span> <span class="s2">&quot;quality_code_name&quot;</span><span class="p">,</span> <span class="s2">&quot;tide_number&quot;</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>    <span class="p">)</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>    <span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>    <span class="o">.</span><span class="n">rows</span><span class="p">()</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Output:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>[(&#39;be_hic.quality&#39;, &#39;quality_code&#39;, &#39;Int64&#39;), (&#39;be_hic.quality&#39;, &#39;quality_code_name&#39;, &#39;String&#39;), (&#39;be_hic.quality&#39;, &#39;quality_code_description&#39;, &#39;String&#39;), (&#39;be_hic.tide&#39;, &#39;tide_number&#39;, &#39;Int64&#39;)]
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>[(datetime.datetime(2024, 7, 1, 5, 39), -0.06, 11, &#39;M_G_1&#39;, 20240706), (datetime.datetime(2024, 7, 1, 11, 33), 5.22, 11, &#39;M_G_1&#39;, 20240707), (datetime.datetime(2024, 7, 1, 18, 2), 0.29, 11, &#39;M_G_1&#39;, 20240708)]
+</span></code></pre></div>
+<p>Both annotation outputs were checked live on 2026-12-30.</p>
+<h2 id="terms-and-citation">Terms and citation</h2>
+<p>The <a href="https://hicws.vlaanderen.be/">HIC Webservices portal</a> states:</p>
+<blockquote>
+<p>The data from the database of the Hydrological Information Centre (HIC) are intended for information and non-commercial purposes.</p>
+</blockquote>
+<p>HIC reserves all intellectual property rights on the database and its contents,
+and prohibits third-party redistribution or commercial use without permission.
+RivRetrieve reads HIC KiWIS directly on demand during <code>rr.fetch</code> and does not
+redistribute observation archives; its MIT licence applies to RivRetrieve code
+only, while packaged station metadata remains subject to HIC's notice in
+<code>rr.describe("be_hic")</code>.</p>
+<p>Source attribution is required whenever HIC data are cited or published:</p>
+<blockquote>
+<p>Flanders Hydraulics Research. Measurements and forecasts from the database of the Hydrological Information Centre [DATA]. [date of retrieval: dd/mm/jjjj].</p>
+</blockquote>
+<p>In code, <code>result.provenance.citation</code> and <code>rr.describe("be_hic")["citation"]</code>
+carry this exact citation string, while <code>result.provenance.license</code> stays <code>None</code>
+(omitted from the Croissant descriptor returned by <code>rr.describe("be_hic")</code> and
+triggering the informational <code>provenance.license_not_established</code> issue). For
+scientific reproducibility, record the HIC station code (<code>station_id</code>), KiWIS
+<code>ts_id</code> (<code>published_id</code>), requested period, and access date.</p>
+<h2 id="sources">Sources</h2>
+<p>Publisher portals, manuals, and KiWIS API descriptors checked in December 2026:</p>
+<ul>
+<li><a href="https://hicws.vlaanderen.be/">HIC Webservices portal (<code>hicws.vlaanderen.be</code>)</a>:
+  non-commercial terms, intellectual property reservation, mandatory citation
+  format, and <code>0 m TAW</code> vertical reference notice.</li>
+<li><a href="https://hicws.vlaanderen.be/Manual_for_the_use_of_webservices_HIC.pdf">Manual for the use of webservices HIC (PDF)</a>:
+  Table 2 public time-series groups (<code>156162..156171</code>, <code>156200</code>, <code>260592</code>,
+  <code>510205</code>, <code>510207</code>), section 2.2 sequential request pacing guidance, section
+  2.3 <code>250,000</code>-value limit, and TYPE 1 vs TYPE 2/3 OAuth2 access policy.</li>
+<li><a href="https://hicws.vlaanderen.be/KiWIS/KiWIS?service=kisters&amp;type=queryServices&amp;datasource=4">HIC KiWIS <code>queryServices</code> (<code>datasource=4</code>)</a>:
+  <code>getStationList</code>, <code>getTimeseriesList</code>, <code>getTimeseriesValues</code>, and
+  <code>getQualityCodes</code> (<code>38</code> official quality codes <code>6..254</code>).</li>
+</ul>
+<p>The station count (<code>259</code>) and active series count (<code>893</code>) describe the packaged
+catalogue snapshot (2026-12-30). Live example outputs were checked on
+2026-12-30. A successful example retrieval does not establish continuous
+coverage across other dates, stations, or series. The
+<a href="https://github.com/RivRetrieve/verification-evidence#readme">private verification archive</a>
+retains the captured inputs, external GRDC-Caravan benchmark comparison, and
+verification commands.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.expand", "navigation.top", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/extra.js"></script>
+      
+    
+  </body>
+</html>
